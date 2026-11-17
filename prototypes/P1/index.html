@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FootInTheDoor | Prospect dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../platform.css">
+  <script defer src="dashboard.js"></script>
+</head>
+<body>
+  <header class="masthead"><div class="wrap brand"><span class="mark" aria-hidden="true">FD</span><strong>FootInTheDoor</strong><span class="workspace">Sanbor workspace</span></div></header>
+  <main class="wrap">
+    <div class="intro">
+      <div><p class="eyebrow">SALES INTELLIGENCE / PROSPECTS</p><h1>Target companies</h1></div>
+      <div class="actions"><button id="export" class="secondary">Export CSV</button><button id="import">Import target list</button></div>
+    </div>
+    <p class="demo"><strong>Demo data</strong> · Company, contact, and source records are fictional.</p>
+    <section class="metrics" id="metrics" aria-label="List summary"></section>
+    <section class="board" aria-labelledby="board-title">
+      <div class="board-head"><h2 id="board-title">Prospect shortlist</h2><span id="count" aria-live="polite"></span></div>
+      <div class="filters">
+        <label>Search companies<input id="search" type="search" placeholder="Company or facility"></label>
+        <label>Sanbor capability<select id="capability"><option value="">All capabilities</option></select></label>
+        <label>Opportunity status<select id="status"><option value="">All statuses</option></select></label>
+        <label>Sort by<select id="sort"><option value="score">Fit score</option><option value="date">Latest signal</option><option value="name">Company name</option></select></label>
+      </div>
+      <p class="table-note">Fit is scored from 1 to 3 by capability. The highest rating determines the displayed score within the selected capabilities. Opportunity status is assessed separately.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Prospect table">
+        <table>
+          <thead><tr><th scope="col">Company</th><th scope="col">Fit score</th><th scope="col">Capability match</th><th scope="col">Opportunity</th><th scope="col">Latest signal</th><th scope="col">Recommended action</th><th scope="col"><span class="sr-only">Open profile</span></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+    <p id="notice" class="notice" role="status"></p>
+  </main>
+  <dialog id="profile" aria-labelledby="profile-title"><div class="dialog-head"><h2 id="profile-title"></h2><form method="dialog"><button class="secondary">Close</button></form></div><div id="profile-body" class="dialog-body"></div></dialog>
+  <dialog id="upload" aria-labelledby="upload-title">
+    <div class="dialog-head"><h2 id="upload-title">Import target list</h2><form method="dialog"><button class="secondary">Close</button></form></div>
+    <div class="dialog-body">
+      <p>Choose a CSV spreadsheet with a <code>Company</code> column. Use <code>Facility</code> to include a location. Import adds companies to this session.</p>
+      <p><a href="sample-targets.csv" download>Download the sample target list</a>. It includes a blank company row so you can try the validation workflow.</p>
+      <label>CSV spreadsheet<input id="file" type="file" accept=".csv,text/csv"></label>
+      <div id="validation" role="status"></div>
+      <div class="actions"><button id="review" class="secondary" disabled>Validate file</button><button id="confirm" disabled>Import valid rows</button></div>
+    </div>
+  </dialog>
+</body>
+</html>

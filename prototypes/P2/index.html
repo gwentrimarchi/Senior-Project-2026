@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FootInTheDoor | Company workspace</title>
+  <link rel="stylesheet" href="../P1/styles.css">
+  <link rel="stylesheet" href="../platform.css">
+  <link rel="stylesheet" href="workspace.css">
+  <script defer src="../P1/dashboard.js"></script>
+</head>
+<body>
+  <header class="masthead"><div class="wrap brand"><span class="mark" aria-hidden="true">FD</span><strong>FootInTheDoor</strong><span class="workspace">Sanbor workspace</span></div></header>
+  <main class="wrap">
+    <div class="intro">
+      <div><p class="eyebrow">SALES INTELLIGENCE / COMPANY PROFILES</p><h1>Company workspace</h1></div>
+      <div class="actions"><button id="export" class="secondary">Export filtered CSV</button><button id="import">Import target list</button></div>
+    </div>
+    <p class="demo"><strong>Demo data</strong> · Company, contact, and source records are fictional.</p>
+    <div class="layout">
+      <aside class="target-pane" aria-labelledby="targets-title">
+        <div class="target-head"><h2 id="targets-title">Target list</h2><span id="count" aria-live="polite"></span></div>
+        <div class="workspace-filters">
+          <label class="wide">Search<input id="search" type="search" placeholder="Company or facility"></label>
+          <label class="wide">Sanbor capability<select id="capability"><option value="">All capabilities</option></select></label>
+          <label>Opportunity<select id="status"><option value="">All statuses</option></select></label>
+          <label>Sort by<select id="sort"><option value="score">Fit score</option><option value="date">Latest signal</option><option value="name">Company name</option></select></label>
+        </div>
+        <ul class="prospects" id="rows"></ul>
+      </aside>
+      <section class="profile-pane" id="profile" aria-labelledby="profile-title">
+        <div class="profile-head"><p class="eyebrow">COMPANY PROFILE</p><h2 id="profile-title" tabindex="-1"></h2></div>
+        <div id="profile-body" class="dialog-body"></div>
+      </section>
+    </div>
+    <p id="notice" class="notice" role="status"></p>
+  </main>
+  <dialog id="upload" aria-labelledby="upload-title">
+    <div class="dialog-head"><h2 id="upload-title">Import target list</h2><form method="dialog"><button class="secondary">Close</button></form></div>
+    <div class="dialog-body">
+      <p>Choose a CSV spreadsheet with a <code>Company</code> column. Use <code>Facility</code> to include a location. Import adds companies to this session.</p>
+      <p><a href="../P1/sample-targets.csv" download>Download the sample target list</a>.</p>
+      <label>CSV spreadsheet<input id="file" type="file" accept=".csv,text/csv"></label>
+      <div id="validation" role="status"></div>
+      <div class="actions"><button id="review" class="secondary" disabled>Validate file</button><button id="confirm" disabled>Import valid rows</button></div>
+    </div>
+  </dialog>
+</body>
+</html>

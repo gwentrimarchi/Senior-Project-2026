@@ -1,0 +1,56 @@
+FootInTheDoor | Stakeholder prototypes
+
+1. Extract the full ZIP to a folder on your computer.
+2. Open prototypes, then open P1/index.html, P2/index.html, or P3/index.html.
+   Use a current version of Edge, Chrome, Firefox, or Safari.
+
+Keep the extracted folders together. All three prototypes work offline.
+The six preloaded companies, people, and
+source records are fictional. Please use the included sample CSV for
+the import walkthrough. Imported rows last until you reload or close the
+page. Research, contact discovery, and scoring are illustrated using
+prepared examples. Imported companies appear as research pending.
+
+P1 | Ranked prospect dashboard
+
+1. Filter by Wire Harness or PCB Assembly. Check how the fit score and
+   opportunity status help you decide where to start.
+2. Open Asterion Controls and Briar Motion Systems. Compare the confirmed
+   supplier search with the potential need. Open the numbered references
+   to review the evidence and look for a contact and a way in.
+3. Choose Import target list and select P1/sample-targets.csv. Validate
+   the file, review the blank and duplicate rows, and import the two
+   valid targets. The dashboard switches to Research pending.
+4. Choose Export CSV to save the current view. Open the file in Excel
+   or another spreadsheet app. Choose All statuses to see the full list.
+
+P2 | Company profile workspace
+
+1. Select Briar Motion Systems from the left pane. Identify the relevant
+   facility, who to approach, and which route you would try first.
+2. Select Cascadia Instruments. Decide what to do with a strong fit
+   when no buying signal was found and the contact name is unverified.
+3. Open the numbered references. Check whether the evidence gives you
+   enough confidence to take the recommended next action.
+4. Try the same filters and CSV import/export workflow as in P1.
+   Each prototype has its own temporary import session.
+
+P3 | Buying signal inbox
+
+1. Start with All dated signals. Compare Briar Motion Systems' recent
+   plant announcement with Asterion Controls' documented supplier request.
+2. Switch between Potential need and Confirmed opportunity. Try Wire
+   Harness to narrow the feed. Check the connection to Sanbor's capabilities.
+3. Open Profile & evidence. Review the dated source and decide whether to
+   verify the lead, approach the facility contact, or defer outreach.
+4. Try importing the sample CSV and exporting the current view. Choose
+   All targets to include companies without a dated signal.
+
+Feedback for the Drexel project team
+
+- What information would you need in the table to choose your next target?
+- Are fit scores, confirmed opportunities, and potential needs clear?
+- Does the profile give you enough evidence and context to act? What
+  would you want to verify or see before contacting the company?
+- Which view would you open first on a typical workday, and why?
+- Does the inbox make it clear why a signal matters and whether to act now?

@@ -1,0 +1,18 @@
+.layout{display:grid;grid-template-columns:minmax(265px,305px) minmax(0,1fr);align-items:stretch;margin-top:15px;border:1px solid var(--line);background:var(--paper)}
+.target-pane,.profile-pane{min-width:0}
+.target-pane{border-right:1px solid var(--line)}
+.target-head{display:flex;justify-content:space-between;align-items:center;gap:5px;padding:10px 12px;background:var(--section);border-bottom:1px solid var(--line)}
+.workspace-filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px;background:#f5f7fa}
+.workspace-filters label{min-width:0}
+.wide{grid-column:1/-1}
+.prospects{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.prospect{width:100%;display:grid;gap:2px;text-align:left;background:white;color:var(--ink);padding:7px 11px;border:0;border-bottom:1px solid var(--line);border-radius:0;overflow-wrap:anywhere}
+.prospect[aria-current="true"]{background:#e1ebff;box-shadow:inset 3px 0 var(--accent)}
+.prospect:focus-visible{outline-offset:-3px}
+.prospect-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px;font-size:11px}
+.empty{padding:12px}
+.profile-head{padding:12px 16px;background:var(--section);border-bottom:1px solid var(--line)}
+.profile-head h2{font-size:clamp(22px,3vw,30px);overflow-wrap:anywhere}
+.profile-pane .next-action{background:#edf3ff;box-shadow:inset 3px 0 var(--accent)}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.target-pane{border-right:0;border-bottom:1px solid var(--line)}.prospects{max-height:225px;overflow:auto}}
+@media(max-width:540px){.profile-pane .profile-grid{grid-template-columns:1fr}}
