@@ -84,3 +84,122 @@ Every requirement has an ID (REQ1-REQ22) and belongs to exactly one of seven sys
 | 12 | Sales rep → SYS4 | Request to filter or re-rank by capability, and to see why a company ranked where it did | REQ5, REQ6 |
 
 SYS7 applies inside SYS2, SYS3, SYS5, and SYS6 (REQ17 to REQ19).
+
+## Detailed System Requirements
+### SYS6: Profiles & Export
+
+#### Feature 1: View Company Profile - REQ15
+
+##### Description and Priority
+
+The user views a profile that brings together the available information
+about a target company, including fit, contacts, buying triggers,
+opportunity classification, and a recommended next step.
+
+**Priority:** Must
+
+##### Stimulus/Response Sequence
+
+**Precondition:** The target company exists in the system.
+
+1. The user selects a company from the target list.
+2. The system displays the company's profile and available information.
+3. The user selects a source reference.
+4. The system displays or opens the associated source information.
+
+**Postcondition:** The user can review the company's information and
+supporting evidence.
+
+**Abnormal paths:**
+- If the profile cannot be loaded, the system displays an error message.
+- If a contact or buying trigger has not been found, the profile indicates
+  that no contact or trigger was found, as required by REQ18.
+
+##### Functional Requirements
+
+- **REQ15:** The system shall present one profile per company that combines
+  fit, target roles and contacts, buying triggers, opportunity classification,
+  and a recommended next step.
+- The system shall display source references for profile information in
+  accordance with REQ17.
+- The system shall distinguish the NMSDC entry-point contact from newly
+  identified contacts in accordance with REQ10.
+
+**Open questions:** Which profile fields are required for the initial
+release? How should the interface distinguish research pending from
+research completed with no finding?
+
+
+#### Feature 2: Export Company Information - REQ16
+
+##### Description and Priority
+
+The user exports the target company list or company information for use
+outside the application.
+
+**Priority:** Must
+
+##### Stimulus/Response Sequence
+
+**Precondition:** Company information is available to export.
+
+1. The user selects an export action.
+2. The system prepares an export containing the applicable company
+   information.
+3. The system provides the export file to the user.
+
+**Postcondition:** The user has an export file for use outside the
+application.
+
+**Abnormal path:** If the export cannot be completed, the system informs
+the user that the export failed.
+
+##### Functional Requirements
+
+- **REQ16:** The system shall allow the output list and company profiles
+  to be exported to a spreadsheet or document.
+- The team shall define which fields and source references are included
+  in each export.
+
+**Open questions:** Does export apply to the filtered list, an individual
+profile, or both? Are CSV and PDF both required? How should missing and
+unverified information appear?
+
+## Proposed Technology Stack
+
+FootInTheDoor will be developed as a web application. Users will interact
+with the system through a web browser. The frontend will communicate with
+a backend that processes requests and manages access to stored data.
+
+| Area | Technology | Purpose | Status |
+| --- | --- | --- | --- |
+| Frontend | React with TypeScript | Build the user interface, including the target list, company profiles, filters, and import/export interactions | Confirmed |
+| Page structure and styling | HTML and CSS | Provide the structure, layout, and visual styling of the web application | Confirmed |
+| Backend | .NET with C# | Implement server-side functionality and provide data to the frontend | Confirmed |
+| Web API | ASP.NET Core | Proposed framework for communication between the frontend and backend | Proposed |
+| API Documentation | Swagger UI | Formatted documentation of readable API response bodies for frontend development | Confirmed |
+| Database | To be determined; PostgreSQL and SQLite are options for consideration | Store company records, contacts, buying triggers, scores, and source information | Undecided |
+| Version control | Git and GitHub | Manage source code, track changes, and support team collaboration | Planned |
+| Development environment | Visual Studio Code or another suitable editor | Allow team members to develop and maintain the application | Individual preference |
+| Research and AI tools | To be determined | Support research or analysis if those capabilities are included in the approved scope | Undecided |
+| Hosting and deployment | To be determined | Make the application available to its intended users | Undecided |
+
+### Relationship to Existing Prototypes
+
+The repository contains three stakeholder prototypes: a ranked prospect
+dashboard, a company profile workspace, and a buying-signal inbox. These
+prototypes were created with HTML, CSS, and JavaScript and illustrate
+possible user workflows and interface layouts.
+
+The prototypes use placeholder data and do not currently provide a
+persistent database or backend. They will serve as references for the
+React and TypeScript frontend, with the final interface informed by
+team and stakeholder feedback.
+
+### Open Technical Decisions
+
+The team will select the database, hosting environment, testing tools,
+and any research or AI services during system design. The frontend and
+backend developers will also define the data exchanged through the API,
+including how company profiles, validation errors, and source references
+are represented.
