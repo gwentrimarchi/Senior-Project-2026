@@ -500,11 +500,220 @@ The NMSDC corporate contact is shown only as an entry point and kept visibly dis
 
 
 ### 3.3 System 3: Buying Triggers
+
+#### System Overview
+ 
+SYS3 looks for **buying triggers**: dated, sourced events that suggest a company may need something the seller offers. For each trigger it records the date and source, explains how it could become an opportunity for a capability, scores it for recency and strength, and keeps the evidence behind it. SYS3 only produces the two scores, how they combine with fit to rank companies belongs to SYS4 (REQ22).
+ 
+##### Data flows
+ 
+| Direction | What passes | Requirements |
+| --- | --- | --- |
+| Public information sources → SYS3 | Public information about company news, postings, and announcements | REQ19 |
+| SYS1 → SYS3 | Validated company rows: facilities, capability fit | REQ1, REQ8 |
+| SYS3 → SYS4 | Trigger recency and strength scores | REQ20, REQ22 |
+| SYS3 → SYS5 | Triggers with evidence, used to classify the company and recommend a next step | REQ13, REQ14 |
+| SYS3 → SYS6 | Triggers with a soruce shown in the company profile | REQ11, REQ15 |
+ 
+SYS7 applies to every trigger since each requires a source (REQ17), and a company with no trigger says so (REQ18).
+ 
+#### Objects used by SYS3
+ 
+| Object | Attributes | Notes |
+| --- | --- | --- |
+| Buying trigger | Company, facility (optional), trigger type, short description, event date, capability it relates to, opportunity explanation, recency score, strength score, strength reason | One company can have many triggers. A trigger belongs to one company, and to one facility if the source names one |
+| Evidence | Source link or document, publisher, publication date, date retrieved, excerpt or summary of what the source says | A trigger has one or more pieces of evidence. The saved excerpt stays even if the link later stops working |
+ 
+#### Trigger Types and Scales TODO: confirm these types with Sanbor
+ 
+#### Trigger types
+ 
+| Type | Example | Capability it usually points to | Default strength |
+| --- | --- | --- | --- |
+| Supplier call or RFP | A posted request for suppliers of cable assemblies | Named in the request | 3 |
+| New facility or expansion | A new plant, a line added at an existing plant | Box Build, PCB Assembly, Wire Harness | 3 |
+| New product or program | A product launch, a contract or program award | Depends on the product | 2 |
+| Hiring | Postings for sourcing, supply chain, or manufacturing engineers | The department hiring | 2 |
+| Supply chain change | A supplier exit, reshoring, or a shortage the company mentions | Depends on the part | 2 |
+| Corporate change | Merger, acquisition, funding round, new operations or procurement lead | None specific | 1 |
+| Supplier diversity commitment | A published diversity spend target or program | None specific | 1 |
+ 
+The default strength can be raised or lowered by one level when the source's wording is clearer or vaguer than usual.
+ 
+#### Recency scale
+ 
+Measured from the event date to the date the system ran. Scores are recomputed on every run, because a trigger gets older.
+ 
+| Age of event | Score |
+| --- | --- |
+| 90 days or less | 3 |
+| 91 to 180 days | 2 |
+| 181 to 365 days | 1 |
+| Over 365 days | 0 |
+| Date not found | 0, and flagged |
+ 
+#### Strength scale
+ 
+How directly the trigger points to demand for a specific capability.
+ 
+| Score | Meaning |
+| --- | --- |
+| 3 | States a need or a supplier search, or a funded project that clearly requires the capability |
+| 2 | Implies demand for the capability, but the company does not say so |
+| 1 | General growth or change; no link to a specific capability |
+ 
+A supplier call or RFP that names a capability the seller offers is the minimum evidence for a **confirmed opportunity** (REQ13). Every other trigger, including a strength 3 expansion, supports a **potential need**. TODO: Verify this with Sanbor
+
 #### 3.3.1 System Feature 1: Identify Buying Triggers 
+
+##### 3.3.1.1 Description and Priority
+ 
+The system identifies specific buying triggers for a company or facility, and provides a date and source (REQ11). **Priority: Must.**
+ 
+##### 3.3.1.2 Stimulus/Response Sequences
+ 
+**Stimulus:** A validated company row is passed from SYS1 (flow 3), or a sales rep opens that company's profile.
+ 
+**Preconditions**
+- The company passed SYS1 validation (REQ2).
+- Public sources can be reached.
+
+**Steps**
+1. The system searches public sources for each trigger type, using the company name and, where known, each facility's name and location.
+2. For each item found, it extracts the event date and the source.
+3. It assigns the trigger type from the catalogue and attaches the trigger to a facility if the source names one.
+4. It merges items that describe the same event into one trigger with several sources.
+5. It sends the triggers on to SYS4, SYS5, and SYS6.
+
+**Postconditions**
+- The company has a list of triggers, each with an event date and a source, or a statement that none was found (REQ18).
+
+**Abnormal paths**
+- *No trigger found:* the company is marked "No signal found" and SYS3 says nothing was found. Its trigger scores are empty instead of zero.
+- *Event date cannot be found:* the trigger is kept, its date is shown as "unknown", and it gets a recency score of 0 and a flag for review.
+- *Public sources unreachable:* the system says the search was not completed, so that "nothing found" is not confused with "nothing searched".
+- *Source is a "rumor" or has no named publisher:* the item is not used.
+
+##### 3.3.1.3 Functional Requirements
+ 
+| ID | Requirement | Relation |
+| --- | --- | --- |
+| FREQ5.1 | The system shall search public sources for triggers for each company, and for each facility where one is listed | Connects REQ8 |
+| FREQ5.2 | Each trigger shall show its event date and its source | Includes REQ17 |
+| FREQ5.3 | A trigger that names a facility shall be shown against that facility | Connects REQ8 |
+| FREQ5.4 | The system shall state when no trigger is found, and when the search could not be completed | Includes REQ18 |
+| FREQ5.5 | The system shall use only public sources | Includes REQ19 |
+
 #### 3.3.2 System Feature 2: Explain Trigger Opportunities 
+
+##### 3.3.2.1 Description and Priority
+ 
+Each trigger includes a short explanation of how it could become an opportunity for a specific capability (REQ12). **Priority: Should.**
+ 
+###### 3.3.2.2 Stimulus/Response Sequences
+ 
+**Stimulus:** SYS3 has recorded a trigger during 3.3.1.
+ 
+**Preconditions**
+- The trigger has a type, a date, and a source.
+- The seller's capability list is available (from SYS1).
+
+**Steps** 
+1. The system picks the seller capability the trigger most plausibly relates to, using the trigger type and the company's fit scores.
+2. It writes one or two sentences in the pattern: *event, the need it implies, the capability that would serve it*. For example: "A new plant was announced in March; new lines need cable assemblies; relevant to Cable Assembly."
+3. It records the capability and the explanation with the trigger.
+
+**Postconditions**
+- Each trigger shows a named capability and a short explanation.
+
+**Abnormal paths**
+- *No capability fits the trigger*: the trigger is labelled "general signal, no specific capability", and its strength cannot be above 1.
+- *More than one capability could fit:* the system names the strongest match first and notes the others.
+- *Company's fit for that capability is 0:* the system does not link the trigger to it.
+
+##### 3.3.2.3 Functional Requirements
+ 
+| ID | Requirement | Relation |
+| --- | --- | --- |
+| FREQ6.1 | Each trigger shall be linked to the seller capability it most plausibly relates to | Extends REQ11 |
+| FREQ6.2 | Each trigger shall show a one or two sentence explanation of how it could become an opportunity for that capability | Extends REQ11 |
+| FREQ6.3 | The system shall not link a trigger to a capability for which the company's fit is 0 | Connects REQ1 |
+| FREQ6.4 | The explanation shall be shown on the company profile and used for the recommended next step | Connects REQ14, REQ15 |
+
 #### 3.3.3 System Feature 3: Score Trigger Recency and Strength 
+
+##### 3.3.3.1 Description and Priority
+ 
+Buying triggers are given a recency and strength score (REQ20). **Priority: Must.** The scales are in the Trigger Types and Scales section above. SYS3 produces the two scores per trigger and SYS4 decides how they affect ranking (REQ22).
+ 
+##### 3.3.3.2 Stimulus/Response Sequences
+ 
+**Stimulus:** A trigger has been recorded with its date, type, capability, and source (3.3.1, 3.3.2), or a new run starts and existing triggers age.
+ 
+**Preconditions**
+- The trigger has a type and a source.
+- The run date is known
+
+**Steps**
+1. The system computes the trigger's age in days (run date minus event date) and looks up the recency score on the recency scale.
+2. It starts from the default strength for the trigger type, then moves it up or down one level if the source's wording is clearer or vaguer than usual.
+3. It stores the strength score with a one-line reason (for example, "posted request for suppliers: 3").
+4. It sends both scores to SYS4 (flow 5) and shows them on the profile.
+
+**Postconditions**
+- Every trigger has a recency score from 0 to 3 and a strength score from 1 to 3, with the reason for the strength shown.
+- The same trigger on the same run date always gets the same scores.
+
+**Abnormal paths**
+- *Event date unknown:* recency is 0 and the trigger is flagged.
+- *Trigger type does not fit the catalogue:* strength is 1 and the trigger is flagged for a person to review.
+- *Event date is in the future* (for example, a planned opening): the age counts as 0 days, so recency is 3, and the profile notes the date as upcoming.
+- *The run is repeated later:* recency is recalculated and strength is unchanged unless the trigger or its source changed.
+
+##### 3.3.3.3 Functional Requirements
+| ID | Requirement | Relation |
+| --- | --- | --- |
+| FREQ7.1 | The system shall give each trigger a recency score based on the age of the event | Extends REQ11 |
+| FREQ7.2 | The system shall give each trigger a strength score and show the reason for it | Connects REQ6 |
+| FREQ7.3 | The system shall recalculate recency scores each time it runs | Connects REQ22 |
+| FREQ7.4 | The system shall send both scores to SYS4 | Connects REQ22 |
+| FREQ7.5 | The scales used shall be stated in the specification and visible to the user | Connects REQ6 |
+
 #### 3.3.4 System Feature 4: Provide Trigger Evidence 
 
+##### 3.3.4.1 Description and Priority
+ 
+The system provides the source and evidence of each buying trigger (REQ21). **Priority: Must.** REQ11 already requires a date and source, and REQ17 requires every fact to cite a source. To avoid repeating them, this feature defines **evidence** as what a reader needs to check the trigger without searching again, the source link, publisher, publication date, date retrieved, and an excerpt or summary of what the source says.
+ 
+##### 3.3.4.2 Stimulus/Response Sequences
+ 
+**Stimulus:** A trigger is recorded under 3.3.1, or a sales rep opens a trigger on a company profile.
+ 
+**Preconditions**
+- The trigger has at least one source.
+
+**Steps**
+1. When a trigger is recorded, the system saves its evidence with a link or document name, publisher, publication date, retrieval date, and an excerpt or short summary.
+2. When the trigger is shown, the system shows the evidence with it.
+3. If several sources report the same event, the system keeps each as separate evidence under the one trigger.
+
+**Postconditions**
+- Every trigger shown has at least one piece of evidence a reader can check.
+- The saved excerpt remains available even if the link stops working.
+
+**Abnormal paths**
+- *Source link no longer works:* the system shows the saved excerpt and the retrieval date, and marks the link as unavailable.
+- *Source is a document with no link* (for example, a user supplied pdf): the system shows the document name and the page or section.
+- *Excerpt cannot be saved* (for example, the page is behind a login): the trigger is not used because a reader could not check it.
+
+##### 3.3.4.3 Functional Requirements
+ 
+| ID | Requirement | Relation |
+| --- | --- | --- |
+| FREQ8.1 | Each trigger shall have at least one piece of evidence, being a source link or document, publisher, publication date, retrieval date, and excerpt or summary | Specializes REQ17 |
+| FREQ8.2 | The system shall store the excerpt at the time of retrieval | Connects REQ19 |
+| FREQ8.3 | The system shall show each trigger's evidence on the company profile | Connects REQ15 |
+| FREQ8.4 | The system shall pass triggers and their evidence to SYS5 for classification | Connects REQ13 |
 
 ### 3.4 System 4: Scoring & Prioritization
 #### 3.4.1 System Feature 1: Generate Prioritized Company List 
