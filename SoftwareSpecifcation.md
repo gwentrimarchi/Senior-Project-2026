@@ -39,36 +39,35 @@ Last Change: Nov 25, 2026
 &emsp;&emsp;2.9.1 Assumptions ............................................................................ 5  
 &emsp;&emsp;2.9.2 Dependencies ............................................................................ 5  
 **3. System Features and Requirements** .................................................................. 6  
-&emsp;3.1 System & Requirement IDs ................... 6  
-&emsp;3.2 System 1: Input & Configuration .......................................................................... 6  
-&emsp;&emsp;3.2.1 System Feature Accept Target Company Spreadsheet ............................................. 6  
-&emsp;&emsp;3.2.2 System Feature Validate Input Data .......................................................................... 6  
-&emsp;&emsp;3.2.3 System Feature Manage Fit/Capability Categories ................................................... 7  
-&emsp;3.3 System 2: Contacts and Roles .................................................................................. 7  
-&emsp;&emsp;3.3.1 System Feature Identify Target Roles ....................................................................... 7  
-&emsp;&emsp;3.3.2 System Feature Associate Roles with Departments and Facilities ............................ 7  
-&emsp;&emsp;3.3.3 System Feature Identify and Verify Named Contacts ............................................... 8  
-&emsp;&emsp;3.3.4 System Feature Distinguish NMSDC Entry-Point Contacts .................................... 8  
-&emsp;3.4 System 3: Buying Triggers ....................................................................................... 8  
-&emsp;&emsp;3.4.1 System Feature Identify Buying Triggers ............................................................... 8  
-&emsp;&emsp;3.4.2 System Feature Explain Trigger Opportunities ...................................................... 9  
-&emsp;&emsp;3.4.3 System Feature Score Trigger Recency and Strength ............................................ 9  
-&emsp;&emsp;3.4.4 System Feature Provide Trigger Evidence ............................................................. 9  
-&emsp;3.5 System 4: Scoring and Prioritization ....................................................................... 10  
-&emsp;&emsp;3.5.1 System Feature Generate Prioritized Company List ................................................ 10  
-&emsp;&emsp;3.5.2 System Feature Filter and Re-rank Companies ....................................................... 10  
-&emsp;&emsp;3.5.3 System Feature Explain Company Rankings .......................................................... 10  
-&emsp;&emsp;3.5.4 System Feature Incorporate Buying Triggers into Fit Scoring ............................... 11  
-&emsp;3.6 System 5: Opportunity and Outreach ...................................................................... 11  
-&emsp;&emsp;3.6.1 System Feature Classify Company Opportunities ................................................ 11  
-&emsp;&emsp;3.6.2 System Feature Recommend Outreach Next Steps ............................................... 12  
-&emsp;3.7 System 6: Profiles and Export ................................................................................ 12  
-&emsp;&emsp;3.7.1 System Feature Generate Company Profiles ........................................................ 12  
-&emsp;&emsp;3.7.2 System Feature Export Lists and Profiles ............................................................. 12  
-&emsp;3.8 System 7: Evidence and Data Integrity .................................................................. 13  
-&emsp;&emsp;3.8.1 System Feature Cite Sources for All Facts ........................................................... 13  
-&emsp;&emsp;3.8.2 System Feature Report Missing Contacts and Triggers ......................................... 13  
-&emsp;&emsp;3.8.3 System Feature Restrict Information Sources ....................................................... 13  
+&emsp;3.1 System 1: Input & Configuration .......................................................................... 6  
+&emsp;&emsp;3.1.1 System Feature Accept Target Company Spreadsheet ............................................. 6  
+&emsp;&emsp;3.1.2 System Feature Validate Input Data .......................................................................... 6  
+&emsp;&emsp;3.1.3 System Feature Manage Fit/Capability Categories ................................................... 7  
+&emsp;3.2 System 2: Contacts and Roles .................................................................................. 7  
+&emsp;&emsp;3.2.1 System Feature Identify Target Roles ....................................................................... 7  
+&emsp;&emsp;3.2.2 System Feature Associate Roles with Departments and Facilities ............................ 7  
+&emsp;&emsp;3.2.3 System Feature Identify and Verify Named Contacts ............................................... 8  
+&emsp;&emsp;3.2.4 System Feature Distinguish NMSDC Entry-Point Contacts .................................... 8  
+&emsp;3.3 System 3: Buying Triggers ....................................................................................... 8  
+&emsp;&emsp;3.3.1 System Feature Identify Buying Triggers ............................................................... 8  
+&emsp;&emsp;3.3.2 System Feature Explain Trigger Opportunities ...................................................... 9  
+&emsp;&emsp;3.3.3 System Feature Score Trigger Recency and Strength ............................................ 9  
+&emsp;&emsp;3.3.4 System Feature Provide Trigger Evidence ............................................................. 9  
+&emsp;3.4 System 4: Scoring and Prioritization ....................................................................... 10  
+&emsp;&emsp;3.4.1 System Feature Generate Prioritized Company List ................................................ 10  
+&emsp;&emsp;3.4.2 System Feature Filter and Re-rank Companies ....................................................... 10  
+&emsp;&emsp;3.4.3 System Feature Explain Company Rankings .......................................................... 10  
+&emsp;&emsp;3.4.4 System Feature Incorporate Buying Triggers into Fit Scoring ............................... 11  
+&emsp;3.5 System 5: Opportunity and Outreach ...................................................................... 11  
+&emsp;&emsp;3.5.1 System Feature Classify Company Opportunities ................................................ 11  
+&emsp;&emsp;3.5.2 System Feature Recommend Outreach Next Steps ............................................... 12  
+&emsp;3.6 System 6: Profiles and Export ................................................................................ 12  
+&emsp;&emsp;3.6.1 System Feature Generate Company Profiles ........................................................ 12  
+&emsp;&emsp;3.6.2 System Feature Export Lists and Profiles ............................................................. 12  
+&emsp;3.7 System 7: Evidence and Data Integrity .................................................................. 13  
+&emsp;&emsp;3.7.1 System Feature Cite Sources for All Facts ........................................................... 13  
+&emsp;&emsp;3.7.2 System Feature Report Missing Contacts and Triggers ......................................... 13  
+&emsp;&emsp;3.7.3 System Feature Restrict Information Sources ....................................................... 13  
 **4. System Interactions** ............................................................................................  
 &emsp;4.1 System Interaction Overview .............................................................................. 14  
 &emsp;4.2 Data Flow Between Systems ................................................................................ 14  
@@ -295,7 +294,14 @@ The final interface and functionality will be informed by team and stakeholder f
 <div style="page-break-after: always;"></div>
 
 ## 3. System Features and Requirements
-### SYS6: Profiles & Export
+### 3.[SYS1] Input & Configuration
+### [SYS2] Contacts & Roles
+### [SYS3] Buying Triggers
+### [SYS4] Scoring & Prioritization
+### [SYS5] Opportunity & Outreach
+### [SYS6] Profiles & Export
+### [SYS7] Evidence & Data Integrity
+
 #### Feature 1: View Company Profile - REQ15
 ##### Description and Priority
 The user views a profile that brings together the available information
