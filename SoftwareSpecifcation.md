@@ -378,7 +378,7 @@ The user exports the target company list or company information for use outside 
 **Open questions:** Does export apply to the filtered list, an individual profile, or both? Are CSV and PDF both required? How should missing and unverified information appear?
 
 
-### 3.7 System 7:Evidence & Data Integrity
+### 3.7 System 7: Evidence & Data Integrity
 #### 3.7.1 System Feature: Cite Sources for All Facts 
 #### 3.7.2 System Feature: Report Missing Contacts and Triggers
 #### 3.7.3 System Feature: Restrict Information Sources 
