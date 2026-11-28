@@ -1,14 +1,139 @@
-# FootInTheDoor Software Specification Doc
-
 Last Change: Nov 25, 2026
 
 - First pass for the specification: the user classes, the requirements grouped into systems with IDs, and how those systems interact.
 
-## User Classes
+# FootInTheDoor
+## Software Requirements Specification
 
-Two groups of people use the product. In the generalized product, each class repeats once per seller organization.
+**Version:** 0.1  
+**Prepared By:** Derrick Borden, Henry Hammer, Eric Makosch, Prashastha Nirwan, Arslan Sanabayev, & Gwen Trimarchi
 
-### Physical actors
+28-11-2026 
+
+<div style="page-break-after: always;"></div>
+
+### Table of Contents  
+**1. Introduction** ........................................................................................................ 1  
+&emsp;1.1 Purpose .............................................................................................................. 1  
+&emsp;1.2 Document Conventions ................................................................................................. 1  
+&emsp;1.3 Project Scope .................................................................................................. 1  
+&emsp;1.4 Intended Audience .................................................................................................. 1  
+**2. Overall Description** ............................................................................................. 3  
+&emsp;2.1 Product Perspective ............................................................................................. 3  
+&emsp;2.2 Product Features ............................................................................................... 3  
+&emsp;2.3 User Classes ......................................................................... 4  
+&emsp;&emsp;2.3.1 Physical Actors .............. 1  
+&emsp;&emsp;2.3.2 System Actors .............. 1  
+&emsp;2.4 System IDs ........................................................................................ 5  
+&emsp;2.5 Requirement IDs ............................................................................ 5  
+&emsp;2.6 External System Actors ............................................................................ 5  
+&emsp;2.7 Interactions Between Systems ............................................................................ 5  
+&emsp;2.8 Design Implementation ............................................................................ 5  
+&emsp;&emsp;2.8.1 Application Architecture .......... 2  
+&emsp;&emsp;2.8.2 Technology Stack (Proposed)  
+&emsp;&emsp;2.8.3 Data & Information Restrictions ............................................................................ 5  
+&emsp;&emsp;2.8.4 Input & Output Constraints ............................................................................ 5    
+&emsp;&emsp;2.8.5 User Interface Constraints ............................................................................ 5   
+&emsp;&emsp;2.8.6 Existing Prototype Limitations ............................................................................ 5  
+&emsp;2.9 Assumptions & Dependencies ............................................................................ 5  
+&emsp;&emsp;2.9.1 Assumptions ............................................................................ 5  
+&emsp;&emsp;2.9.2 Dependencies ............................................................................ 5  
+**3. System Features and Requirements** .................................................................. 6  
+&emsp;3.1 System & Requirement IDs ................... 6  
+&emsp;3.2 System 1: Input & Configuration .......................................................................... 6  
+&emsp;&emsp;3.2.1 System Feature Accept Target Company Spreadsheet ............................................. 6  
+&emsp;&emsp;3.2.2 System Feature Validate Input Data .......................................................................... 6  
+&emsp;&emsp;3.2.3 System Feature Manage Fit/Capability Categories ................................................... 7  
+&emsp;3.3 System 2: Contacts and Roles .................................................................................. 7  
+&emsp;&emsp;3.3.1 System Feature Identify Target Roles ....................................................................... 7  
+&emsp;&emsp;3.3.2 System Feature Associate Roles with Departments and Facilities ............................ 7  
+&emsp;&emsp;3.3.3 System Feature Identify and Verify Named Contacts ............................................... 8  
+&emsp;&emsp;3.3.4 System Feature Distinguish NMSDC Entry-Point Contacts .................................... 8  
+&emsp;3.4 System 3: Buying Triggers ....................................................................................... 8  
+&emsp;&emsp;3.4.1 System Feature Identify Buying Triggers ............................................................... 8  
+&emsp;&emsp;3.4.2 System Feature Explain Trigger Opportunities ...................................................... 9  
+&emsp;&emsp;3.4.3 System Feature Score Trigger Recency and Strength ............................................ 9  
+&emsp;&emsp;3.4.4 System Feature Provide Trigger Evidence ............................................................. 9  
+&emsp;3.5 System 4: Scoring and Prioritization ....................................................................... 10  
+&emsp;&emsp;3.5.1 System Feature Generate Prioritized Company List ................................................ 10  
+&emsp;&emsp;3.5.2 System Feature Filter and Re-rank Companies ....................................................... 10  
+&emsp;&emsp;3.5.3 System Feature Explain Company Rankings .......................................................... 10  
+&emsp;&emsp;3.5.4 System Feature Incorporate Buying Triggers into Fit Scoring ............................... 11  
+&emsp;3.6 System 5: Opportunity and Outreach ...................................................................... 11  
+&emsp;&emsp;3.6.1 System Feature Classify Company Opportunities ................................................ 11  
+&emsp;&emsp;3.6.2 System Feature Recommend Outreach Next Steps ............................................... 12  
+&emsp;3.7 System 6: Profiles and Export ................................................................................ 12  
+&emsp;&emsp;3.7.1 System Feature Generate Company Profiles ........................................................ 12  
+&emsp;&emsp;3.7.2 System Feature Export Lists and Profiles ............................................................. 12  
+&emsp;3.8 System 7: Evidence and Data Integrity .................................................................. 13  
+&emsp;&emsp;3.8.1 System Feature Cite Sources for All Facts ........................................................... 13  
+&emsp;&emsp;3.8.2 System Feature Report Missing Contacts and Triggers ......................................... 13  
+&emsp;&emsp;3.8.3 System Feature Restrict Information Sources ....................................................... 13  
+**4. System Interactions** ............................................................................................  
+&emsp;4.1 System Interaction Overview .............................................................................. 14  
+&emsp;4.2 Data Flow Between Systems ................................................................................ 14  
+&emsp;4.3 External Information Sources .............................................................................. 15  
+&emsp;4.4 User-System Interactions .................................................................................... 15  
+**5. External Interface Requirements** ...................................................................... 16  
+&emsp;5.1 User Interfaces ..................................................................................................... 16  
+&emsp;5.2 Spreadsheet Input Interface ................................................................................. 16  
+&emsp;5.3 Export Interfaces .................................................................................................. 17  
+&emsp;5.4 Public Information Sources .................................................................................. 17  
+**6. Other Nonfunctional Requirements** .................................................................. 18  
+&emsp;6.1 Performance Requirements .................................................................................. 18  
+&emsp;6.2 Data Accuracy and Reliability ............................................................................. 18  
+&emsp;6.3 Security and Privacy Requirements .................................................................... 18  
+&emsp;6.4 Usability Requirements ....................................................................................... 19  
+&emsp;6.5 Maintainability and Scalability ............................................................................ 19  
+**7. Open Technical Discussions** .................................................................. 18  
+
+<div style="page-break-after: always;"></div>
+
+## 1. Introduction
+### 1.1 Purpose
+The purpose of this Software Requirements Specification (SRS) is to define the functional and nonfunctional requirements for FootInTheDoor. This document describes the system's intended functionality, user classes, external interactions, technical constraints, and expected behavior.
+### 1.2 Document Conventions
+The following conventions are used throughout this document:
+1. **SYS (System ID):** Identifies one of the seven major systems/functional groupings.
+2. **REQ (Requirement ID):** Identifies an individual functional requirement.
+3. **Must:** Indicates a requirement that is absolutely essential for the implementation of the system.
+4. **Should:** Indicates a requirement that is desirable but may not be essential for the initial implementation.
+5. **Shall:** Used to express a mandatory system requirement.
+6. **May:** Used to describe an optional behavior or feature.
+7. **Sales Representative (Sales Rep):** Refers to the primary user responsible for reviewing prioritized companies and conducting business outreach.
+8. **Marketing Analyst:** Refers to the user responsible for preparing and maintaining the input company data and capability categories.
+### 1.3 Project Scope
+FootInTheDoor is a web application designed to help NMSDC-certified businesses identify and prioritize potential sales opportunities. It uses company information provided by users and publicly available information to help sales representatives determine which companies may be worth approaching.
+
+The application is intended to support the sales prospecting process by organizing company information, identifying potential business opportunities, and providing information that helps users prepare for outreach. FootInTheDoor is intended to assist sales representatives in making informed decisions, not replace their judgment or directly conduct sales outreach. The system will not guarantee that identified companies have an immediate purchasing need.
+
+The initial project scope is limited to the functionality and information sources described in this document. It does not include access to private company databases or information that is not publicly available or provided through the input spreadsheet.
+### 1.4 Intended Audience
+This document serves as a reference for the development team, project stakeholders, and intended users throughout the design, implementation, and testing phases. It establishes a shared understanding of the project's scope and requirements and provides a basis for evaluating whether the completed application meets its intended objectives.
+
+<div style="page-break-after: always;"></div>
+
+## 2. Overall Description
+### 2.1 Product Perspective
+FootInTheDoor is a standalone web application that users will access through a web browser. It is intended to complement existing sales and marketing workflows by providing a centralized location for reviewing and prioritizing potential customers.
+
+The application will use an input spreadsheet as its starting point and supplement that information with publicly available company information. Users will be able to review the results through the application's interface and export relevant information for use in their existing workflows.
+
+The system will consist of a frontend, backend, and persistent data storage. Its internal organization is divided into seven interconnected systems, which are described in Section 2.4.  
+### 2.2 Product Features
+FootInTheDoor will provide the following main capabilities:
+
+- Company Data Management: Import and maintain information about target companies.
+- Company Research: Gather publicly available information about companies, their facilities, contacts, and business developments.
+- Opportunity Prioritization: Evaluate and rank companies based on their fit with the user's organization's capabilities and potential buying opportunities.
+- Sales Support: Provide company information and recommendations to help users prepare for outreach.
+- Profiles and Export: Present relevant company information in individual profiles and allow users to export results.
+- Information Reliability: Provide supporting sources and identify information that could not be found.
+### 2.3 User Classes
+
+> Two groups of people use the product. In the generalized product, each class repeats once per seller organization.
+
+#### 2.3.1 Physical Actors
 
 | Class | Who | Main goals | Systems they use | Technical level |
 | --- | --- | --- | --- | --- |
@@ -17,27 +142,24 @@ Two groups of people use the product. In the generalized product, each class rep
 
 Question, should Curt/NMSDC admin have a "role"
 
-### System actors
+#### 2.3.2 System actors
 
-The system actors are the seven systems defined in the next section, plus one outside actor: **public information sources**, such as company websites, press releases, news, and job postings. The tool reads from these sources (as well as others that need to be decided on) but does not control them.
+The system actors are the seven systems defined in the next section, plus one external actor: **public information sources**, such as company websites, press releases, news, and job postings. The tool reads from these sources (as well as others that need to be decided on) but does not control them. Refer to 2.6 for more information about said external actor.
 
-## Systems and Requirement IDs
+### 2.4 Systems IDs
 
-Every requirement has an ID (REQ1-REQ22) and belongs to exactly one of seven systems (SYS1 to SYS7). The requirement wording below is unchanged from your list.
+| ID | System | What it does | Requirements | Main user |
+| --- | --- | --- | --- | --- |
+| SYS1 | Input & Configuration | Accepts the target company spreadsheet, checks it, and lets users manage fit/capability categories | REQ1–REQ3 | Marketing Analyst |
+| SYS2 | Contacts & Roles | Identifies target roles by department and facility, finds named contacts when possible, and keeps the NMSDC entry-point contact separate | REQ7–REQ10 | Sales Rep, through profiles |
+| SYS3 | Buying Triggers | Finds triggers with a date, source, and opportunity explanation, and scores each for recency and strength | REQ11, REQ12, REQ20, REQ21 | Sales Rep, through profiles |
+| SYS4 | Scoring & Prioritization | Combines fit and trigger scores into the ranked list, supports filter/re-rank, and explains the ranking | REQ4–REQ6, REQ22 | Sales Rep, Marketing Analyst |
+| SYS5 | Opportunity & Outreach | Classifies each company as a confirmed opportunity or potential need and recommends a next step | REQ13, REQ14 | Sales Rep, through profiles |
+| SYS6 | Profiles & Export | Builds one profile per company and exports the list and profiles | REQ15, REQ16 | Sales Rep |
+| SYS7 | Evidence & Data Integrity | Applies the sourcing rules to every fact, citations, "none found" statements, and allowed sources | REQ17–REQ19 | All |
 
-### The seven systems
-
-| System | What it does | Requirements | Main user |
-| --- | --- | --- | --- |
-| SYS1 Input & Configuration | Accepts the target company spreadsheet, checks it, and lets users manage fit/capability categories | REQ1–REQ3 | Marketing Analyst |
-| SYS2 Contacts & Roles | Identifies target roles by department and facility, finds named contacts when possible, and keeps the NMSDC entry-point contact separate | REQ7–REQ10 | Sales Rep, through profiles |
-| SYS3 Buying Triggers | Finds triggers with a date, source, and opportunity explanation, and scores each for recency and strength | REQ11, REQ12, REQ20, REQ21 | Sales Rep, through profiles |
-| SYS4 Scoring & Prioritization | Combines fit and trigger scores into the ranked list, supports filter/re-rank, and explains the ranking | REQ4–REQ6, REQ22 | Sales Rep, Marketing Analyst |
-| SYS5 Opportunity & Outreach | Classifies each company as a confirmed opportunity or potential need and recommends a next step | REQ13, REQ14 | Sales Rep, through profiles |
-| SYS6 Profiles & Export | Builds one profile per company and exports the list and profiles | REQ15, REQ16 | Sales Rep |
-| SYS7 Evidence & Data Integrity | Applies the sourcing rules to every fact, citations, "none found" statements, and allowed sources | REQ17–REQ19 | All |
-
-### Requirement register
+### 2.5 Requirement IDs
+>Every requirement has an ID (REQ1-REQ22) and belongs to exactly one of seven systems (SYS1-SYS7)
 
 | ID | Requirement | Priority | System |
 | --- | --- | --- | --- |
@@ -64,9 +186,23 @@ Every requirement has an ID (REQ1-REQ22) and belongs to exactly one of seven sys
 | REQ21 | System provides source/evidence of these buying triggers | Must | SYS3 |
 | REQ22 | Buying trigger recency and strength impact fit scoring. Stronger and more recent triggers increase prioritization for a target company | Must | SYS4 |
 
-## Interactions
+### 2.6 External System Actors
+>FootInTheDoor interacts with external information sources to gather relevant information about target companies, their employees, facilities, capabilites, and potential business opportunities. These sources provide information to the system but are not controlled or maintained by FootInTheDoor.
 
-**Data Flow diagram between systems here**
+| # | External Actor | Information Provided | Purpose |
+| --- | --- | --- | --- |
+| 1 | Company Websites | Company descriptions, locations, facilities, departments, and contact information | Identify company capabilities, facilities, and potential target roles|
+| 2 | Press Releases | Announcements about expansions, contracts, partnerships, investments, and other company developments | Identify potential buying triggers |
+| 3 | News & Business Publications | Company developments, acquisitions, new projects, and industry activity | Identify opportunities and relevant business events |
+| 4 | Job Postings | Open positions, departments, hiring activity, and required capabilities | Identify potential business needs and buying triggers |
+| 5 | Public Professional Profiles | Publicly available information about employees, job titles, and responsibilities | Identify potential contacts and target roles |
+
+>The system does not control the availability, accuracy, or publication of information from these external sources.  Information gathered from them must follow the sourcing and data integrity requirements defined in SYS7.  
+>Only information provided through the input spreadsheet or publicly available sources may be used, as specified in REQ19.
+
+### 2.7 Interactions Between Systems
+
+>**Data Flow diagram between systems here**
 
 | # | From → to | What passes | Requirements |
 | --- | --- | --- | --- |
@@ -83,21 +219,90 @@ Every requirement has an ID (REQ1-REQ22) and belongs to exactly one of seven sys
 | 11 | SYS6 → Sales rep | One profile per company, the ranked list, and the export file | REQ15, REQ16 |
 | 12 | Sales rep → SYS4 | Request to filter or re-rank by capability, and to see why a company ranked where it did | REQ5, REQ6 |
 
-SYS7 applies inside SYS2, SYS3, SYS5, and SYS6 (REQ17 to REQ19).
+>SYS7 applies inside SYS2, SYS3, SYS5, and SYS6 (REQ17 to REQ19).
+### 2.8 Design Implementation Constraints
+FootInTheDoor will be developed as a web application. Users will interact with the system through a web browser, while the frontend communicates with a backend responsible for processing requests and managing access to stored data.
 
-## Detailed System Requirements
+The following constraints and technical considerations influence the design and implementation of the application.
+
+#### 2.8.1 Application Architecture
+- The frontend will provide the user interface through which users interact with the application.
+- The backend will handle application logic, process requests, and manage access to stored information.
+The frontend and backend will communicate through a web API.
+- The application will require a database or equivalent persistent storage solution to maintain company information, contacts, buying triggers, scores, and supporting source references.
+
+#### 2.8.2 Technology Stack (Proposed)
+| Area | Technology | Purpose | Status |
+| --- | --- | --- | --- |
+| Frontend | React with TypeScript | Build the user interface, including the target list, company profiles, filters, and import/export interactions | Confirmed |
+| Page structure and styling | HTML and CSS | Provide the structure, layout, and visual styling of the web application | Confirmed |
+| Backend | .NET with C# | Implement server-side functionality and provide data to the frontend | Confirmed |
+| Web API | ASP.NET Core | Proposed framework for communication between the frontend and backend | Proposed |
+| API Documentation | Swagger UI | Formatted documentation of readable API response bodies for frontend development | Confirmed |
+| Database | To be determined; PostgreSQL and SQLite are options for consideration | Store company records, contacts, buying triggers, scores, and source information | Undecided |
+| Version control | Git and GitHub | Manage source code, track changes, and support team collaboration | Planned |
+| Development environment | Visual Studio Code or another suitable editor | Allow team members to develop and maintain the application | Individual preference |
+| Research and AI tools | To be determined | Support research or analysis if those capabilities are included in the approved scope | Undecided |
+| Hosting and deployment | To be determined | Make the application available to its intended users | Undecided |
+
+#### 2.8.3 Data and Information Restrictions
+- The system may only use information provided through the input spreadsheet or publicly available information, as specified in REQ19.
+- Factual information presented by the system must include supporting source references, as specified in REQ17.
+- The system must distinguish between verified and unverified contact information, as specified in REQ9.
+- The system must explicitly identify when contacts or buying triggers cannot be found, as specified in REQ18.
+- Information from private or unauthorized sources must not be used.
+
+#### 2.8.4 Input and Output Constraints
+- The system must accept spreadsheet files containing target company information, as specified in REQ1.
+- The system must validate uploaded information and report missing or malformed fields, as specified in REQ2.
+- The system must allow users to export company lists and profiles to spreadsheet or document formats, as specified in REQ16.
+- The specific supported file formats and export options will be determined during implementation.
+
+#### 2.8.5 User Interface Contraints
+- The application must be accessible through a web browser.
+- The interface must accommodate users who primarily work with spreadsheets and email and are not necessarily familiar with software development.
+- Users should be able to upload spreadsheets, review company rankings, examine company profiles, and export information without requiring programming knowledge.
+- The interface should present company rankings, contact information, buying triggers, and supporting evidence in a digestible format.
+
+#### 2.8.6 Existing Prototype Limitations
+The repository contains three stakeholder prototypes: a ranked prospect dashboard, a company profile workspace, and a buying-signal inbox.  
+These prototypes were developed using HTML, CSS, and JavaScript and demonstrate possible user workflows and interface layouts.  
+The prototypes use placeholder data and do not currently provide a persistent database or backend. They will serve as references for the final React and TypeScript frontend rather than as the completed implementation of the application.  
+The final interface and functionality will be informed by team and stakeholder feedback.
+
+### 2.9 Assumptions and Dependencies 
+>The development and operation of FootInTheDoor rely on several assumptions regarding user input, external information, and the availability of supporting resources. These assumptions and dependencies establish the conditions under which the system is expected to operate.
+
+#### 2.9.1 Assumptions
+1. Input Data Availability: The Marketing Analyst or another authorized user will provide a spreadsheet containing the initial list of target companies and their associated information.
+2. Input Data Accuracy: The information provided in the input spreadsheet is assumed to be reasonably accurate and to identify the intended target companies.
+3. Company Information: The input spreadsheet is expected to contain relevant information such as capability fit, NMSDC contacts, industry or sector, OEM/manufacturer type, and available facilities.
+4. Public Information Availability: Relevant information about target companies, including their facilities, employees, business activities, and potential buying triggers, is assumed to be available through public sources. However, the amount of available information may vary between companies.
+5. User Knowledge: Sales representatives are assumed to understand their organization's capabilities and be able to evaluate the relevance of identified business opportunities.
+6. User Technical Experience: Users are assumed to have basic computer skills and familiarity with tools such as spreadsheets and email. Programming or software development knowledge is not expected.
+7. Opportunity Evaluation: A buying trigger may indicate a potential business need, but it does not guarantee that a company intends to purchase a product or service.
+8. Company Identification: Company names and identifying information supplied through the spreadsheet are assumed to be sufficient for the system to distinguish between intended target companies.  
+
+#### 2.9.2 Dependencies
+1. Input Spreadsheet: SYS1 depends on the availability of a properly formatted target company spreadsheet to initialize the company's records and capability information.
+2. External Information Sources: SYS2 and SYS3 depend on publicly available information to identify target roles, named contacts, company developments, and buying triggers.
+3. Internet Access: The application depends on an active internet connection to allow users to access the web application and retrieve information from external public sources.
+4. External Source Availability: The system depends on external websites and publications remaining accessible. Changes to website structure, removed content, or unavailable pages may affect the system's ability to retrieve information.
+5. User-Maintained Information: The accuracy and relevance of capability categories and initial company information depend on the information supplied and maintained by the user organization.
+6. Database Availability: The application depends on a functioning database or persistent storage solution to maintain company records, contacts, buying triggers, scores, and supporting source references.
+7. Backend and API Availability: The frontend depends on the backend and its API to process requests, retrieve information, and provide the application's functionality.
+
+<div style="page-break-after: always;"></div>
+
+## 3. System Features and Requirements
 ### SYS6: Profiles & Export
-
 #### Feature 1: View Company Profile - REQ15
-
 ##### Description and Priority
-
 The user views a profile that brings together the available information
 about a target company, including fit, contacts, buying triggers,
-opportunity classification, and a recommended next step.
+opportunity classification, and a recommended next step.  
 
 **Priority:** Must
-
 ##### Stimulus/Response Sequence
 
 **Precondition:** The target company exists in the system.
@@ -165,38 +370,21 @@ the user that the export failed.
 profile, or both? Are CSV and PDF both required? How should missing and
 unverified information appear?
 
-## Proposed Technology Stack
+<div style="page-break-after: always;"></div>
 
-FootInTheDoor will be developed as a web application. Users will interact
-with the system through a web browser. The frontend will communicate with
-a backend that processes requests and manages access to stored data.
+### 4. System Interactions
+ 
+<div style="page-break-after: always;"></div>
 
-| Area | Technology | Purpose | Status |
-| --- | --- | --- | --- |
-| Frontend | React with TypeScript | Build the user interface, including the target list, company profiles, filters, and import/export interactions | Confirmed |
-| Page structure and styling | HTML and CSS | Provide the structure, layout, and visual styling of the web application | Confirmed |
-| Backend | .NET with C# | Implement server-side functionality and provide data to the frontend | Confirmed |
-| Web API | ASP.NET Core | Proposed framework for communication between the frontend and backend | Proposed |
-| API Documentation | Swagger UI | Formatted documentation of readable API response bodies for frontend development | Confirmed |
-| Database | To be determined; PostgreSQL and SQLite are options for consideration | Store company records, contacts, buying triggers, scores, and source information | Undecided |
-| Version control | Git and GitHub | Manage source code, track changes, and support team collaboration | Planned |
-| Development environment | Visual Studio Code or another suitable editor | Allow team members to develop and maintain the application | Individual preference |
-| Research and AI tools | To be determined | Support research or analysis if those capabilities are included in the approved scope | Undecided |
-| Hosting and deployment | To be determined | Make the application available to its intended users | Undecided |
+### 5. External Interface Requirements
 
-### Relationship to Existing Prototypes
+<div style="page-break-after: always;"></div>
 
-The repository contains three stakeholder prototypes: a ranked prospect
-dashboard, a company profile workspace, and a buying-signal inbox. These
-prototypes were created with HTML, CSS, and JavaScript and illustrate
-possible user workflows and interface layouts.
+### 6. Other Nonfunctional Requirements
 
-The prototypes use placeholder data and do not currently provide a
-persistent database or backend. They will serve as references for the
-React and TypeScript frontend, with the final interface informed by
-team and stakeholder feedback.
+<div style="page-break-after: always;"></div>
 
-### Open Technical Decisions
+### 7. Open Technical Decisions
 
 The team will select the database, hosting environment, testing tools,
 and any research or AI services during system design. The frontend and
