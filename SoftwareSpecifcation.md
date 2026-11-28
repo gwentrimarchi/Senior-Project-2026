@@ -41,18 +41,51 @@ Last Change: Nov 25, 2026
 **3. System Features and Requirements** .................................................................. 6  
 &emsp;3.1 System 1: Input & Configuration .......................................................................... 6  
 &emsp;&emsp;3.1.1 System Feature 1: Accept Target Company Spreadsheet ............................................. 6  
+&emsp;&emsp;&emsp;3.1.1.1 Description & Priority ....................................................................... 7   
+&emsp;&emsp;&emsp;3.1.1.2 Stimulus/Response Sequences ....................................................................... 7   
+&emsp;&emsp;&emsp;3.1.1.3 Functional Requirements ....................................................................... 7 
 &emsp;&emsp;3.1.2 System Feature 2: Validate Input Data .......................................................................... 6  
-&emsp;&emsp;3.1.3 System Feature 3: Manage Fit/Capability Categories ................................................... 7  
-&emsp;3.2 System 2: Contacts and Roles .................................................................................. 7  
-&emsp;&emsp;3.2.1 System Feature 1: Identify Target Roles ....................................................................... 7  
+&emsp;&emsp;&emsp;3.1.2.1 Description & Priority ....................................................................... 7   
+&emsp;&emsp;&emsp;3.1.2.2 Stimulus/Response Sequences ....................................................................... 7   
+&emsp;&emsp;&emsp;3.1.2.3 Functional Requirements ....................................................................... 7 
+&emsp;&emsp;3.1.3 System Feature 3: Manage Fit/Capability Categories ................................................... 7 
+&emsp;&emsp;&emsp;3.1.3.1 Description & Priority ....................................................................... 7   
+&emsp;&emsp;&emsp;3.1.3.2 Stimulus/Response Sequences ....................................................................... 7   
+&emsp;&emsp;&emsp;3.2.1.3 Functional Requirements ....................................................................... 7  
+&emsp;3.2 System 2: Contacts and Roles .................................................................................. 7   
+&emsp;&emsp;3.2.1 System Feature 1: Identify Target Roles ....................................................................... 7   
+&emsp;&emsp;&emsp;3.2.1.1 Description & Priority ....................................................................... 7   
+&emsp;&emsp;&emsp;3.2.1.2 Stimulus/Response Sequences ....................................................................... 7   
+&emsp;&emsp;&emsp;3.2.1.3 Functional Requirements ....................................................................... 7   
 &emsp;&emsp;3.2.2 System Feature 2: Associate Roles with Departments and Facilities ............................ 7  
+&emsp;&emsp;&emsp;3.2.2.1 Description & Priority ....................................................................... 7    
+&emsp;&emsp;&emsp;3.2.2.2 Stimulus/Response Sequences ....................................................................... 7   
+&emsp;&emsp;&emsp;3.2.2.3 Functional Requirements ....................................................................... 7  
 &emsp;&emsp;3.2.3 System Feature 3: Identify and Verify Named Contacts ............................................... 8  
+&emsp;&emsp;&emsp;3.2.3.1 Description & Priority ....................................................................... 7  
+&emsp;&emsp;&emsp;3.2.3.2 Stimulus/Response Sequences ....................................................................... 7  
+&emsp;&emsp;&emsp;3.2.3.3 Functional Requirements ....................................................................... 7  
 &emsp;&emsp;3.2.4 System Feature 4: Distinguish NMSDC Entry-Point Contacts .................................... 8  
-&emsp;3.3 System 3: Buying Triggers ....................................................................................... 8  
+&emsp;&emsp;&emsp;3.2.4.1 Description & Priority ....................................................................... 7   
+&emsp;&emsp;&emsp;3.2.4.2 Stimulus/Response Sequences ....................................................................... 7  
+&emsp;&emsp;&emsp;3.2.4.3 Functional Requirements ....................................................................... 7  
+&emsp;3.3 System 3: Buying Triggers ....................................................................................... 8   
 &emsp;&emsp;3.3.1 System Feature 1: Identify Buying Triggers ............................................................... 8  
+&emsp;&emsp;&emsp;3.3.1.1 Description & Priority ....................................................................... 7   
+&emsp;&emsp;&emsp;3.3.1.2 Stimulus/Response Sequences ....................................................................... 7   
+&emsp;&emsp;&emsp;3.3.1.3 Functional Requirements ....................................................................... 7   
 &emsp;&emsp;3.3.2 System Feature 2: Explain Trigger Opportunities ...................................................... 9  
+&emsp;&emsp;&emsp;3.3.2.1 Description & Priority ....................................................................... 7   
+&emsp;&emsp;&emsp;3.3.2.2 Stimulus/Response Sequences ....................................................................... 7   
+&emsp;&emsp;&emsp;3.3.2.3 Functional Requirements ....................................................................... 7  
 &emsp;&emsp;3.3.3 System Feature 3: Score Trigger Recency and Strength ............................................ 9  
+&emsp;&emsp;&emsp;3.3.3.1 Description & Priority ....................................................................... 7   
+&emsp;&emsp;&emsp;3.3.3.2 Stimulus/Response Sequences ....................................................................... 7   
+&emsp;&emsp;&emsp;3.3.3.3 Functional Requirements ....................................................................... 7  
 &emsp;&emsp;3.3.4 System Feature 4: Provide Trigger Evidence ............................................................. 9  
+&emsp;&emsp;&emsp;3.3.4.1 Description & Priority ....................................................................... 7   
+&emsp;&emsp;&emsp;3.3.4.2 Stimulus/Response Sequences ....................................................................... 7   
+&emsp;&emsp;&emsp;3.3.4.3 Functional Requirements ....................................................................... 7  
 &emsp;3.4 System 4: Scoring and Prioritization ....................................................................... 10  
 &emsp;&emsp;3.4.1 System Feature 1: Generate Prioritized Company List ................................................ 10  
 &emsp;&emsp;3.4.2 System Feature 2: Filter and Re-rank Companies ....................................................... 10  
@@ -264,10 +297,10 @@ The frontend and backend will communicate through a web API.
 - The interface should present company rankings, contact information, buying triggers, and supporting evidence in a digestible format.
 
 #### 2.8.6 Existing Prototype Limitations
-The repository contains three stakeholder prototypes: a ranked prospect dashboard, a company profile workspace, and a buying-signal inbox.  
-These prototypes were developed using HTML, CSS, and JavaScript and demonstrate possible user workflows and interface layouts.  
-The prototypes use placeholder data and do not currently provide a persistent database or backend. They will serve as references for the final React and TypeScript frontend rather than as the completed implementation of the application.  
-The final interface and functionality will be informed by team and stakeholder feedback.
+- The repository contains three stakeholder prototypes: a ranked prospect dashboard, a company profile workspace, and a buying-signal inbox.  
+- These prototypes were developed using HTML, CSS, and JavaScript and demonstrate possible user workflows and interface layouts.  
+- The prototypes use placeholder data and do not currently provide a persistent database or backend. They will serve as references for the final React and TypeScript frontend rather than as the completed implementation of the application.  
+- The final interface and functionality will be informed by team and stakeholder feedback.
 
 ### 2.9 Assumptions and Dependencies 
 >The development and operation of FootInTheDoor rely on several assumptions regarding user input, external information, and the availability of supporting resources. These assumptions and dependencies establish the conditions under which the system is expected to operate.
@@ -295,17 +328,18 @@ The final interface and functionality will be informed by team and stakeholder f
 
 ## 3. System Features and Requirements
 ### 3.1 System 1: Input & Configuration
-#### 3.1.1 System Feature 1: Accept Target Company Spreadsheet
-#### 3.1.2 System Feature 2: Validate Input Data 
-#### 3.1.3 System Feature 3: Manage Fit/Capability Categories
-
+#### System Overview
+#### Data Flows
+#### **3.1.1 System Feature 1: Accept Target Company Spreadsheet**
+#### **3.1.2 System Feature 2: Validate Input Data**
+#### **3.1.3 System Feature 3: Manage Fit/Capability Categories**
 
 ### 3.2 System 2: Contacts & Roles
-## System Overview
+#### System Overview
  
 SYS2 turns a target company into a short list of people to approach. It works in two steps: first it decides **which roles** to approach (3.2.1, 3.2.2), then it looks for **named people** in those roles (3.2.3). It also carries the NMSDC corporate contact from the input sheet but is kept separate from anyone SYS2 finds (3.2.4).
  
-### Data flows
+#### Data flows
  
 | Direction | What passes | Requirements |
 | --- | --- | --- |
@@ -316,7 +350,7 @@ SYS2 turns a target company into a short list of people to approach. It works in
  
 SYS7 applies to everything SYS2 shows: each role, contact, and facility cites a source (REQ17), and an empty result says so (REQ18).
  
-### Objects used by SYS2
+#### Objects used by SYS2
  
 | Object | Attributes | Notes |
 | --- | --- | --- |
@@ -325,7 +359,7 @@ SYS7 applies to everything SYS2 shows: each role, contact, and facility cites a 
 | NMSDC entry-point contact | Name and details as given in the input sheet | Comes from the input while target role and contacts come from research. Never counted as a found contact |
 | Facility | Name, location, what is made there, source | Read from the input sheet. In the current sheet only 29 of 83 companies have facility data |
  
-### Proposed role catalogue (draft)
+#### Proposed role catalogue (draft)
  
 SYS2 needs a fixed list of departments to choose from. TODO: get feedback from Sanbor on a finalised version of this. This is an example of what that would look like.
  
@@ -339,13 +373,13 @@ SYS2 needs a fixed list of departments to choose from. TODO: get feedback from S
 
 A department is only suggested for a capability when the company's fit score for it is above 0, so a role is never proposed for a capability the company does not use.
 
-#### 3.2.1 System Feature 1: Identify Target Roles 
+#### **3.2.1 System Feature 1: Identify Target Roles** 
 
-##### 3.2.1.1 Description and Priority
+#### 3.2.1.1 Description and Priority
  
 For each company, the system identifies specific target roles to approach (REQ7). **Priority: Must.** A role is a job function at the company, for example, supplier quality engineer.
  
-##### 3.2.1.2 Stimulus/Response Sequences
+#### 3.2.1.2 Stimulus/Response Sequences
  
 **Stimulus:** A validated company row is passed from SYS1 (flow 3), or a sales rep opens that company's profile.
  
@@ -369,7 +403,7 @@ For each company, the system identifies specific target roles to approach (REQ7)
 - *Fit is 0 for every capability:* the system proposes no roles and says why.
 - *Public sources give no evidence of a role:* the role is still listed from the catalogue and marked "suggested, not found at this company".
 - *Public sources are unreachable:* the system lists catalogue roles only and says that no search was completed.
-##### 3.2.1.3 Functional Requirements
+#### 3.2.1.3 Functional Requirements
  
 | ID | Requirement | Relation |
 | --- | --- | --- |
@@ -378,13 +412,13 @@ For each company, the system identifies specific target roles to approach (REQ7)
 | FREQ1.3 | The system shall state when no target role can be identified | Includes REQ18 |
 | FREQ1.4 | The system shall list target roles in the company profile | Connects REQ15 |
 
-#### 3.2.2 System Feature 2: Associate Roles with Departments and Facilities 
+#### **3.2.2 System Feature 2: Associate Roles with Departments and Facilities** 
 
-##### 3.2.2.1 Description and Priority
+#### 3.2.2.1 Description and Priority
  
 When facility data is available, target roles are tied to a specific department and location/facility (REQ8). **Priority: Must.** This is the more specific form of 3.2.1: instead of "a sourcing manager at the company", the output is "a sourcing manager at the plant in this city".
  
-##### 3.2.2.2 Stimulus/Response Sequences
+#### 3.2.2.2 Stimulus/Response Sequences
  
 **Stimulus:** Feature 3.2.1 produces roles for a company whose input row lists facilities.
  
@@ -407,7 +441,7 @@ When facility data is available, target roles are tied to a specific department 
 - *Facility cell cannot be read* SYS1 reports it as a validation issue (REQ2) and SYS2 treats the company as having no facility data.
 - *Facility matches no capability:* the facility is listed without roles, with a note.
 
-##### 3.2.2.3 Functional Requirements
+#### 3.2.2.3 Functional Requirements
  
 | ID | Requirement | Relation |
 | --- | --- | --- |
@@ -416,13 +450,13 @@ When facility data is available, target roles are tied to a specific department 
 | FREQ3.3 | When no facility data exists, the system shall show roles at company level and say so | Includes REQ18 |
 | FREQ4.4 | The system shall show the facility's name and location next to each facility-level role | Connects REQ15 |
 
-#### 3.2.3 System Feature 3: Identify and Verify Named Contacts 
+#### **3.2.3 System Feature 3: Identify and Verify Named Contacts** 
 
-##### 3.2.3.1 Description and Priority
+#### 3.2.3.1 Description and Priority
  
 If a named contact is found, the system shows contact information and its source, marked as either verified or unverified (REQ9). **Priority: Should.** Contact details are only those that are publicly published. The system **never** guesses an email address or phone number (REQ19).
  
-##### 3.2.3.2 Stimulus/Response Sequences
+#### 3.2.3.2 Stimulus/Response Sequences
  
 **Stimulus:** SYS2 has target roles for a company (3.2.1) and searches public sources for people in them.
  
@@ -453,7 +487,7 @@ If a named contact is found, the system shows contact information and its source
 | Verified | ... |
 | Unverified | ... |
  
-##### 3.2.3.3 Functional Requirements
+#### 3.2.3.3 Functional Requirements
  
 | ID | Requirement | Relation |
 | --- | --- | --- |
@@ -463,13 +497,13 @@ If a named contact is found, the system shows contact information and its source
 | FREQ3.4 | The system shall state when no named contact is found for a role | Includes REQ18 |
 | FREQ3.5 | The system shall use only publicly available information for contacts | Includes REQ19 |
 
-#### 3.2.4 System Feature 4: Distinguish NMSDC Entry-Point Contacts
+#### **3.2.4 System Feature 4: Distinguish NMSDC Entry-Point Contacts**
 
-##### 3.2.4.1 Description and Priority
+#### 3.2.4.1 Description and Priority
  
 The NMSDC corporate contact is shown only as an entry point and kept visibly distinct from any new contacts identified (REQ10). **Priority: Should.** This person is the corporate supplier-diversity contact from the NMSDC member list.
  
-##### 3.2.4.2 Stimulus/Response Sequences
+#### 3.2.4.2 Stimulus/Response Sequences
  
 **Stimulus:** A company profile is built for a company whose input row has an NMSDC contact.
  
@@ -489,7 +523,7 @@ The NMSDC corporate contact is shown only as an entry point and kept visibly dis
 - *No NMSDC contact in the input row:* the block reads "No NMSDC contact provided".
 - *The same person is also found by research:* the person appears in both places, each labelled by where it came from.
 
-##### 3.2.4.3 Functional Requirements
+#### 3.2.4.3 Functional Requirements
  
 | ID | Requirement | Relation |
 | --- | --- | --- |
@@ -721,12 +755,9 @@ The system provides the source and evidence of each buying trigger (REQ21). **Pr
 #### 3.4.3 System Feature 3: Explain Company Rankings 
 #### 3.4.4 System Feature 4: Incorporate Buying Triggers into Fit Scoring 
 
-
 ### 3.5 System 5: Opportunity & Outreach
 #### 3.5.1 System Feature 1: Classify Company Opportunities
 #### 3.5.2 System Feature 2: Recommend Outreach Next Steps
-
-<div style="page-break-after: always;"></div>
 
 ### 3.6 System 6: Profiles & Export
 #### 3.6.1 System Feature 1: Generate Company Profiles (REQ15)
