@@ -301,10 +301,202 @@ The final interface and functionality will be informed by team and stakeholder f
 
 
 ### 3.2 System 2: Contacts & Roles
+## System Overview
+ 
+SYS2 turns a target company into a short list of people to approach. It works in two steps: first it decides **which roles** to approach (3.2.1, 3.2.2), then it looks for **named people** in those roles (3.2.3). It also carries the NMSDC corporate contact from the input sheet but is kept separate from anyone SYS2 finds (3.2.4).
+ 
+### Data flows
+ 
+| Direction | What passes | Requirements |
+| --- | --- | --- |
+| Public information sources → SYS2 | Public information about roles, people, and company news | REQ19 |
+| SYS1 → SYS2 | Validated company rows: facilities, NMSDC contact, capability fit | REQ1, REQ8, REQ10 |
+| SYS2 → SYS5 | Target roles and contacts, used to classify the company and recommend a next step | REQ13, REQ14 |
+| SYS2 → SYS6 | Target roles, contacts, and their sources, shown in the company profile | REQ7, REQ8, REQ9, REQ15 |
+ 
+SYS7 applies to everything SYS2 shows: each role, contact, and facility cites a source (REQ17), and an empty result says so (REQ18).
+ 
+### Objects used by SYS2
+ 
+| Object | Attributes | Notes |
+| --- | --- | --- |
+| Target role | Role title, department, capability it serves, facility (optional), reason it was chosen, source | A job title/function, as opposed to an individual contact |
+| Contact | Full name, job title, linked target role, business contact details (as published), source, date found, verification status | A named person in a target role |
+| NMSDC entry-point contact | Name and details as given in the input sheet | Comes from the input while target role and contacts come from research. Never counted as a found contact |
+| Facility | Name, location, what is made there, source | Read from the input sheet. In the current sheet only 29 of 83 companies have facility data |
+ 
+### Proposed role catalogue (draft)
+ 
+SYS2 needs a fixed list of departments to choose from. TODO: get feedback from Sanbor on a finalised version of this. This is an example of what that would look like.
+ 
+| Department | Typical titles | Chosen when |
+| --- | --- | --- |
+| Procurement / sourcing | Sourcing manager, commodity buyer, supply chain manager | Always. This is the buyer |
+| Engineering (design) | Electrical engineer, product design engineer | Fit is 2 or 3 for PCB Assembly, Wire Harness, Cable Assembly, or Box Build |
+| Manufacturing / operations | Plant manager, manufacturing engineer, operations director | A facility is known, or fit is 2 or 3 for Plastic Injection or Box Build |
+| Quality / program management | Supplier quality engineer, program manager | Fit is 3 for any capability, or a trigger names a new program |
+| Supplier diversity | Supplier diversity manager | Covered by the NMSDC entry-point contact, not by SYS2 |
+
+A department is only suggested for a capability when the company's fit score for it is above 0, so a role is never proposed for a capability the company does not use.
+
 #### 3.2.1 System Feature 1: Identify Target Roles 
+
+##### 3.2.1.1 Description and Priority
+ 
+For each company, the system identifies specific target roles to approach (REQ7). **Priority: Must.** A role is a job function at the company, for example, supplier quality engineer.
+ 
+##### 3.2.1.2 Stimulus/Response Sequences
+ 
+**Stimulus:** A validated company row is passed from SYS1 (flow 3), or a sales rep opens that company's profile.
+ 
+**Preconditions**
+- The company passed SYS1 validation (REQ2).
+- At least one capability fit score for the company is above 0.
+
+**Steps**
+1. The system lists the company's capabilities with a fit score above 0.
+2. For each, it picks departments from the role catalogue and suggests titles within each department.
+3. It searches public sources for evidence that those roles exist at the company.
+4. It records each target role with its department, the capability it serves, the reason it was chosen, and its source.
+5. It sends the roles on to SYS5 and SYS6.
+
+**Postconditions**
+
+- The company has at least one target role, or a statement that none was found (REQ18).
+- Every role has a source or a stated catalogue rule behind it (REQ17).
+
+**Abnormal paths** 
+- *Fit is 0 for every capability:* the system proposes no roles and says why.
+- *Public sources give no evidence of a role:* the role is still listed from the catalogue and marked "suggested, not found at this company".
+- *Public sources are unreachable:* the system lists catalogue roles only and says that no search was completed.
+##### 3.2.1.3 Functional Requirements
+ 
+| ID | Requirement | Relation |
+| --- | --- | --- |
+| FREQ1.1 | The system shall choose target roles from the role catalogue using the company's capability fit scores | Connects REQ1 |
+| FREQ1.2 | Each target role shall show its department, the capability it serves, and why it was chosen | Includes REQ17 |
+| FREQ1.3 | The system shall state when no target role can be identified | Includes REQ18 |
+| FREQ1.4 | The system shall list target roles in the company profile | Connects REQ15 |
+
 #### 3.2.2 System Feature 2: Associate Roles with Departments and Facilities 
+
+##### 3.2.2.1 Description and Priority
+ 
+When facility data is available, target roles are tied to a specific department and location/facility (REQ8). **Priority: Must.** This is the more specific form of 3.2.1: instead of "a sourcing manager at the company", the output is "a sourcing manager at the plant in this city".
+ 
+##### 3.2.2.2 Stimulus/Response Sequences
+ 
+**Stimulus:** Feature 3.2.1 produces roles for a company whose input row lists facilities.
+ 
+**Preconditions**
+- The input row has facility data inluding name, location, and what is made there, with a source.
+- Feature 3.2.1 has produced at least one role for the company.
+
+**Steps**
+1. The system reads each facility from the input row.
+2. It matches each facility's description to the company's capabilities.
+3. For each match, it attaches the roles from 3.2.1 to that facility. A manufacturing or operations role is always added for a facility.
+4. It records the facility name, location, and source with each role.
+
+**Postconditions**
+- Each role is shown either at a named facility or at company level.
+- The profile says whether facility data was available.
+
+**Abnormal paths**
+- *No facility data in the input:* roles stay at company level and the profile says "no facility data provided".
+- *Facility cell cannot be read* SYS1 reports it as a validation issue (REQ2) and SYS2 treats the company as having no facility data.
+- *Facility matches no capability:* the facility is listed without roles, with a note.
+
+##### 3.2.2.3 Functional Requirements
+ 
+| ID | Requirement | Relation |
+| --- | --- | --- |
+| FREQ2.1 | When a company has facility data, the system shall attach each target role to a facility and a department | Specializes REQ7 |
+| FREQ2.2 | The system shall use only facilities listed in the input, and shall cite the source given there | Includes REQ17; Connects REQ19 |
+| FREQ3.3 | When no facility data exists, the system shall show roles at company level and say so | Includes REQ18 |
+| FREQ4.4 | The system shall show the facility's name and location next to each facility-level role | Connects REQ15 |
+
 #### 3.2.3 System Feature 3: Identify and Verify Named Contacts 
+
+##### 3.2.3.1 Description and Priority
+ 
+If a named contact is found, the system shows contact information and its source, marked as either verified or unverified (REQ9). **Priority: Should.** Contact details are only those that are publicly published. The system **never** guesses an email address or phone number (REQ19).
+ 
+##### 3.2.3.2 Stimulus/Response Sequences
+ 
+**Stimulus:** SYS2 has target roles for a company (3.2.1) and searches public sources for people in them.
+ 
+**Preconditions**
+ - The company has at least one target role.
+- Public sources can be reached.
+
+**Steps**
+1. For each target role, the system searches public sources for a person who holds it at the company.
+2. For each person found, it records full name, job title, the role it matches, any published business contact details, the source, and the date it was found.
+3. It sets the verification status using the verification rule (proposed below).
+4. It sends the contacts to SYS5 and SYS6.
+
+**Postconditions**
+- Each contact shows information, a source, and a status of Verified or Unverified.
+- Roles with no contact found say so (REQ18).
+
+**Abnormal paths**
+- *No named contact found for a role:* the role stays in the profile with "no named contact found".
+- *Sources disagree* (different people for the same role): both are listed as Unverified, each with its source.
+- *Source gives a name but no contact details:* the contact is shown with name, title, and source only.
+- *Source is old and possibly out of date* (TODO: determine this timeframe): the contact is Unverified and the source date is shown.
+
+**TODO: Verification rule (how we mark a souce as verified or not)**
+ 
+| Status | Rule |
+| --- | --- |
+| Verified | ... |
+| Unverified | ... |
+ 
+##### 3.2.3.3 Functional Requirements
+ 
+| ID | Requirement | Relation |
+| --- | --- | --- |
+| FREQ3.1 | When a named contact is found, the system shall show their name, title, and published contact details | Extends REQ7 |
+| FREQ3.2 | Each contact shall show its source and the date it was found | Includes REQ17 |
+| FREQ3.3 | Each contact shall be marked Verified or Unverified under the verification rule | Connects REQ13 |
+| FREQ3.4 | The system shall state when no named contact is found for a role | Includes REQ18 |
+| FREQ3.5 | The system shall use only publicly available information for contacts | Includes REQ19 |
+
 #### 3.2.4 System Feature 4: Distinguish NMSDC Entry-Point Contacts
+
+##### 3.2.4.1 Description and Priority
+ 
+The NMSDC corporate contact is shown only as an entry point and kept visibly distinct from any new contacts identified (REQ10). **Priority: Should.** This person is the corporate supplier-diversity contact from the NMSDC member list.
+ 
+##### 3.2.4.2 Stimulus/Response Sequences
+ 
+**Stimulus:** A company profile is built for a company whose input row has an NMSDC contact.
+ 
+**Preconditions**
+- The input row was validated by SYS1.
+
+**Steps**
+1. The system reads the NMSDC contact from the input row (flow 3).
+2. It shows the contact in its own block, labelled "NMSDC entry point", apart from the found contacts and target roles.
+3. It shows the contact exactly as given in the input and names the input spreadsheet as the source.
+
+**Postconditions**
+- The profile has a labelled entry-point block.
+- The entry-point contact never appears in the list of found contacts and is not counted toward 3.2.3 or toward the opportunity classification.
+
+**Abnormal paths**
+- *No NMSDC contact in the input row:* the block reads "No NMSDC contact provided".
+- *The same person is also found by research:* the person appears in both places, each labelled by where it came from.
+
+##### 3.2.4.3 Functional Requirements
+ 
+| ID | Requirement | Relation |
+| --- | --- | --- |
+| FREQ4.1 | The system shall show the NMSDC contact in a separate, labelled block | Connects REQ15 |
+| FREQ4.2 | The system shall not mix the NMSDC contact with contacts found by research | Connects REQ9 |
+| FREQ4.3 | The system shall cite the input spreadsheet as the source of the NMSDC contact | Includes REQ17 |
+| FREQ4.4 | When the input has no NMSDC contact, the system shall say so | Includes REQ18 |
 
 
 ### 3.3 System 3: Buying Triggers
