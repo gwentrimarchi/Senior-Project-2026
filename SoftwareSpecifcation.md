@@ -40,34 +40,34 @@ Last Change: Nov 25, 2026
 &emsp;&emsp;2.9.2 Dependencies ............................................................................ 5  
 **3. System Features and Requirements** .................................................................. 6  
 &emsp;3.1 System 1: Input & Configuration .......................................................................... 6  
-&emsp;&emsp;3.1.1 System Feature Accept Target Company Spreadsheet ............................................. 6  
-&emsp;&emsp;3.1.2 System Feature Validate Input Data .......................................................................... 6  
-&emsp;&emsp;3.1.3 System Feature Manage Fit/Capability Categories ................................................... 7  
+&emsp;&emsp;3.1.1 System Feature 1: Accept Target Company Spreadsheet ............................................. 6  
+&emsp;&emsp;3.1.2 System Feature 2: Validate Input Data .......................................................................... 6  
+&emsp;&emsp;3.1.3 System Feature 3: Manage Fit/Capability Categories ................................................... 7  
 &emsp;3.2 System 2: Contacts and Roles .................................................................................. 7  
-&emsp;&emsp;3.2.1 System Feature Identify Target Roles ....................................................................... 7  
-&emsp;&emsp;3.2.2 System Feature Associate Roles with Departments and Facilities ............................ 7  
-&emsp;&emsp;3.2.3 System Feature Identify and Verify Named Contacts ............................................... 8  
-&emsp;&emsp;3.2.4 System Feature Distinguish NMSDC Entry-Point Contacts .................................... 8  
+&emsp;&emsp;3.2.1 System Feature 1: Identify Target Roles ....................................................................... 7  
+&emsp;&emsp;3.2.2 System Feature 2: Associate Roles with Departments and Facilities ............................ 7  
+&emsp;&emsp;3.2.3 System Feature 3: Identify and Verify Named Contacts ............................................... 8  
+&emsp;&emsp;3.2.4 System Feature 4: Distinguish NMSDC Entry-Point Contacts .................................... 8  
 &emsp;3.3 System 3: Buying Triggers ....................................................................................... 8  
-&emsp;&emsp;3.3.1 System Feature Identify Buying Triggers ............................................................... 8  
-&emsp;&emsp;3.3.2 System Feature Explain Trigger Opportunities ...................................................... 9  
-&emsp;&emsp;3.3.3 System Feature Score Trigger Recency and Strength ............................................ 9  
-&emsp;&emsp;3.3.4 System Feature Provide Trigger Evidence ............................................................. 9  
+&emsp;&emsp;3.3.1 System Feature 1: Identify Buying Triggers ............................................................... 8  
+&emsp;&emsp;3.3.2 System Feature 2: Explain Trigger Opportunities ...................................................... 9  
+&emsp;&emsp;3.3.3 System Feature 3: Score Trigger Recency and Strength ............................................ 9  
+&emsp;&emsp;3.3.4 System Feature 4: Provide Trigger Evidence ............................................................. 9  
 &emsp;3.4 System 4: Scoring and Prioritization ....................................................................... 10  
-&emsp;&emsp;3.4.1 System Feature Generate Prioritized Company List ................................................ 10  
-&emsp;&emsp;3.4.2 System Feature Filter and Re-rank Companies ....................................................... 10  
-&emsp;&emsp;3.4.3 System Feature Explain Company Rankings .......................................................... 10  
-&emsp;&emsp;3.4.4 System Feature Incorporate Buying Triggers into Fit Scoring ............................... 11  
+&emsp;&emsp;3.4.1 System Feature 1: Generate Prioritized Company List ................................................ 10  
+&emsp;&emsp;3.4.2 System Feature 2: Filter and Re-rank Companies ....................................................... 10  
+&emsp;&emsp;3.4.3 System Feature 3: Explain Company Rankings .......................................................... 10  
+&emsp;&emsp;3.4.4 System Feature 4: Incorporate Buying Triggers into Fit Scoring ............................... 11  
 &emsp;3.5 System 5: Opportunity and Outreach ...................................................................... 11  
-&emsp;&emsp;3.5.1 System Feature Classify Company Opportunities ................................................ 11  
-&emsp;&emsp;3.5.2 System Feature Recommend Outreach Next Steps ............................................... 12  
+&emsp;&emsp;3.5.1 System Feature 1: Classify Company Opportunities ................................................ 11  
+&emsp;&emsp;3.5.2 System Feature 2: Recommend Outreach Next Steps ............................................... 12  
 &emsp;3.6 System 6: Profiles and Export ................................................................................ 12  
-&emsp;&emsp;3.6.1 System Feature Generate Company Profiles ........................................................ 12  
-&emsp;&emsp;3.6.2 System Feature Export Lists and Profiles ............................................................. 12  
+&emsp;&emsp;3.6.1 System Feature 1: Generate Company Profiles ........................................................ 12  
+&emsp;&emsp;3.6.2 System Feature 2: Export Lists and Profiles ............................................................. 12  
 &emsp;3.7 System 7: Evidence and Data Integrity .................................................................. 13  
-&emsp;&emsp;3.7.1 System Feature Cite Sources for All Facts ........................................................... 13  
-&emsp;&emsp;3.7.2 System Feature Report Missing Contacts and Triggers ......................................... 13  
-&emsp;&emsp;3.7.3 System Feature Restrict Information Sources ....................................................... 13  
+&emsp;&emsp;3.7.1 System Feature 1: Cite Sources for All Facts ........................................................... 13  
+&emsp;&emsp;3.7.2 System Feature 2: Report Missing Contacts and Triggers ......................................... 13  
+&emsp;&emsp;3.7.3 System Feature 3: Restrict Information Sources ....................................................... 13  
 **4. System Interactions** ............................................................................................  
 &emsp;4.1 System Interaction Overview .............................................................................. 14  
 &emsp;4.2 Data Flow Between Systems ................................................................................ 14  
@@ -294,23 +294,47 @@ The final interface and functionality will be informed by team and stakeholder f
 <div style="page-break-after: always;"></div>
 
 ## 3. System Features and Requirements
-### 3.[SYS1] Input & Configuration
-### [SYS2] Contacts & Roles
-### [SYS3] Buying Triggers
-### [SYS4] Scoring & Prioritization
-### [SYS5] Opportunity & Outreach
-### [SYS6] Profiles & Export
-### [SYS7] Evidence & Data Integrity
+### 3.1 System 1: Input & Configuration
+#### 3.1.1 System Feature 1: Accept Target Company Spreadsheet
+#### 3.1.2 System Feature 2: Validate Input Data 
+#### 3.1.3 System Feature 3: Manage Fit/Capability Categories
 
-#### Feature 1: View Company Profile - REQ15
+
+### 3.2 System 2: Contacts & Roles
+#### 3.2.1 System Feature 1: Identify Target Roles 
+#### 3.2.2 System Feature 2: Associate Roles with Departments and Facilities 
+#### 3.2.3 System Feature 3: Identify and Verify Named Contacts 
+#### 3.2.4 System Feature 4: Distinguish NMSDC Entry-Point Contacts
+
+
+### 3.3 System 3: Buying Triggers
+#### 3.3.1 System Feature 1: Identify Buying Triggers 
+#### 3.3.2 System Feature 2: Explain Trigger Opportunities 
+#### 3.3.3 System Feature 3: Score Trigger Recency and Strength 
+#### 3.3.4 System Feature 4: Provide Trigger Evidence 
+
+
+### 3.4 System 4: Scoring & Prioritization
+#### 3.4.1 System Feature 1: Generate Prioritized Company List 
+#### 3.4.2 System Feature 2: Filter and Re-rank Companies 
+#### 3.4.3 System Feature 3: Explain Company Rankings 
+#### 3.4.4 System Feature 4: Incorporate Buying Triggers into Fit Scoring 
+
+
+### 3.5 System 5: Opportunity & Outreach
+#### 3.5.1 System Feature 1: Classify Company Opportunities
+#### 3.5.2 System Feature 2: Recommend Outreach Next Steps
+
+<div style="page-break-after: always;"></div>
+
+### 3.6 System 6: Profiles & Export
+#### 3.6.1 System Feature 1: Generate Company Profiles (REQ15)
 ##### Description and Priority
-The user views a profile that brings together the available information
-about a target company, including fit, contacts, buying triggers,
-opportunity classification, and a recommended next step.  
+The user views a profile that brings together the available information about a target company, including fit, contacts, buying triggers, opportunity classification, and a recommended next step.  
 
 **Priority:** Must
-##### Stimulus/Response Sequence
 
+##### Stimulus/Response Sequence
 **Precondition:** The target company exists in the system.
 
 1. The user selects a company from the target list.
@@ -318,63 +342,46 @@ opportunity classification, and a recommended next step.
 3. The user selects a source reference.
 4. The system displays or opens the associated source information.
 
-**Postcondition:** The user can review the company's information and
-supporting evidence.
+**Postcondition:** The user can review the company's information and supporting evidence.
 
 **Abnormal paths:**
 - If the profile cannot be loaded, the system displays an error message.
-- If a contact or buying trigger has not been found, the profile indicates
-  that no contact or trigger was found, as required by REQ18.
+- If a contact or buying trigger has not been found, the profile indicates that no contact or trigger was found, as required by REQ18.
 
 ##### Functional Requirements
+- **REQ15:** The system shall present one profile per company that combines fit, target roles and contacts, buying triggers, opportunity classification, and a recommended next step.
+- The system shall display source references for profile information in accordance with REQ17.
+- The system shall distinguish the NMSDC entry-point contact from newly identified contacts in accordance with REQ10.
 
-- **REQ15:** The system shall present one profile per company that combines
-  fit, target roles and contacts, buying triggers, opportunity classification,
-  and a recommended next step.
-- The system shall display source references for profile information in
-  accordance with REQ17.
-- The system shall distinguish the NMSDC entry-point contact from newly
-  identified contacts in accordance with REQ10.
-
-**Open questions:** Which profile fields are required for the initial
-release? How should the interface distinguish research pending from
-research completed with no finding?
-
-
-#### Feature 2: Export Company Information - REQ16
-
+**Open questions:** Which profile fields are required for the initial release? How should the interface distinguish research pending from research completed with no finding?
+#### 3.6.2 System Feature 2: Export Lists and Profiles (REQ16)
 ##### Description and Priority
-
-The user exports the target company list or company information for use
-outside the application.
+The user exports the target company list or company information for use outside the application.
 
 **Priority:** Must
 
 ##### Stimulus/Response Sequence
-
 **Precondition:** Company information is available to export.
 
 1. The user selects an export action.
-2. The system prepares an export containing the applicable company
-   information.
+2. The system prepares an export containing the applicable company information.
 3. The system provides the export file to the user.
 
-**Postcondition:** The user has an export file for use outside the
-application.
+**Postcondition:** The user has an export file for use outside the application.
 
-**Abnormal path:** If the export cannot be completed, the system informs
-the user that the export failed.
+**Abnormal path:** If the export cannot be completed, the system informs the user that the export failed.
 
 ##### Functional Requirements
+- **REQ16:** The system shall allow the output list and company profiles to be exported to a spreadsheet or document.
+- The team shall define which fields and source references are included in each export.
 
-- **REQ16:** The system shall allow the output list and company profiles
-  to be exported to a spreadsheet or document.
-- The team shall define which fields and source references are included
-  in each export.
+**Open questions:** Does export apply to the filtered list, an individual profile, or both? Are CSV and PDF both required? How should missing and unverified information appear?
 
-**Open questions:** Does export apply to the filtered list, an individual
-profile, or both? Are CSV and PDF both required? How should missing and
-unverified information appear?
+
+### 3.7 System 7:Evidence & Data Integrity
+#### 3.7.1 System Feature: Cite Sources for All Facts 
+#### 3.7.2 System Feature: Report Missing Contacts and Triggers
+#### 3.7.3 System Feature: Restrict Information Sources 
 
 <div style="page-break-after: always;"></div>
 
