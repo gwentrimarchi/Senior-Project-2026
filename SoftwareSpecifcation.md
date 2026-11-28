@@ -723,8 +723,86 @@ The system provides the source and evidence of each buying trigger (REQ21). **Pr
 
 
 ### 3.5 System 5: Opportunity & Outreach
+#### System Overview
+SYS5 uses buying triggers and their evidence from SYS3 to classify each target company and recommend a first outreach step. It uses target roles and contacts from SYS2 when available. SYS6 displays the classification, its reason, and the recommended next step in the company profile. The sales representative decides whether to act on the recommendation and conducts any outreach.
+
+##### Data flows
+| Direction | What passes | Requirements |
+| --- | --- | --- |
+| SYS2 ? SYS5 | Target roles and contacts | REQ7?REQ10, REQ14 |
+| SYS3 ? SYS5 | Buying triggers with evidence, scores, and search outcome | REQ13, REQ14, REQ18, REQ20 |
+| SYS4 ? SYS5 | Scored companies | REQ13, REQ14 |
+| SYS5 ? SYS6 | Opportunity classification with reasoning and recommended next step | REQ13?REQ15 |
+
+#### Objects used by SYS5
+| Object | Attributes | Notes |
+| --- | --- | --- |
+| Opportunity classification | Company, classification, reason, supporting sources, trigger search outcome | One classification per company |
+| Outreach recommendation | Company, suggested action, supporting trigger and source, capability, contact or role when available | The action may be a research step if no trigger supports outreach |
+
 #### 3.5.1 System Feature 1: Classify Company Opportunities
+##### 3.5.1.1 Description and Priority
+The system classifies each company as a **confirmed opportunity** or a **potential need** and explains the evidence behind the classification (REQ13). **Priority: Must.**
+
+Under the draft rule in 3.3, a public supplier call or request for proposals (RFP) that names a capability the seller offers qualifies as a confirmed opportunity. Other signals, such as a facility expansion that suggests demand for a seller capability, support a potential need. The rule is pending confirmation with Sanbor.
+
+##### 3.5.1.2 Stimulus/Response Sequences
+**Stimulus:** SYS3 returns buying trigger results for a target company.
+
+**Preconditions**
+- The company passed input validation in SYS1.
+- SYS3 has reported the outcome of the trigger search.
+
+**Steps**
+1. The system checks whether any trigger is a supplier call or RFP that names a capability the seller offers.
+2. The system assigns **Confirmed Opportunity** if qualifying evidence is available. Otherwise, it assigns **Potential Need** and explains what evidence is available.
+3. The system passes the classification, reason, and any supporting source references to SYS6.
+
+**Postconditions**
+- The company profile shows the classification and its reason. When a trigger supports the classification, the profile shows its source.
+
+**Abnormal paths**
+- *The completed search finds no trigger:* The profile shows **Potential Need** with the reason "No buying trigger found."
+- *The search could not be completed:* The profile shows that the search is incomplete. The system classifies the opportunity using the evidence found so far.
+
+##### 3.5.1.3 Functional Requirements
+| ID | Requirement | Relation |
+| --- | --- | --- |
+| FREQ9.1 | The system shall classify each target company as a confirmed opportunity or a potential need and provide a reason for the classification. | Implements REQ13 |
+| FREQ9.2 | The system shall cite the supporting source when the classification relies on a buying trigger. | Includes REQ17 |
+| FREQ9.3 | The system shall distinguish a completed search that found no trigger from a search that could not be completed. | Supports REQ18 |
+
 #### 3.5.2 System Feature 2: Recommend Outreach Next Steps
+##### 3.5.2.1 Description and Priority
+The system recommends a first action the sales representative can take based on an identified buying trigger (REQ14). **Priority: Should.** The recommendation identifies the relevant trigger and seller capability and points the representative to a contact, target role, or published supplier channel when available.
+
+##### 3.5.2.2 Stimulus/Response Sequences
+**Stimulus:** SYS5 has classified a target company.
+
+**Preconditions**
+- The buying trigger search outcome is available. Target roles and contacts may also be available.
+
+**Steps**
+1. The system selects a buying trigger that supports the classification and an outreach action. If several triggers qualify, it picks the one with the highest strength score, then the highest recency score, then the most recent event date. If the triggers are still tied, it may use any of the tied triggers.
+2. If the trigger source provides supplier submission instructions, the recommendation directs the representative to those instructions. Otherwise, it uses the relevant contact or target role when available.
+3. The system provides one suggested action and its supporting source reference to SYS6 for display in the company profile.
+
+**Postconditions**
+- The representative can see the suggested action and any trigger that supports it.
+
+**Abnormal paths**
+- *A target role is available but no named contact is found:* The recommendation names the role and includes its department or facility when available.
+- *Only an NMSDC contact is available:* The recommendation may suggest asking the NMSDC contact for an introduction. The profile labels the contact as the NMSDC entry point.
+- *A trigger is available but no contact, role, or supplier channel is available:* The recommendation suggests reviewing the cited source for the relevant department or a public supplier contact.
+- *No buying trigger supports an outreach action:* The profile shows the search outcome and suggests reviewing the available company information.
+- *An incomplete search finds a trigger that supports outreach:* The profile shows the recommendation and flags the search as incomplete.
+
+##### 3.5.2.3 Functional Requirements
+| ID | Requirement | Relation |
+| --- | --- | --- |
+| FREQ10.1 | When a buying trigger supports an outreach action, the system should recommend one first step and identify the trigger and its source. | Implements REQ14, supports REQ17 |
+| FREQ10.2 | The system should use available supplier instructions, contact information, or target roles to make the recommendation actionable. | Connects REQ7?REQ10 |
+| FREQ10.3 | If no buying trigger supports an outreach action, the system should display the search outcome and suggest a research step. | Connects REQ14, REQ18 |
 
 <div style="page-break-after: always;"></div>
 
