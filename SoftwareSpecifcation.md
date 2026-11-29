@@ -1,6 +1,7 @@
-Last Change: Nov 25, 2026
+Last Change: Nov 28, 2026
 
-- First pass for the specification: the user classes, the requirements grouped into systems with IDs, and how those systems interact.
+- Nov 28, 2026: added SYS7 (3.7): source citation rules, search outcome states, and the allowed source list.
+- Nov 25, 2026: First pass for the specification: the user classes, the requirements grouped into systems with IDs, and how those systems interact.
 
 # FootInTheDoor
 ## Software Requirements Specification
@@ -284,7 +285,7 @@ The system actors are the seven systems defined in the next section, plus one ex
 | 11 | SYS6 → Sales rep | One profile per company, the ranked list, and the export file | REQ15, REQ16 |
 | 12 | Sales rep → SYS4 | Request to filter or re-rank by capability, and to see why a company ranked where it did | REQ5, REQ6 |
 
->SYS7 applies inside SYS2, SYS3, SYS5, and SYS6 (REQ17 to REQ19).
+>SYS7 applies inside SYS1, SYS2, SYS3, SYS5, and SYS6 (REQ17 to REQ19).
 ### 2.8 Design Implementation Constraints
 FootInTheDoor will be developed as a web application. Users will interact with the system through a web browser, while the frontend communicates with a backend responsible for processing requests and managing access to stored data.
 
@@ -1068,9 +1069,198 @@ The user exports the target company list or company information for use outside 
 
 
 ### 3.7 System 7: Evidence & Data Integrity
-#### 3.7.1 System Feature: Cite Sources for All Facts 
-#### 3.7.2 System Feature: Report Missing Contacts and Triggers
-#### 3.7.3 System Feature: Restrict Information Sources 
+#### System Overview
+
+SYS7 is different from the other six systems. It is not a step in the pipeline. It is a set of rules that the other systems apply whenever they store or show information. It has three rules:
+
+1. **Every fact cites a source** (3.7.1, REQ17).
+2. **Missing information is stated.** The system says when nothing was found, and keeps that separate from "not searched yet" and "search could not be completed" (3.7.2, REQ18).
+3. **Only allowed sources are used:** the input spreadsheet and publicly available information (3.7.3, REQ19).
+
+SYS7 applies inside SYS1, SYS2, SYS3, SYS5, and SYS6. A fact that breaks one of these rules is not shown to the user.
+
+##### Data flows
+
+| Direction | What passes | Requirements |
+| --- | --- | --- |
+| SYS7 → SYS1, SYS2, SYS3 | Allowed source list and the fields a source reference must include | REQ17, REQ19 |
+| SYS1, SYS2, SYS3 → SYS7 | Each item found, with its source, to be checked before it is stored | REQ17, REQ19 |
+| SYS2, SYS3 → SYS7 | The outcome of each search (found, none found, incomplete) | REQ18 |
+| SYS7 → SYS5 | Search outcomes, so a classification can tell "no trigger found" from "search incomplete" | REQ13, REQ18 |
+| SYS7 → SYS6 | Source references for each fact, and the statements to show for empty sections | REQ15, REQ17, REQ18 |
+| SYS7 → Marketing Analyst *(proposed)* | Log of excluded and flagged items, with reasons, for review | REQ17, REQ19 |
+
+#### Objects used by SYS7
+
+| Object | Attributes | Notes |
+| --- | --- | --- |
+| Source reference | Source type (input spreadsheet or public source), source category, link or document name, publisher, publication date, retrieval date, excerpt or summary, link status | Every fact links to one or more. For spreadsheet data the reference is the import and row number. The trigger **evidence** in SYS3 is a source reference with all fields filled in |
+| Search outcome | Company, search area (target roles, named contacts, buying triggers), state, date run, source categories checked, source categories that could not be reached | One per company per search area. Replaced each time the search runs again |
+| Allowed source list | Source category, allowed or not allowed, conditions of use, reason | Maintained by the development team. Not edited by users in the initial release |
+| Excluded item | Company, item description, source, reason excluded, date | Kept for review. Never shown as a fact |
+
+#### Search outcome states
+
+Used by SYS2, SYS3, SYS5, and SYS6 whenever a section of the profile could be empty.
+
+| State | Meaning | What the profile shows (example) |
+| --- | --- | --- |
+| Not yet searched | No search has run for this company and area | "Research pending" |
+| Found | At least one item was found and passed the SYS7 checks | The items, each with its source |
+| None found | Every planned source category was reached and nothing was found | Contacts: "No named contact found (searched 28-11-2026)". Triggers: "No signal found" (3.3.1) |
+| Incomplete | One or more source categories could not be reached | "Search incomplete: job postings could not be reached" |
+| Not provided | The value comes from the input spreadsheet and the cell was blank | "No facility data provided" |
+
+"Not provided" describes the input. "None found" describes research. The two are never merged, so the user can tell whether to fix the spreadsheet or accept that public sources had nothing.
+
+#### Allowed source list (draft)
+
+TODO: confirm with Sanbor and NMSDC, and check each source's terms of use before implementation.
+
+| Source category | Allowed? | Conditions |
+| --- | --- | --- |
+| Input spreadsheet | Yes | Cited by import and row number |
+| Company websites | Yes | Page must be public, with no login |
+| Press releases | Yes | Must have a named publisher (the company or a wire service) |
+| News and business publications | Yes | Must have a named publisher. Articles behind a paywall are not used |
+| Job postings | Yes | Must be publicly listed. The posting date is the event date |
+| Public professional profiles | Yes, with conditions | Only information the person has made public, and only where the site's terms allow it. TODO: confirm which sites qualify |
+| Content behind a login or paywall | No | A reader could not check it (see 3.3.4) |
+| Private or paid company databases | No | Outside project scope (1.3) |
+| Items with no named publisher, rumors, or anonymous posts | No | Not reliable enough to cite (see 3.3.1) |
+| Guessed or generated contact details (for example, an email built from a name pattern) | No | Not a source. The system never guesses contact details (see 3.2.3) |
+
+#### 3.7.1 System Feature 1: Cite Sources for All Facts
+
+##### 3.7.1.1 Description and Priority
+
+Every fact shown, including contacts, triggers, and facilities, cites a source (REQ17). **Priority: Must.**
+
+A **fact** is anything the system presents as true about a company: a facility, a target role found at the company, a named contact, a buying trigger, or an input value such as industry or NMSDC contact. A **derived result** is something the system works out from facts: a score, a ranking, a classification, a recommended next step, or a role suggested from the catalogue. Derived results do not cite an outside source. Instead, they name the facts and the rule they were built from. If AI or summarization tools are used (see 2.8.2), their output counts as a derived result and must cite the sources it summarizes.
+
+##### 3.7.1.2 Stimulus/Response Sequences
+
+**Stimulus:** SYS1, SYS2, or SYS3 produces a fact to store, or SYS6 shows a fact on a profile or in an export.
+
+**Preconditions**
+- The fact came from the input spreadsheet or from a source that passed 3.7.3.
+
+**Steps**
+1. The system that produced the fact attaches at least one source reference.
+2. SYS7 checks that the reference has the required fields for its source type:
+   - Input spreadsheet: import and row number.
+   - Public source: link or document name, publisher, retrieval date, and publication date when the source gives one.
+3. If the reference is complete, the fact is stored with it and passed on.
+4. When the fact is shown, SYS6 places the citation next to it. The user can select the citation to see the source details and open the link.
+5. For a derived result, the system shows the facts and the rule it used (for example, "Potential Need: facility expansion, 14-09-2026, source: company press release").
+
+**Postconditions**
+- Every fact shown has at least one source reference the user can open.
+- Every derived result names the facts and the rule behind it.
+
+**Abnormal paths**
+- *Fact has no source reference:* it is not stored or shown, and it is recorded as an excluded item with the reason "no source".
+- *Reference is missing a required field:* the fact is not shown, and is recorded as an excluded item naming the missing field. A missing publication date is allowed if the source does not give one, and the date is shown as "unknown".
+- *Source link stops working:* the fact stays, the saved excerpt and retrieval date are shown, and the link is marked unavailable (same rule as 3.3.4).
+- *Two sources disagree about the same fact:* both are shown, each with its own source. For contacts, both are marked Unverified (3.2.3).
+- *Facility in the input has no listed source:* the facility is cited to the input spreadsheet row and SYS1 has already reported a Warning (3.1.2).
+
+##### 3.7.1.3 Functional Requirements
+
+| ID | Requirement | Relation |
+| --- | --- | --- |
+| FREQ17.1 | The system shall link every stored fact to at least one source reference | Implements REQ17 |
+| FREQ17.2 | A source reference for public information shall include a link or document name, the publisher, the retrieval date, and the publication date when available | Specializes REQ17 |
+| FREQ17.3 | A source reference for spreadsheet data shall name the import and the row number | Specializes REQ17; Connects REQ1 |
+| FREQ17.4 | The system shall not show a fact that has no complete source reference | Specializes REQ17 |
+| FREQ17.5 | Each derived result (score, ranking, classification, recommendation, or catalogue role) shall name the facts and rule it is based on | Connects REQ6, REQ13, REQ14 |
+| FREQ17.6 | The user shall be able to open the source of any fact from the company profile | Connects REQ15 |
+| FREQ17.7 | Exports shall include the source reference for each fact | Connects REQ16 |
+
+#### 3.7.2 System Feature 2: Report Missing Contacts and Triggers
+
+##### 3.7.2.1 Description and Priority
+
+When no contact or trigger is found, the system says so (REQ18). **Priority: Must.** An empty section must never look the same as a section that has not been searched yet. REQ18 names contacts and triggers, but the same search outcome states are applied to every part of a profile that can be empty: target roles, named contacts, buying triggers, facilities, and the NMSDC contact.
+
+##### 3.7.2.2 Stimulus/Response Sequences
+
+**Stimulus:** A search in SYS2 or SYS3 finishes or fails, or SYS6 shows a profile section with no items.
+
+**Preconditions**
+- The company passed SYS1 validation.
+
+**Steps**
+1. When a search starts, the system records which source categories it plans to check.
+2. When the search ends, the system records a search outcome with the state, the date, and which source categories were reached.
+3. If no items were found and every planned source category was reached, the state is **None found**. If any category could not be reached, the state is **Incomplete**.
+4. SYS6 shows the matching statement in place of the empty section, with the search date.
+5. SYS5 uses the state when classifying the company, so that "No buying trigger found" is only given after a complete search (3.5.1).
+6. Empty results are kept empty. They are never stored as a score of 0.
+
+**Postconditions**
+- Every profile section that can be empty shows either items or a statement of its state.
+- The statement tells the user whether information is missing from the input, was not found, or was not fully searched.
+
+**Abnormal paths**
+- *Some source categories fail but items are still found:* the state is **Found**, and the profile adds a note that the search was incomplete.
+- *The search is run again:* the previous outcome is replaced, and the profile shows the new state and date.
+- *Input cell is blank* (for example, no NMSDC contact or no facility data): the state is **Not provided** and the profile says so (3.2.2, 3.2.4).
+- *Search never started* (for example, research is still queued): the state is **Not yet searched** and the profile shows "Research pending".
+
+##### 3.7.2.3 Functional Requirements
+
+| ID | Requirement | Relation |
+| --- | --- | --- |
+| FREQ18.1 | The system shall record a search outcome for each company and search area (target roles, named contacts, buying triggers) | Implements REQ18 |
+| FREQ18.2 | When a complete search finds nothing, the system shall say so in place of the empty section and show the search date | Implements REQ18 |
+| FREQ18.3 | The system shall show "None found", "Incomplete", and "Not yet searched" as different states | Specializes REQ18; Connects FREQ5.4, FREQ9.3 |
+| FREQ18.4 | The system shall show missing input values as "not provided", separately from research that found nothing | Specializes REQ18; Connects FREQ10.6 |
+| FREQ18.5 | The system shall not store missing results as a score of 0 or fill them in | Connects REQ20, FREQ10.5 |
+| FREQ18.6 | Exports shall include the state statement for each empty section | Connects REQ16 |
+
+#### 3.7.3 System Feature 3: Restrict Information Sources
+
+##### 3.7.3.1 Description and Priority
+
+The system can only use the provided input spreadsheet and publicly available information (REQ19). **Priority: Must.** In practice this means every item is checked against the allowed source list above before it is stored. Items that fail the check are excluded and logged, never shown.
+
+##### 3.7.3.2 Stimulus/Response Sequences
+
+**Stimulus:** SYS2 or SYS3 retrieves an item from an outside source, or SYS1 reads a value from the spreadsheet.
+
+**Preconditions**
+- The allowed source list is available.
+
+**Steps**
+1. The system identifies the source category of the item (for example, press release or job posting).
+2. It checks the category against the allowed source list.
+3. It checks the conditions of use: the page is public with no login or paywall, the publisher is named, and the excerpt can be saved.
+4. If every check passes, the item is passed on with its source reference (3.7.1).
+5. If any check fails, the item is discarded and recorded as an excluded item with the reason.
+
+**Postconditions**
+- Every stored item comes from the input spreadsheet or an allowed public source.
+- Every excluded item has a recorded reason.
+
+**Abnormal paths**
+- *Source category cannot be identified:* the item is not used and is recorded as an excluded item for review.
+- *Spreadsheet value:* the input spreadsheet is always an allowed source, so steps 2 and 3 are skipped. SYS1 validation (3.1.2) still applies.
+- *Page needs a login or payment:* the item is not used (same rule as 3.3.4).
+- *Source was public when retrieved but later moves behind a login:* the item is kept with its saved excerpt and retrieval date, and the link is marked unavailable.
+- *A site's terms of use do not allow automated access:* the site is not searched. TODO: confirm how terms of use will be checked.
+- *A user supplies a document* (for example, a pdf): TODO: decide whether user-supplied documents count as allowed input. If they do, they are cited by document name and page (3.3.4).
+
+##### 3.7.3.3 Functional Requirements
+
+| ID | Requirement | Relation |
+| --- | --- | --- |
+| FREQ19.1 | The system shall use only the input spreadsheet and source categories on the allowed source list | Implements REQ19 |
+| FREQ19.2 | The system shall not use content that requires a login, payment, or private access | Specializes REQ19 |
+| FREQ19.3 | The system shall not use items that have no named publisher | Specializes REQ19 |
+| FREQ19.4 | The system shall not guess or generate contact details | Specializes REQ19; Connects FREQ3.5 |
+| FREQ19.5 | The system shall record each excluded item and the reason it was excluded | Connects REQ19 |
+| FREQ19.6 | The system should not search sites whose terms of use do not allow automated access | Connects REQ19 |
 
 <div style="page-break-after: always;"></div>
 
