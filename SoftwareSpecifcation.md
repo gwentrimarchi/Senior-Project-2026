@@ -43,15 +43,15 @@ Last Change: Nov 25, 2026
 &emsp;&emsp;3.1.1 System Feature 1: Accept Target Company Spreadsheet ............................................. 6  
 &emsp;&emsp;&emsp;3.1.1.1 Description & Priority ....................................................................... 7   
 &emsp;&emsp;&emsp;3.1.1.2 Stimulus/Response Sequences ....................................................................... 7   
-&emsp;&emsp;&emsp;3.1.1.3 Functional Requirements ....................................................................... 7 
+&emsp;&emsp;&emsp;3.1.1.3 Functional Requirements ....................................................................... 7  
 &emsp;&emsp;3.1.2 System Feature 2: Validate Input Data .......................................................................... 6  
-&emsp;&emsp;&emsp;3.1.2.1 Description & Priority ....................................................................... 7   
-&emsp;&emsp;&emsp;3.1.2.2 Stimulus/Response Sequences ....................................................................... 7   
-&emsp;&emsp;&emsp;3.1.2.3 Functional Requirements ....................................................................... 7 
-&emsp;&emsp;3.1.3 System Feature 3: Manage Fit/Capability Categories ................................................... 7 
-&emsp;&emsp;&emsp;3.1.3.1 Description & Priority ....................................................................... 7   
+&emsp;&emsp;&emsp;3.1.2.1 Description & Priority ....................................................................... 7    
+&emsp;&emsp;&emsp;3.1.2.2 Stimulus/Response Sequences ....................................................................... 7    
+&emsp;&emsp;&emsp;3.1.2.3 Functional Requirements ....................................................................... 7  
+&emsp;&emsp;3.1.3 System Feature 3: Manage Fit/Capability Categories ................................................... 7   
+&emsp;&emsp;&emsp;3.1.3.1 Description & Priority ....................................................................... 7    
 &emsp;&emsp;&emsp;3.1.3.2 Stimulus/Response Sequences ....................................................................... 7   
-&emsp;&emsp;&emsp;3.2.1.3 Functional Requirements ....................................................................... 7  
+&emsp;&emsp;&emsp;3.2.1.3 Functional Requirements ....................................................................... 7   
 &emsp;3.2 System 2: Contacts and Roles .................................................................................. 7   
 &emsp;&emsp;3.2.1 System Feature 1: Identify Target Roles ....................................................................... 7   
 &emsp;&emsp;&emsp;3.2.1.1 Description & Priority ....................................................................... 7   
@@ -88,19 +88,52 @@ Last Change: Nov 25, 2026
 &emsp;&emsp;&emsp;3.3.4.3 Functional Requirements ....................................................................... 7  
 &emsp;3.4 System 4: Scoring and Prioritization ....................................................................... 10  
 &emsp;&emsp;3.4.1 System Feature 1: Generate Prioritized Company List ................................................ 10  
+&emsp;&emsp;&emsp;3.4.1.1 Description & Priority ....................................................................... 7   
+&emsp;&emsp;&emsp;3.4.1.2 Stimulus/Response Sequences ....................................................................... 7   
+&emsp;&emsp;&emsp;3.4.1.3 Functional Requirements ....................................................................... 7  
 &emsp;&emsp;3.4.2 System Feature 2: Filter and Re-rank Companies ....................................................... 10  
+&emsp;&emsp;&emsp;3.4.2.1 Description & Priority ....................................................................... 7   
+&emsp;&emsp;&emsp;3.4.2.2 Stimulus/Response Sequences ....................................................................... 7   
+&emsp;&emsp;&emsp;3.4.2.3 Functional Requirements ....................................................................... 7  
 &emsp;&emsp;3.4.3 System Feature 3: Explain Company Rankings .......................................................... 10  
+&emsp;&emsp;&emsp;3.4.3.1 Description & Priority ....................................................................... 7   
+&emsp;&emsp;&emsp;3.4.3.2 Stimulus/Response Sequences ....................................................................... 7   
+&emsp;&emsp;&emsp;3.4.3.3 Functional Requirements ....................................................................... 7  
 &emsp;&emsp;3.4.4 System Feature 4: Incorporate Buying Triggers into Fit Scoring ............................... 11  
+&emsp;&emsp;&emsp;3.4.4.1 Description & Priority ....................................................................... 7   
+&emsp;&emsp;&emsp;3.4.4.2 Stimulus/Response Sequences ....................................................................... 7   
+&emsp;&emsp;&emsp;3.4.4.3 Functional Requirements ....................................................................... 7  
 &emsp;3.5 System 5: Opportunity and Outreach ...................................................................... 11  
 &emsp;&emsp;3.5.1 System Feature 1: Classify Company Opportunities ................................................ 11  
+&emsp;&emsp;&emsp;3.5.1.1 Description & Priority ....................................................................... 7   
+&emsp;&emsp;&emsp;3.5.1.2 Stimulus/Response Sequences ....................................................................... 7   
+&emsp;&emsp;&emsp;3.5.1.3 Functional Requirements ....................................................................... 7  
 &emsp;&emsp;3.5.2 System Feature 2: Recommend Outreach Next Steps ............................................... 12  
+&emsp;&emsp;&emsp;3.5.2.1 Description & Priority ....................................................................... 7   
+&emsp;&emsp;&emsp;3.5.2.2 Stimulus/Response Sequences ....................................................................... 7   
+&emsp;&emsp;&emsp;3.5.2.3 Functional Requirements ....................................................................... 7  
 &emsp;3.6 System 6: Profiles and Export ................................................................................ 12  
 &emsp;&emsp;3.6.1 System Feature 1: Generate Company Profiles ........................................................ 12  
+&emsp;&emsp;&emsp;3.6.1.1 Description & Priority ....................................................................... 7   
+&emsp;&emsp;&emsp;3.6.1.2 Stimulus/Response Sequences ....................................................................... 7   
+&emsp;&emsp;&emsp;3.6.1.3 Functional Requirements ....................................................................... 7  
 &emsp;&emsp;3.6.2 System Feature 2: Export Lists and Profiles ............................................................. 12  
+&emsp;&emsp;&emsp;3.6.2.1 Description & Priority ....................................................................... 7   
+&emsp;&emsp;&emsp;3.6.2.2 Stimulus/Response Sequences ....................................................................... 7   
+&emsp;&emsp;&emsp;3.6.2.3 Functional Requirements ....................................................................... 7  
 &emsp;3.7 System 7: Evidence and Data Integrity .................................................................. 13  
 &emsp;&emsp;3.7.1 System Feature 1: Cite Sources for All Facts ........................................................... 13  
+&emsp;&emsp;&emsp;3.7.1.1 Description & Priority ....................................................................... 7   
+&emsp;&emsp;&emsp;3.7.1.2 Stimulus/Response Sequences ....................................................................... 7   
+&emsp;&emsp;&emsp;3.7.1.3 Functional Requirements ....................................................................... 7  
 &emsp;&emsp;3.7.2 System Feature 2: Report Missing Contacts and Triggers ......................................... 13  
-&emsp;&emsp;3.7.3 System Feature 3: Restrict Information Sources ....................................................... 13  
+&emsp;&emsp;&emsp;3.7.2.1 Description & Priority ....................................................................... 7   
+&emsp;&emsp;&emsp;3.7.2.2 Stimulus/Response Sequences ....................................................................... 7   
+&emsp;&emsp;&emsp;3.7.2.3 Functional Requirements ....................................................................... 7  
+&emsp;&emsp;3.7.3 System Feature 3: Restrict Information Sources ....................................................... 13 
+&emsp;&emsp;&emsp;3.7.3.1 Description & Priority ....................................................................... 7   
+&emsp;&emsp;&emsp;3.7.3.2 Stimulus/Response Sequences ....................................................................... 7   
+&emsp;&emsp;&emsp;3.7.3.3 Functional Requirements ....................................................................... 7   
 **4. System Interactions** ............................................................................................  
 &emsp;4.1 System Interaction Overview .............................................................................. 14  
 &emsp;4.2 Data Flow Between Systems ................................................................................ 14  
@@ -329,19 +362,153 @@ The frontend and backend will communicate through a web API.
 ## 3. System Features and Requirements
 ### 3.1 System 1: Input & Configuration
 #### System Overview
+
+SYS1 is the entry points for the company data. It accepts the target company spreadsheet (3.1.1), checks each row of said spreadsheet and reports problems with the inputs (3.1.2), and lets users add or edit the fit/capability categories (3.1.3). Data rows that pass validation become the company records to be used by the other systems.
 #### Data Flows
+| Direction | What Passes | Requirements |
+| --- | --- | --- |
+| Marketing Analyst -> SYS1 | Target Company spreadsheet and category changes | REQ1, REQ3 |
+| SYS1 -> Marketing Analyst | Validation report and confirmation of any category changes | REQ2, REQ3 |
+| SYS1 -> SYS2 | Validated company rows: facilities, NMSDC contact, capability fit | REQ1, REQ8, REQ10 |
+| SYS1 -> SYS3 | Validated company rows: facilities, NMSDC contact, capability fit | REQ1, REQ3, REQ8, REQ12 |
+| SYS1 -> SYS4 | Fit by capability for each company | REQ3, REQ4, REQ5 |
+>SYS7 applies to data from the spreadsheet: facilities keep the source listed in the input (REQ17), missing values are reported as missing (REQ18), and the spreadsheet is an allowed source (REQ19). 
+#### Objects used by SYS1
+| Object | Attributes | Notes |
+| --- | --- | --- |
+| Import | File name, upload data, uploaded by, status, row counts (accepted, accepted with warnings, rejected) | One record for each uploaded file |
+| Company Record | Company name, industry/sector, OEM/manufacturer type, NMSDC contact (optional), facilities (optional), fit scores | Created only from rows that pass validation |
+| Capability Category | Name, description (optional), date last changed | This would be something like Cable Assembly, Box Build, Plastic Injection, etc. |
+| Fit Score | Company, capability category, value | blank score would indicated 'not scored', which is different from a score of 0 |
+| Facility | Name, location, what is manufactured there, cited source | Same object used by SYS2 (optional for each company) |
+| Validation issue | Row #, company name (if the company name was valid/readable), field, problem, severity (either error or warning), and suggested fix | Listed in the validation report |
+#### Input Fields and Validation Rules (Draft)
+TODO: confirm the column names, formats, and fit scale against the Sanbor spreadsheet.
+| Field | Required? | Valid Value Description | To do if missing or malformed
+| --- | --- | --- | --- |
+| Company Name | Yes | Non-blank text, must be unique within the file | Error |
+| Fit by Capability | At least 1 valid score per row | A whole number (0-3) | Warning for an individual score (treated as 'not scored'). Error if the row has no valid score |
+| Industry/Sector | Expected | Non-blank text | Warning |
+| OEM/Manufacturer | Expected | Non-blank text | Warning |
+| NMSDC Contact | No | Contact details as given (TODO: confirm a clear format) | Warning |
+| Facilities & Sources | No | Name, location, what's made there, and a source | Warning |
+>**Error** rejects the row. **Warning** accepts the row but notifies about any missing or invalid data. An upload with no errors but maybe some warnings passes SYS1 validation.
 #### **3.1.1 System Feature 1: Accept Target Company Spreadsheet**
+#### 3.1.1.1 Description & Priority
+The system accepts a spreadsheet of target company data, including fit by capability, NMSDC contact, industry/sector, OEM/manufacturer type, and a list of facilities/sources (REQ1). Priority: Must. 
+
+TODO: Confirm supported file formats. Proposed: .xlsx and .csv. 
+#### 3.1.1.2 Stimulus/Response Sequences
+**Stimulus:** 
+The Marketing Analyst chooses to upload a target company spreadsheet.
+**Preconditions:** 
+The web application and its storage are available. 
+The analyst has a spreadsheet of target companies. 
+**Steps:** 
+1. The analyst selects a file and uploads it to the system. 
+2. The system checks that the file type is supported and that the file can be read. 
+3. The system identifies the columns and matches them to the expected fields and capability categories. 
+4. The system reads each non-blank data row. 
+5. The system passes the rows to validation (3.1.2).
+**Postconditions:** 
+- The file's rows have been read and passed to 3.1.2.
+- No company data has been saved or changed
+- The uploaded file is not changed.
+**Abnormal Paths:**
+- Unsupported file type: the system rejects the file and displays the supported types. 
+- File cannot be read (corrupt or password protected): the system rejects the file and says why, if known. 
+- File has no data rows: the system rejects the file and says that no companies were found. 
+- Company name column or all capability columns are missing: the system rejects the file and names what is missing. 
+- Unrecognized column: the system lists it as not imported. If it is a new capability, the analyst can add the category (3.1.3) and upload the file again. 
+- Analyst cancels: existing data stays unchanged, and aborts
+- Save fails: the system reports the failure and leaves existing data unchanged. 
+#### 3.1.1.3 Functional Requirements
+| ID | Requirement | Requirement Relation |
+| --- | --- | --- |
+| FREQ9.1 | The system shall allow a user to upload a spreadsheet of target companies in a valid format | Specializes REQ1 |
+| FREQ9.2 | The system shall read company name, fit by capability, NMSDC contact, industry/sector, manufacturer type, and facilities with their sources | Specializes REQ1 |
+| FREQ9.3 | The system shall reject a file it cannot process and state the reason | Connects REQ2 |
+| FREQ9.4 | The system shall pass the rows of an accepted file to validation | Connects REQ2 |
 #### **3.1.2 System Feature 2: Validate Input Data**
+#### 3.1.2.1 Description & Priority
+The system verifies input and reports rows with missing or malformed fields (REQ2). Validation checks that data is present and usable. It does not check that the data is factually correct.
+**Priority: Must.** 
+#### 3.1.2.2 Stimulus/Response Sequences
+**Stimulus:**
+SYS1 has read the rows of an uploaded spreadsheed (3.1.1).
+**Preconditions:**
+- The file is a supported type that can be read
+- The required columns are present
+**Steps:**
+1. The system checks each field in each row against the validation rules.
+2. The system checks for company names that appear more than once, ignoring capitalization and extra spaces.
+3. For each problem, it records a validation issue with the row number, company name, field, problem, severity, and suggested fix.
+4. It marks each row as accepted, accepted with warnings, or rejected.
+5. It shows the number of rows in each group and lists the issues.
+6. The system shows a summary of the companies that would be added or updated.
+7. The analyst confirms the import, or cancels to fix the spreadsheet and upload it again.
+8. On confirmation, the system saves the accepted rows and makes them available to SYS2, SYS3, and SYS4.
+**Postconditions:**
+- Every data row has a validation result.
+- Every Error and Warning appears in the validation report with the stated relevant information.
+- If the import is confirmed, accepted rows are saved as company records linked to the import.  
+- Rejected rows are not saved or passed to other systems.
+#### Abnomal Paths
+- No problems found: the report says that all rows passed.
+- Every row is rejected: the report is shown and the import cannot be confirmed.
+- Duplicate company names: all matching rows are rejected, so the system does not choose which one is correct.
+- Fit score is blank or invalid: it is treated as "not scored" and is never changed to 0.
+- Facility data cannot be read: the system reports a Warning. The affected facility is not passed to SYS2 or SYS3. If no facility is usable, the company is treated as having no facility data.
+- No facility data: the row is accepted with a Warning.
+- Company already exists (proposed): the summary marks it as an update. If confirmed, the new row replaces that company's spreadsheet data. Companies absent from the new file are kept.
+- Analyst cancels: existing data stays unchanged.
+- Save fails: the system reports the failure and leaves existing data unchanged.
+#### 3.1.2.3 Functional Requirements 
+| ID | Requirement | Requirement Relation |
+| --- | --- | --- |
+| FREQ10.1 | The system shall check each data row for missing or malformed fields | Specializes REQ2 |
+| FREQ10.2 | The system shall report the row, field, problem, and severity (error/warning) of each validation issue | Specializes REQ2 |
+| FREQ10.3 | The system shall reject rows with Errors and allow rows that have only Warnings | Connects REQ1 |
+| FREQ10.4 | The system shall allow valid rows to be imported when other rows are rejected | Connects REQ1 |
+| FREQ10.5 | The system shall not guess or automatically fill in missing or malformed values | Connects REQ19 |
+| FREQ10.6 | The system shall identify missing values as missing | Includes REQ18 |
+| FREQ10.7 | The system shall show and import summary and require confirmation before saving the data | Connects REQ1 |
+| FREQ10.8 | The system shall store accepted company data and record which import it came from | Connects REQ17|
+| FREQ10.9 | The system shall make accepted company data available to the systems that use it | Connects REQ4, REQ8, REQ10 |
+
 #### **3.1.3 System Feature 3: Manage Fit/Capability Categories**
+#### 3.1.3.1 Description & Priority
+Fit/capability categories can be added or edited by the user (REQ3). These categories describe the seller's capabilities. They are used to read fit scores, filter and re-rank companies, choose target roles, and explain buying triggers.
+**Priority: Should.**
+#### 3.1.3.2 Stimulus/Response Sequences
+**Stimulus:**
+The Marketing Analyst chooses to add or edit a capability category
+**Preconditions:**
+- The web application and its storage are available
+**Steps:**
+1. The system shows the current categories.
+2. The analyst adds a category or selects one to edit.
+3. The analyst enters or changes the name and optional description.
+4. The system checks that the name is not blank and is not used by another category.
+5. The system saves the change.
+6. The system makes the updated list available to SYS2, SYS3, and SYS4
+**Postconditions:**
+- The updated category appears wherever catgories are listed.
+- Renaming a category keeps its existing fit scores.
+- A new category is "not scored" for existing companies until scores are imported 
+**Abnormal paths**
+- Name is blank or already used: the change is not saved and the system says why.
+- New category has no fit scores: the system says that fit data is needed. The analyst can add a column to the spreadsheet and upload it again.
+- New category has no role catalogue or trigger type mapping: the system says that no category-specific rules exist yet. General rules, such as including procurement for a fit score above 0, still apply.
+- Spreadsheet column still uses an old category name: it is reported as an unrecognized column. If other capability columns are present, the summary warns that this category's scores will be missing from the rows being imported.
+- Save fails: the previous category list stays unchanged.
 
 ### 3.2 System 2: Contacts & Roles
 #### System Overview
  
 SYS2 turns a target company into a short list of people to approach. It works in two steps: first it decides **which roles** to approach (3.2.1, 3.2.2), then it looks for **named people** in those roles (3.2.3). It also carries the NMSDC corporate contact from the input sheet but is kept separate from anyone SYS2 finds (3.2.4).
- 
 #### Data flows
- 
-| Direction | What passes | Requirements |
+| Direction | What Passes | Requirements |
 | --- | --- | --- |
 | Public information sources → SYS2 | Public information about roles, people, and company news | REQ19 |
 | SYS1 → SYS2 | Validated company rows: facilities, NMSDC contact, capability fit | REQ1, REQ8, REQ10 |
