@@ -402,33 +402,33 @@ The system accepts a spreadsheet of target company data, including fit by capabi
 
 TODO: Confirm supported file formats. Proposed: .xlsx and .csv. 
 #### 3.1.1.2 Stimulus/Response Sequences
-**Stimulus:**  
+**Stimulus**  
 The Marketing Analyst chooses to upload a target company spreadsheet.
 
-**Preconditions:**   
+**Preconditions**   
 - The web application and its storage are available.   
 - The analyst has a spreadsheet of target companies.  
 
-**Steps:**   
+**Steps**   
 1. The analyst selects a file and uploads it to the system. 
 2. The system checks that the file type is supported and that the file can be read. 
 3. The system identifies the columns and matches them to the expected fields and capability categories. 
 4. The system reads each non-blank data row. 
 5. The system passes the rows to validation (3.1.2)
 
-**Postconditions:**   
+**Postconditions**   
 - The file's rows have been read and passed to 3.1.2.
 - No company data has been saved or changed
 - The uploaded file is not changed.  
 
-**Abnormal Paths:**. 
-- Unsupported file type: the system rejects the file and displays the supported types. 
-- File cannot be read (corrupt or password protected): the system rejects the file and says why, if known. 
-- File has no data rows: the system rejects the file and says that no companies were found. 
-- Company name column or all capability columns are missing: the system rejects the file and names what is missing. 
-- Unrecognized column: the system lists it as not imported. If it is a new capability, the analyst can add the category (3.1.3) and upload the file again. 
-- Analyst cancels: existing data stays unchanged, and aborts
-- Save fails: the system reports the failure and leaves existing data unchanged. 
+**Abnormal Paths**. 
+- *Unsupported file type:* the system rejects the file and displays the supported types. 
+- *File cannot be read (corrupt or password protected):* the system rejects the file and says why, if known. 
+- *File has no data rows:* the system rejects the file and says that no companies were found. 
+- *Company name column or all capability columns are missing:* the system rejects the file and names what is missing. 
+- *Unrecognized column:* the system lists it as not imported. If it is a new capability, the analyst can add the category (3.1.3) and upload the file again. 
+- *Analyst cancels:* existing data stays unchanged, and aborts
+- *Save fails:* the system reports the failure and leaves existing data unchanged. 
 #### 3.1.1.3 Functional Requirements
 | ID | Requirement | Requirement Relation |
 | --- | --- | --- |
@@ -444,14 +444,14 @@ The system verifies input and reports rows with missing or malformed fields (REQ
 
 #### 3.1.2.2 Stimulus/Response Sequences
 
-**Stimulus:**
+**Stimulus**  
 SYS1 has read the rows of an uploaded spreadsheed (3.1.1).   
 
-**Preconditions:**
+**Preconditions**
 - The file is a supported type that can be read. 
 - The required columns are present.  
 
-**Steps:**  
+**Steps**  
 1. The system checks each field in each row against the validation rules.
 2. The system checks for company names that appear more than once, ignoring capitalization and extra spaces.
 3. For each problem, it records a validation issue with the row number, company name, field, problem, severity, and suggested fix.
@@ -461,12 +461,13 @@ SYS1 has read the rows of an uploaded spreadsheed (3.1.1).
 7. The analyst confirms the import, or cancels to fix the spreadsheet and upload it again.
 8. On confirmation, the system saves the accepted rows and makes them available to SYS2, SYS3, and SYS4.  
 
-**Postconditions:**
+**Postconditions**
 - Every data row has a validation result.
 - Every Error and Warning appears in the validation report with the stated relevant information.
 - If the import is confirmed, accepted rows are saved as company records linked to the import.  
 - Rejected rows are not saved or passed to other systems.  
-#### Abnomal Paths
+
+**Abnomal Paths**
 - No problems found: the report says that all rows passed.
 - Every row is rejected: the report is shown and the import cannot be confirmed.
 - Duplicate company names: all matching rows are rejected, so the system does not choose which one is correct.
@@ -491,30 +492,45 @@ SYS1 has read the rows of an uploaded spreadsheed (3.1.1).
 
 #### **3.1.3 System Feature 3: Manage Fit/Capability Categories**
 #### 3.1.3.1 Description & Priority
-Fit/capability categories can be added or edited by the user (REQ3). These categories describe the seller's capabilities. They are used to read fit scores, filter and re-rank companies, choose target roles, and explain buying triggers.
+Fit/capability categories can be added or edited by the user (REQ3). These categories describe the seller's capabilities. They are used to read fit scores, filter and re-rank companies, choose target roles, and explain buying triggers.  
+
 **Priority: Should.**
 #### 3.1.3.2 Stimulus/Response Sequences
-**Stimulus:**
-The Marketing Analyst chooses to add or edit a capability category
-**Preconditions:**
-- The web application and its storage are available
-**Steps:**
+**Stimulus**  
+The Marketing Analyst chooses to add or edit a capability category. 
+
+**Preconditions**
+- The web application and its storage are available.  
+
+**Steps**
 1. The system shows the current categories.
 2. The analyst adds a category or selects one to edit.
 3. The analyst enters or changes the name and optional description.
 4. The system checks that the name is not blank and is not used by another category.
 5. The system saves the change.
-6. The system makes the updated list available to SYS2, SYS3, and SYS4
-**Postconditions:**
+6. The system makes the updated list available to SYS2, SYS3, and SYS4. 
+
+**Postconditions**
 - The updated category appears wherever catgories are listed.
 - Renaming a category keeps its existing fit scores.
 - A new category is "not scored" for existing companies until scores are imported 
+
 **Abnormal paths**
-- Name is blank or already used: the change is not saved and the system says why.
-- New category has no fit scores: the system says that fit data is needed. The analyst can add a column to the spreadsheet and upload it again.
-- New category has no role catalogue or trigger type mapping: the system says that no category-specific rules exist yet. General rules, such as including procurement for a fit score above 0, still apply.
-- Spreadsheet column still uses an old category name: it is reported as an unrecognized column. If other capability columns are present, the summary warns that this category's scores will be missing from the rows being imported.
-- Save fails: the previous category list stays unchanged.
+- *Name is blank or already used:* the change is not saved and the system says why.
+- *New category has no fit scores:* the system says that fit data is needed. The analyst can add a column to the spreadsheet and upload it again.
+- *New category has no role catalogue or trigger type mapping:* the system says that no category-specific rules exist yet. General rules, such as including procurement for a fit score above 0, still apply.
+- *Spreadsheet column still uses an old category name:* it is reported as an unrecognized column. If other capability columns are present, the summary warns that this category's scores will be missing from the rows being imported.
+- *Save fails:* the previous category list stays unchanged.
+
+#### 3.1.3.3 Functional Requirements
+| ID | Requirement | Relation |
+| --- | --- | --- | 
+FREQ11.1	The system shall allow a user to view, add, and edit capability categories	Specializes REQ3
+FREQ11.2	The system shall require each category name to be non-blank and unique, ignoring capitalization and extra spaces	Extends REQ3
+FREQ11.3	The system shall keep a category's fit scores when it is renamed	Connects REQ1
+FREQ11.4	The system shall distinguish a category that is "not scored" from a fit score of 0	Connects REQ18
+FREQ11.5	The system shall make the current category list and fit scores available to SYS2, SYS3, and SYS4	Connects REQ4, REQ5, REQ7, REQ12
+
 
 ### 3.2 System 2: Contacts & Roles
 #### System Overview
@@ -557,11 +573,13 @@ A department is only suggested for a capability when the company's fit score for
 
 #### 3.2.1.1 Description and Priority
  
-For each company, the system identifies specific target roles to approach (REQ7). **Priority: Must.** A role is a job function at the company, for example, supplier quality engineer.
- 
+For each company, the system identifies specific target roles to approach (REQ7). A role is a job function at the company, for example, supplier quality engineer. 
+
+**Priority: Must.**  
+
 #### 3.2.1.2 Stimulus/Response Sequences
- 
-**Stimulus:** A validated company row is passed from SYS1 (flow 3), or a sales rep opens that company's profile.
+**Stimulus**  
+A validated company row is passed from SYS1 (flow 3), or a sales rep opens that company's profile.
  
 **Preconditions**
 - The company passed SYS1 validation (REQ2).
@@ -575,7 +593,6 @@ For each company, the system identifies specific target roles to approach (REQ7)
 5. It sends the roles on to SYS5 and SYS6.
 
 **Postconditions**
-
 - The company has at least one target role, or a statement that none was found (REQ18).
 - Every role has a source or a stated catalogue rule behind it (REQ17).
 
@@ -583,6 +600,7 @@ For each company, the system identifies specific target roles to approach (REQ7)
 - *Fit is 0 for every capability:* the system proposes no roles and says why.
 - *Public sources give no evidence of a role:* the role is still listed from the catalogue and marked "suggested, not found at this company".
 - *Public sources are unreachable:* the system lists catalogue roles only and says that no search was completed.
+
 #### 3.2.1.3 Functional Requirements
  
 | ID | Requirement | Relation |
@@ -596,11 +614,14 @@ For each company, the system identifies specific target roles to approach (REQ7)
 
 #### 3.2.2.1 Description and Priority
  
-When facility data is available, target roles are tied to a specific department and location/facility (REQ8). **Priority: Must.** This is the more specific form of 3.2.1: instead of "a sourcing manager at the company", the output is "a sourcing manager at the plant in this city".
+When facility data is available, target roles are tied to a specific department and location/facility (REQ8). This is the more specific form of 3.2.1: instead of "a sourcing manager at the company", the output is "a sourcing manager at the plant in this city".  
+
+**Priority: Must.**
  
 #### 3.2.2.2 Stimulus/Response Sequences
  
-**Stimulus:** Feature 3.2.1 produces roles for a company whose input row lists facilities.
+**Stimulus**  
+Feature 3.2.1 produces roles for a company whose input row lists facilities.
  
 **Preconditions**
 - The input row has facility data inluding name, location, and what is made there, with a source.
@@ -622,8 +643,7 @@ When facility data is available, target roles are tied to a specific department 
 - *Facility matches no capability:* the facility is listed without roles, with a note.
 
 #### 3.2.2.3 Functional Requirements
- 
-| ID | Requirement | Relation |
+| ID | Requirement | Requirement Relation |
 | --- | --- | --- |
 | FREQ2.1 | When a company has facility data, the system shall attach each target role to a facility and a department | Specializes REQ7 |
 | FREQ2.2 | The system shall use only facilities listed in the input, and shall cite the source given there | Includes REQ17; Connects REQ19 |
@@ -634,11 +654,13 @@ When facility data is available, target roles are tied to a specific department 
 
 #### 3.2.3.1 Description and Priority
  
-If a named contact is found, the system shows contact information and its source, marked as either verified or unverified (REQ9). **Priority: Should.** Contact details are only those that are publicly published. The system **never** guesses an email address or phone number (REQ19).
- 
+If a named contact is found, the system shows contact information and its source, marked as either verified or unverified (REQ9). Contact details are only those that are publicly published. The system **never** guesses an email address or phone number (REQ19).  
+
+**Priority: Should** 
 #### 3.2.3.2 Stimulus/Response Sequences
  
-**Stimulus:** SYS2 has target roles for a company (3.2.1) and searches public sources for people in them.
+**Stimulus**  
+SYS2 has target roles for a company (3.2.1) and searches public sources for people in them.
  
 **Preconditions**
  - The company has at least one target role.
@@ -669,7 +691,7 @@ If a named contact is found, the system shows contact information and its source
  
 #### 3.2.3.3 Functional Requirements
  
-| ID | Requirement | Relation |
+| ID | Requirement | Requirement Relation |
 | --- | --- | --- |
 | FREQ3.1 | When a named contact is found, the system shall show their name, title, and published contact details | Extends REQ7 |
 | FREQ3.2 | Each contact shall show its source and the date it was found | Includes REQ17 |
@@ -712,14 +734,13 @@ The NMSDC corporate contact is shown only as an entry point and kept visibly dis
 | FREQ4.3 | The system shall cite the input spreadsheet as the source of the NMSDC contact | Includes REQ17 |
 | FREQ4.4 | When the input has no NMSDC contact, the system shall say so | Includes REQ18 |
 
-
 ### 3.3 System 3: Buying Triggers
 
 #### System Overview
  
 SYS3 looks for **buying triggers**: dated, sourced events that suggest a company may need something the seller offers. For each trigger it records the date and source, explains how it could become an opportunity for a capability, scores it for recency and strength, and keeps the evidence behind it. SYS3 only produces the two scores, how they combine with fit to rank companies belongs to SYS4 (REQ22).
  
-##### Data flows
+#### Data flows
  
 | Direction | What passes | Requirements |
 | --- | --- | --- |
@@ -737,11 +758,9 @@ SYS7 applies to every trigger since each requires a source (REQ17), and a compan
 | --- | --- | --- |
 | Buying trigger | Company, facility (optional), trigger type, short description, event date, capability it relates to, opportunity explanation, recency score, strength score, strength reason | One company can have many triggers. A trigger belongs to one company, and to one facility if the source names one |
 | Evidence | Source link or document, publisher, publication date, date retrieved, excerpt or summary of what the source says | A trigger has one or more pieces of evidence. The saved excerpt stays even if the link later stops working |
- 
-#### Trigger Types and Scales TODO: confirm these types with Sanbor
- 
+
 #### Trigger types
- 
+TODO: confirm these types with Sanbor
 | Type | Example | Capability it usually points to | Default strength |
 | --- | --- | --- | --- |
 | Supplier call or RFP | A posted request for suppliers of cable assemblies | Named in the request | 3 |
@@ -778,13 +797,15 @@ How directly the trigger points to demand for a specific capability.
  
 A supplier call or RFP that names a capability the seller offers is the minimum evidence for a **confirmed opportunity** (REQ13). Every other trigger, including a strength 3 expansion, supports a **potential need**. TODO: Verify this with Sanbor
 
-#### 3.3.1 System Feature 1: Identify Buying Triggers 
+#### **3.3.1 System Feature 1: Identify Buying Triggers**
 
-##### 3.3.1.1 Description and Priority
+#### 3.3.1.1 Description and Priority
  
-The system identifies specific buying triggers for a company or facility, and provides a date and source (REQ11). **Priority: Must.**
+The system identifies specific buying triggers for a company or facility, and provides a date and source (REQ11).  
+
+**Priority: Must.**
  
-##### 3.3.1.2 Stimulus/Response Sequences
+#### 3.3.1.2 Stimulus/Response Sequences
  
 **Stimulus:** A validated company row is passed from SYS1 (flow 3), or a sales rep opens that company's profile.
  
@@ -808,7 +829,7 @@ The system identifies specific buying triggers for a company or facility, and pr
 - *Public sources unreachable:* the system says the search was not completed, so that "nothing found" is not confused with "nothing searched".
 - *Source is a "rumor" or has no named publisher:* the item is not used.
 
-##### 3.3.1.3 Functional Requirements
+#### 3.3.1.3 Functional Requirements
  
 | ID | Requirement | Relation |
 | --- | --- | --- |
@@ -818,15 +839,18 @@ The system identifies specific buying triggers for a company or facility, and pr
 | FREQ5.4 | The system shall state when no trigger is found, and when the search could not be completed | Includes REQ18 |
 | FREQ5.5 | The system shall use only public sources | Includes REQ19 |
 
-#### 3.3.2 System Feature 2: Explain Trigger Opportunities 
+#### **3.3.2 System Feature 2: Explain Trigger Opportunities** 
 
-##### 3.3.2.1 Description and Priority
+#### 3.3.2.1 Description and Priority
  
-Each trigger includes a short explanation of how it could become an opportunity for a specific capability (REQ12). **Priority: Should.**
+Each trigger includes a short explanation of how it could become an opportunity for a specific capability (REQ12).  
+
+**Priority: Should.**
  
-###### 3.3.2.2 Stimulus/Response Sequences
+#### 3.3.2.2 Stimulus/Response Sequences
  
-**Stimulus:** SYS3 has recorded a trigger during 3.3.1.
+**Stimulus**  
+SYS3 has recorded a trigger during 3.3.1.
  
 **Preconditions**
 - The trigger has a type, a date, and a source.
@@ -845,7 +869,7 @@ Each trigger includes a short explanation of how it could become an opportunity 
 - *More than one capability could fit:* the system names the strongest match first and notes the others.
 - *Company's fit for that capability is 0:* the system does not link the trigger to it.
 
-##### 3.3.2.3 Functional Requirements
+#### 3.3.2.3 Functional Requirements
  
 | ID | Requirement | Relation |
 | --- | --- | --- |
@@ -854,15 +878,18 @@ Each trigger includes a short explanation of how it could become an opportunity 
 | FREQ6.3 | The system shall not link a trigger to a capability for which the company's fit is 0 | Connects REQ1 |
 | FREQ6.4 | The explanation shall be shown on the company profile and used for the recommended next step | Connects REQ14, REQ15 |
 
-#### 3.3.3 System Feature 3: Score Trigger Recency and Strength 
+#### **3.3.3 System Feature 3: Score Trigger Recency and Strength**
 
-##### 3.3.3.1 Description and Priority
+#### 3.3.3.1 Description and Priority
  
-Buying triggers are given a recency and strength score (REQ20). **Priority: Must.** The scales are in the Trigger Types and Scales section above. SYS3 produces the two scores per trigger and SYS4 decides how they affect ranking (REQ22).
+Buying triggers are given a recency and strength score (REQ20). The scales are in the Trigger Types and Scales section above. SYS3 produces the two scores per trigger and SYS4 decides how they affect ranking (REQ22).
+
+**Priority: Must**
  
-##### 3.3.3.2 Stimulus/Response Sequences
+#### 3.3.3.2 Stimulus/Response Sequences
  
-**Stimulus:** A trigger has been recorded with its date, type, capability, and source (3.3.1, 3.3.2), or a new run starts and existing triggers age.
+**Stimulus**  
+A trigger has been recorded with its date, type, capability, and source (3.3.1, 3.3.2), or a new run starts and existing triggers age.
  
 **Preconditions**
 - The trigger has a type and a source.
@@ -884,7 +911,7 @@ Buying triggers are given a recency and strength score (REQ20). **Priority: Must
 - *Event date is in the future* (for example, a planned opening): the age counts as 0 days, so recency is 3, and the profile notes the date as upcoming.
 - *The run is repeated later:* recency is recalculated and strength is unchanged unless the trigger or its source changed.
 
-##### 3.3.3.3 Functional Requirements
+#### 3.3.3.3 Functional Requirements
 | ID | Requirement | Relation |
 | --- | --- | --- |
 | FREQ7.1 | The system shall give each trigger a recency score based on the age of the event | Extends REQ11 |
@@ -893,15 +920,17 @@ Buying triggers are given a recency and strength score (REQ20). **Priority: Must
 | FREQ7.4 | The system shall send both scores to SYS4 | Connects REQ22 |
 | FREQ7.5 | The scales used shall be stated in the specification and visible to the user | Connects REQ6 |
 
-#### 3.3.4 System Feature 4: Provide Trigger Evidence 
+#### **3.3.4 System Feature 4: Provide Trigger Evidence** 
 
-##### 3.3.4.1 Description and Priority
+#### 3.3.4.1 Description and Priority
+The system provides the source and evidence of each buying trigger (REQ21). REQ11 already requires a date and source, and REQ17 requires every fact to cite a source. To avoid repeating them, this feature defines **evidence** as what a reader needs to check the trigger without searching again, the source link, publisher, publication date, date retrieved, and an excerpt or summary of what the source says.  
+
+**Priority: Must.**
  
-The system provides the source and evidence of each buying trigger (REQ21). **Priority: Must.** REQ11 already requires a date and source, and REQ17 requires every fact to cite a source. To avoid repeating them, this feature defines **evidence** as what a reader needs to check the trigger without searching again, the source link, publisher, publication date, date retrieved, and an excerpt or summary of what the source says.
+#### 3.3.4.2 Stimulus/Response Sequences
  
-##### 3.3.4.2 Stimulus/Response Sequences
- 
-**Stimulus:** A trigger is recorded under 3.3.1, or a sales rep opens a trigger on a company profile.
+**Stimulus** 
+A trigger is recorded under 3.3.1, or a sales rep opens a trigger on a company profile.
  
 **Preconditions**
 - The trigger has at least one source.
@@ -920,9 +949,9 @@ The system provides the source and evidence of each buying trigger (REQ21). **Pr
 - *Source is a document with no link* (for example, a user supplied pdf): the system shows the document name and the page or section.
 - *Excerpt cannot be saved* (for example, the page is behind a login): the trigger is not used because a reader could not check it.
 
-##### 3.3.4.3 Functional Requirements
+#### 3.3.4.3 Functional Requirements
  
-| ID | Requirement | Relation |
+| ID | Requirement | Requirement Relation |
 | --- | --- | --- |
 | FREQ8.1 | Each trigger shall have at least one piece of evidence, being a source link or document, publisher, publication date, retrieval date, and excerpt or summary | Specializes REQ17 |
 | FREQ8.2 | The system shall store the excerpt at the time of retrieval | Connects REQ19 |
@@ -930,16 +959,191 @@ The system provides the source and evidence of each buying trigger (REQ21). **Pr
 | FREQ8.4 | The system shall pass triggers and their evidence to SYS5 for classification | Connects REQ13 |
 
 ### 3.4 System 4: Scoring & Prioritization
-#### 3.4.1 System Feature 1: Generate Prioritized Company List 
-#### 3.4.2 System Feature 2: Filter and Re-rank Companies 
-#### 3.4.3 System Feature 3: Explain Company Rankings 
-#### 3.4.4 System Feature 4: Incorporate Buying Triggers into Fit Scoring 
+#### System Overview
+SYS4 turns fit scores and buying triggers into a ranked list of companies. It calculates an overall fit score (3.4.1), lets users filter and re-rank by capability (3.4.2), explains each ranking (3.4.3), and raises the priority of companies with strong, recent triggers (3.4.4).
+#### Data Flows
+| Direction | What Passes | Requirements |
+| --- | --- | --- |
+| SYS1 -> SYS4 | Fit by capability for each company | REQ3, REQ4, REQ5 |
+| SYS3 -> SYS4 | Triggers with recency and strength scores, linked capabilities, even dates, and research status | REQ20, REQ22 |
+| Marketing Analyst -> SYS4 | Capability filter, and requests to see why a company ranked where it did | REQ5, REQ6 |
+| SYS4 -> SYS5 | Scored companies | REQ13, REQ14 |
+| SYS4 -> SYS6 | Ranked list with score explanations | REQ4, REQ6, REQ15, REQ16 |
+>SYS7 applies to the inputs SYS4 shows: fit scores cite the input spreadsheet and triggers cite their sources (REQ17). Scores calculated by SYS4 are labelled as calculated values. 
+#### Objects used by SYS4
+| Object | Attributes | Notes |
+| --- | --- | --- |
+| Company Score | Company, fit score, trigger score, priority score, trigger used, calculation date, research status | Recalculated when its inputs change |
+| Ranked List | Selected capabilities, ordered companies with ranks, companies left out and why | A filtered list does not change the stored data |
+#### Scoring Model
+TODO: confirm the formula and weight with Sanbor
+>The selected capabilities are all capability categories, unless the user has applied a filter. Each score is on a scale of 0 to 100
+| Score | Calculation |
+| --- | --- |
+| Fit Score | 100 x (0.7 x (highest selected fit ÷ 3) + 0.3 x (sum of selected fits ÷ (3 x number of selected capabilities))) |
+| Score for one Trigger | recency x strength (0 to 9) |
+| Trigger Score | 100 x (highest single trigger score ÷ 9) |
+| Priority Score | 0.7 x fit score + 0.3 x trigger score |
+- The fit score mostly rewards the company's strongest capability, with some credit for fitting several.
+- A capability that is "not scored" adds no points to the sum. Its stored value stays "not scored" and is never shown as 0.
+- Only the strongest trigger counts, so a company does not rank higher just because it gets more news coverage.
+- A company with no trigger gets no trigger boost: its priority score is 0.7 × fit score. Its trigger score is shown as "No signal found" or by its research status, not as 0.
+- Ties are broken by the fit score, then trigger score, then the most recent event date of the trigger used (a company with a date comes before one without), then company name (A to Z). Scores are rounded only for display
+**Example with five capability categories:**
+| Company	Fit values | Fit score	| Strongest trigger	| Trigger score	| Priority score |
+| --- |	---	| --- | ---	| ---	| --- |
+| A |	3, 2, 0, 0, 0	| 80.0	| Strength 3, Recency 2	| 66.7	| 76.0 |
+| B	| 3, 3, 2, 0, 0	| 86.0	| No signal found |	60.2 |
+Company B has the better fit, but Company A ranks higher because it has a strong, fairly recent trigger.
+#### **3.4.1 System Feature 1: Generate Prioritized Company List**
+#### 3.4.1.1 Description & Priority
+The system produces a prioritized, scored list of companies based on overall fit (REQ4). Trigger scores also affect the order, as described in 3.4.4.  
+**Priority: Must**  
+#### 3.4.1.2 Stimulus/Response Sequences
+ 
+**Stimulus**  
+An import is confirmed, research results change, capability categories change, or a user opens the company list
+ 
+**Preconditions**
+- At least one company imported
+
+**Steps**
+1. The system reads each company's fit scores.
+2. It calculates the fit score, adds any trigger effect (3.4.4), and calculates the priority score.
+3. It sorts the companies by priority score and applies the tie-break rules.
+4. Shows each company's rank, name, priority score, fit score, trigger score or status, and calculation date.
+5. Sends results to SYS5 and SYS6
+
+**Postconditions**  
+- Every company with at least one fit score has a rank and a score.  
+- The same inputs on the same date produce the same list.  
+
+**Abnormal Paths**  
+- *No companies imported:* the system says that there are no companies and that a spreadsheet must be imported.
+- *All of a company's fit scores are 0:* the company stays in the list with a fit score of 0.
+- *A company has no fit score for any current category:* it is listed separately as "not scored" and is not ranked.
+- *Research is not complete:* the company is ranked using the results available and shows its research status.
+- *Calculation fails:* the system reports the failure and keeps the last completed list, labelled with its date.
+
+#### 3.4.1.3 Functional Requirements
+| ID | Requirement | Requirement Relation |
+| --- | --- | --- |
+| FREQ12.1 | The system shall calculate a fit score for each scored company using the scoring model | Specializes REQ4 |
+| FREQ12.2 | The system shall rank companies by priority score and apply the tie-break rules | Specializes REQ4 |
+| FREQ12.3 | The system shall list companies that cannot be scored separately and say why | Connects REQ18 |
+| FREQ12.4 | The system shall show when the scores were calculated and each company's research status | Connects REQ6 |
+#### **3.4.2 System Feature 2: Filter and Re-rank Companies** 
+#### 3.4.2.1 Description & Priority
+The user can filter and re-rank the list by one or more specific capabilities (REQ6)  
+**Priority: Must**  
+
+#### 3.4.2.2 Stimulus/Response Sequences
+
+**Stimulus**  
+A user selects or clears one or more capability categories.
+ 
+**Preconditions**
+- A company list is available
+
+**Steps**
+1. The user selects one or more capabilities.
+2. The system keeps companies with a fit score above 0 for at least one selected capability (proposed).
+3. It recalculates each fit score using only the selected capabilities.
+4. The system recalculates each trigger score using triggers linked to a selected capability, either first or as another match (3.3.2), plus general signals.
+5. The system re-ranks the companies and shows the selected capabilities and the number of companies left out.
+6. The user can clear the filter to return to the full list.
+
+**Postconditions**  
+- The list, ranks, and explanations match the selected capabilities
+- Stored fit scores and triggers are unchanged.  
+
+**Abnormal Paths**  
+- *No company matches:* the system says that there are no matches and offers to clear the filter.
+- *A company is not scored for any selected capability:* it is listed separately as "not scored", not treated as a score of 0.
+- *All selections are cleared:* the full ranked list returns.
+
+
+#### 3.4.2.3 Functional Requirements
+| ID | Requirement | Requirement Relation |
+| --- | --- | --- |
+| FREQ13.1 | The system shall allow a user to select one or more capabilities | Specializes REQ5 |
+| FREQ13.2 | The system shall filter and re-rank the list using the selected capabilities | Specializes REQ5 |
+| FREQ13.3 | The system shall show which filter is applied and how many companies are left out | Connects REQ6 |
+| FREQ13.4 | The system shall allow the user to clear the filter | Extends REQ5 |
+
+#### **3.4.3 System Feature 3: Explain Company Rankings** 
+#### 3.4.3.1 Description & Priority
+Each score includes information about why the company was ranked where it was, which helps users compare companies ranked close together (REQ6)  
+**Priority: Should**  
+
+#### 3.4.3.2 Stimulus/Response Sequences
+
+**Stimulus**  
+A user asks why a company has its rank.
+ 
+**Preconditions**
+- The company is in the ranked list
+
+**Steps**
+1. The user opens the score explanation.
+2. The system shows the fit value for each selected capability, the trigger used with its recency, strength, date, and source, the weights, and the points that fit and the trigger each added.
+3. The system shows the tie-break rule used, if any
+
+**Postconditions**  
+- The user can see which values produced the score.  
+
+**Abnormal Paths**  
+- *No trigger:* the explanation says that no trigger added points and shows the research status.
+- *Values changed after the list was shown:* the system says that the list is out of date and offers to refresh it.
+
+#### 3.4.3.3 Functional Requirements
+| ID | Requirement | Requirement Relation |
+| --- | --- | --- |
+| FREQ14.1 | The system shall show the values, weights, and contributions behind each priority score | Specializes REQ6 |
+| FREQ14.2 | The system shall identify the trigger used and link to its evidence | Includes REQ17, Connects REQ21 |
+| FREQ14.3 | The explanation shall be produced from the same values used to calculate the score | Specializes REQ6 |
+| FREQ14.4 | The system should allow two companies' explanations to be compared side by side | Extends REQ6 |
+#### **3.4.4 System Feature 4: Incorporate Buying Triggers into Fit Scoring**
+#### 3.4.4.1 Description & Priority
+Buying trigger recency and strength affect scoring, so that stronger and more recent triggers increase a company's priority (REQ22). The fit score and trigger score are kept separate and combined into the priority score, so users can see the effect of each.  
+**Priority: Must**   
+
+#### 3.4.4.2 Stimulus/Response Sequences
+
+**Stimulus**  
+SYS3 sends new or updated trigger scores to SYS4
+ 
+**Preconditions**
+- A company list is available
+- Each trigger recieved has recency and strength scores
+
+**Steps**
+1. The system multiplies recency by strength for each trigger that applies to the selected capabilities.
+2. It takes the highest result as the basis of the trigger score. If triggers tie, it uses the one with the most recent event date.
+3. It calculates the priority score and re-ranks the list.
+4. It records which trigger was used.
+
+**Postconditions**  
+- With all else equal, raising a trigger's recency or strength never lowers a company's priority score. 
+
+**Abnormal Paths**  
+- *Event date unknown or >365 days old:* recency is 0, so the trigger adds no points.
+- *No trigger found:* no points are added and the status is "No signal found".
+- *Research incomplete:* any triggers found are used, and the score is flagged as based on incomplete research.
+
+#### 3.4.4.3 Functional Requirements
+| ID | Requirement | Requirement Relation |
+| --- | --- | --- |
+| FREQ15.1 | The system shall calculate a trigger score from trigger recency and strength | Specializes REQ22, Connects REQ20 |
+| FREQ15.2 | The system shall combine the fit score and trigger score into the priority score used for ranking | Specializes REQ22 |
+| FREQ15.3 | The system shall recalculate affected scores when triggers or their scores change | Connects REQ20 |
+| FREQ15.4 | The system shall distinguish "No signal found" and incomplete research from a calculated trigger score | Connects REQ18 |
 
 ### 3.5 System 5: Opportunity & Outreach
 #### System Overview
 SYS5 uses buying triggers and their evidence from SYS3 to classify each target company and recommend a first outreach step. It uses target roles and contacts from SYS2 when available. SYS6 displays the classification, its reason, and the recommended next step in the company profile. The sales representative decides whether to act on the recommendation and conducts any outreach.
 
-##### Data flows
+#### Data flows
 | Direction | What passes | Requirements |
 | --- | --- | --- |
 | SYS2 ? SYS5 | Target roles and contacts | REQ7?REQ10, REQ14 |
@@ -953,13 +1157,13 @@ SYS5 uses buying triggers and their evidence from SYS3 to classify each target c
 | Opportunity classification | Company, classification, reason, supporting sources, trigger search outcome | One classification per company |
 | Outreach recommendation | Company, suggested action, supporting trigger and source, capability, contact or role when available | The action may be a research step if no trigger supports outreach |
 
-#### 3.5.1 System Feature 1: Classify Company Opportunities
-##### 3.5.1.1 Description and Priority
+#### **3.5.1 System Feature 1: Classify Company Opportunities**
+#### 3.5.1.1 Description and Priority
 The system classifies each company as a **confirmed opportunity** or a **potential need** and explains the evidence behind the classification (REQ13). **Priority: Must.**
 
 Under the draft rule in 3.3, a public supplier call or request for proposals (RFP) that names a capability the seller offers qualifies as a confirmed opportunity. Other signals, such as a facility expansion that suggests demand for a seller capability, support a potential need. The rule is pending confirmation with Sanbor.
 
-##### 3.5.1.2 Stimulus/Response Sequences
+#### 3.5.1.2 Stimulus/Response Sequences
 **Stimulus:** SYS3 returns buying trigger results for a target company.
 
 **Preconditions**
@@ -978,18 +1182,18 @@ Under the draft rule in 3.3, a public supplier call or request for proposals (RF
 - *The completed search finds no trigger:* The profile shows **Potential Need** with the reason "No buying trigger found."
 - *The search could not be completed:* The profile shows that the search is incomplete. The system classifies the opportunity using the evidence found so far.
 
-##### 3.5.1.3 Functional Requirements
+#### 3.5.1.3 Functional Requirements
 | ID | Requirement | Relation |
 | --- | --- | --- |
 | FREQ9.1 | The system shall classify each target company as a confirmed opportunity or a potential need and provide a reason for the classification. | Implements REQ13 |
 | FREQ9.2 | The system shall cite the supporting source when the classification relies on a buying trigger. | Includes REQ17 |
 | FREQ9.3 | The system shall distinguish a completed search that found no trigger from a search that could not be completed. | Supports REQ18 |
 
-#### 3.5.2 System Feature 2: Recommend Outreach Next Steps
-##### 3.5.2.1 Description and Priority
+#### **3.5.2 System Feature 2: Recommend Outreach Next Steps**
+#### 3.5.2.1 Description and Priority
 The system recommends a first action the sales representative can take based on an identified buying trigger (REQ14). **Priority: Should.** The recommendation identifies the relevant trigger and seller capability and points the representative to a contact, target role, or published supplier channel when available.
 
-##### 3.5.2.2 Stimulus/Response Sequences
+#### 3.5.2.2 Stimulus/Response Sequences
 **Stimulus:** SYS5 has classified a target company.
 
 **Preconditions**
@@ -1010,7 +1214,7 @@ The system recommends a first action the sales representative can take based on 
 - *No buying trigger supports an outreach action:* The profile shows the search outcome and suggests reviewing the available company information.
 - *An incomplete search finds a trigger that supports outreach:* The profile shows the recommendation and flags the search as incomplete.
 
-##### 3.5.2.3 Functional Requirements
+#### 3.5.2.3 Functional Requirements
 | ID | Requirement | Relation |
 | --- | --- | --- |
 | FREQ10.1 | When a buying trigger supports an outreach action, the system should recommend one first step and identify the trigger and its source. | Implements REQ14, supports REQ17 |
@@ -1018,13 +1222,13 @@ The system recommends a first action the sales representative can take based on 
 | FREQ10.3 | If no buying trigger supports an outreach action, the system should display the search outcome and suggest a research step. | Connects REQ14, REQ18 |
 
 ### 3.6 System 6: Profiles & Export
-#### 3.6.1 System Feature 1: Generate Company Profiles (REQ15)
-##### Description and Priority
+#### **3.6.1 System Feature 1: Generate Company Profiles (REQ15)**
+#### Description and Priority
 The user views a profile that brings together the available information about a target company, including fit, contacts, buying triggers, opportunity classification, and a recommended next step.  
 
 **Priority:** Must
 
-##### Stimulus/Response Sequence
+#### Stimulus/Response Sequence
 **Precondition:** The target company exists in the system.
 
 1. The user selects a company from the target list.
@@ -1035,22 +1239,22 @@ The user views a profile that brings together the available information about a 
 **Postcondition:** The user can review the company's information and supporting evidence.
 
 **Abnormal paths:**
-- If the profile cannot be loaded, the system displays an error message.
-- If a contact or buying trigger has not been found, the profile indicates that no contact or trigger was found, as required by REQ18.
+- *Profile cannot be loaded:* The system displays an error message.
+- *Contact or buying trigger has not been found:* The profile indicates that no contact or trigger was found, as required by REQ18.
 
-##### Functional Requirements
+#### Functional Requirements
 - **REQ15:** The system shall present one profile per company that combines fit, target roles and contacts, buying triggers, opportunity classification, and a recommended next step.
 - The system shall display source references for profile information in accordance with REQ17.
 - The system shall distinguish the NMSDC entry-point contact from newly identified contacts in accordance with REQ10.
 
 **Open questions:** Which profile fields are required for the initial release? How should the interface distinguish research pending from research completed with no finding?
-#### 3.6.2 System Feature 2: Export Lists and Profiles (REQ16)
-##### Description and Priority
+#### **3.6.2 System Feature 2: Export Lists and Profiles (REQ16)**
+#### Description and Priority
 The user exports the target company list or company information for use outside the application.
 
 **Priority:** Must
 
-##### Stimulus/Response Sequence
+#### Stimulus/Response Sequence
 **Precondition:** Company information is available to export.
 
 1. The user selects an export action.
@@ -1061,7 +1265,7 @@ The user exports the target company list or company information for use outside 
 
 **Abnormal path:** If the export cannot be completed, the system informs the user that the export failed.
 
-##### Functional Requirements
+#### Functional Requirements
 - **REQ16:** The system shall allow the output list and company profiles to be exported to a spreadsheet or document.
 - The team shall define which fields and source references are included in each export.
 
