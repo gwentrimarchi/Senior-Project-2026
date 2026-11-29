@@ -51,7 +51,7 @@ Last Change: Nov 25, 2026
 &emsp;&emsp;3.1.3 System Feature 3: Manage Fit/Capability Categories ................................................... 7   
 &emsp;&emsp;&emsp;3.1.3.1 Description & Priority ....................................................................... 7    
 &emsp;&emsp;&emsp;3.1.3.2 Stimulus/Response Sequences ....................................................................... 7   
-&emsp;&emsp;&emsp;3.2.1.3 Functional Requirements ....................................................................... 7   
+&emsp;&emsp;&emsp;3.1.3.3 Functional Requirements ....................................................................... 7   
 &emsp;3.2 System 2: Contacts and Roles .................................................................................. 7   
 &emsp;&emsp;3.2.1 System Feature 1: Identify Target Roles ....................................................................... 7   
 &emsp;&emsp;&emsp;3.2.1.1 Description & Priority ....................................................................... 7   
@@ -130,7 +130,7 @@ Last Change: Nov 25, 2026
 &emsp;&emsp;&emsp;3.7.2.1 Description & Priority ....................................................................... 7   
 &emsp;&emsp;&emsp;3.7.2.2 Stimulus/Response Sequences ....................................................................... 7   
 &emsp;&emsp;&emsp;3.7.2.3 Functional Requirements ....................................................................... 7  
-&emsp;&emsp;3.7.3 System Feature 3: Restrict Information Sources ....................................................... 13 
+&emsp;&emsp;3.7.3 System Feature 3: Restrict Information Sources ....................................................... 13  
 &emsp;&emsp;&emsp;3.7.3.1 Description & Priority ....................................................................... 7   
 &emsp;&emsp;&emsp;3.7.3.2 Stimulus/Response Sequences ....................................................................... 7   
 &emsp;&emsp;&emsp;3.7.3.3 Functional Requirements ....................................................................... 7   
@@ -395,26 +395,32 @@ TODO: confirm the column names, formats, and fit scale against the Sanbor spread
 >**Error** rejects the row. **Warning** accepts the row but notifies about any missing or invalid data. An upload with no errors but maybe some warnings passes SYS1 validation.
 #### **3.1.1 System Feature 1: Accept Target Company Spreadsheet**
 #### 3.1.1.1 Description & Priority
-The system accepts a spreadsheet of target company data, including fit by capability, NMSDC contact, industry/sector, OEM/manufacturer type, and a list of facilities/sources (REQ1). Priority: Must. 
+The system accepts a spreadsheet of target company data, including fit by capability, NMSDC contact, industry/sector, OEM/manufacturer type, and a list of facilities/sources (REQ1).  
+
+**Priority: Must.** 
 
 TODO: Confirm supported file formats. Proposed: .xlsx and .csv. 
 #### 3.1.1.2 Stimulus/Response Sequences
-**Stimulus:** 
+**Stimulus:**  
 The Marketing Analyst chooses to upload a target company spreadsheet.
-**Preconditions:** 
-The web application and its storage are available. 
-The analyst has a spreadsheet of target companies. 
-**Steps:** 
+
+**Preconditions:**   
+- The web application and its storage are available.   
+- The analyst has a spreadsheet of target companies.  
+
+**Steps:**   
 1. The analyst selects a file and uploads it to the system. 
 2. The system checks that the file type is supported and that the file can be read. 
 3. The system identifies the columns and matches them to the expected fields and capability categories. 
 4. The system reads each non-blank data row. 
-5. The system passes the rows to validation (3.1.2).
-**Postconditions:** 
+5. The system passes the rows to validation (3.1.2)
+
+**Postconditions:**   
 - The file's rows have been read and passed to 3.1.2.
 - No company data has been saved or changed
-- The uploaded file is not changed.
-**Abnormal Paths:**
+- The uploaded file is not changed.  
+
+**Abnormal Paths:**. 
 - Unsupported file type: the system rejects the file and displays the supported types. 
 - File cannot be read (corrupt or password protected): the system rejects the file and says why, if known. 
 - File has no data rows: the system rejects the file and says that no companies were found. 
@@ -432,14 +438,19 @@ The analyst has a spreadsheet of target companies.
 #### **3.1.2 System Feature 2: Validate Input Data**
 #### 3.1.2.1 Description & Priority
 The system verifies input and reports rows with missing or malformed fields (REQ2). Validation checks that data is present and usable. It does not check that the data is factually correct.
+
 **Priority: Must.** 
+
 #### 3.1.2.2 Stimulus/Response Sequences
+
 **Stimulus:**
-SYS1 has read the rows of an uploaded spreadsheed (3.1.1).
+SYS1 has read the rows of an uploaded spreadsheed (3.1.1).   
+
 **Preconditions:**
-- The file is a supported type that can be read
-- The required columns are present
-**Steps:**
+- The file is a supported type that can be read. 
+- The required columns are present.  
+
+**Steps:**  
 1. The system checks each field in each row against the validation rules.
 2. The system checks for company names that appear more than once, ignoring capitalization and extra spaces.
 3. For each problem, it records a validation issue with the row number, company name, field, problem, severity, and suggested fix.
@@ -447,12 +458,13 @@ SYS1 has read the rows of an uploaded spreadsheed (3.1.1).
 5. It shows the number of rows in each group and lists the issues.
 6. The system shows a summary of the companies that would be added or updated.
 7. The analyst confirms the import, or cancels to fix the spreadsheet and upload it again.
-8. On confirmation, the system saves the accepted rows and makes them available to SYS2, SYS3, and SYS4.
+8. On confirmation, the system saves the accepted rows and makes them available to SYS2, SYS3, and SYS4.  
+
 **Postconditions:**
 - Every data row has a validation result.
 - Every Error and Warning appears in the validation report with the stated relevant information.
 - If the import is confirmed, accepted rows are saved as company records linked to the import.  
-- Rejected rows are not saved or passed to other systems.
+- Rejected rows are not saved or passed to other systems.  
 #### Abnomal Paths
 - No problems found: the report says that all rows passed.
 - Every row is rejected: the report is shown and the import cannot be confirmed.
@@ -462,7 +474,7 @@ SYS1 has read the rows of an uploaded spreadsheed (3.1.1).
 - No facility data: the row is accepted with a Warning.
 - Company already exists (proposed): the summary marks it as an update. If confirmed, the new row replaces that company's spreadsheet data. Companies absent from the new file are kept.
 - Analyst cancels: existing data stays unchanged.
-- Save fails: the system reports the failure and leaves existing data unchanged.
+- Save fails: the system reports the failure and leaves existing data unchanged.  
 #### 3.1.2.3 Functional Requirements 
 | ID | Requirement | Requirement Relation |
 | --- | --- | --- |
