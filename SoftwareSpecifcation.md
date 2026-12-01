@@ -1,10 +1,7 @@
 Last Change: Nov 28, 2026
 
-- Nov 28, 2026: added SYS7 (3.7): source citation rules, search outcome states, and the allowed source list.
-- Nov 25, 2026: First pass for the specification: the user classes, the requirements grouped into systems with IDs, and how those systems interact.
-
 # FootInTheDoor
-## Software Requirements Specification
+# Software Requirements Specification
 
 **Version:** 0.1  
 **Prepared By:** Derrick Borden, Henry Hammer, Eric Makosch, Prashastha Nirwan, Arslan Sanabayev, & Gwen Trimarchi
@@ -14,144 +11,144 @@ Last Change: Nov 28, 2026
 <div style="page-break-after: always;"></div>
 
 ### Table of Contents  
-**1. Introduction** ........................................................................................................ 1  
-&emsp;1.1 Purpose .............................................................................................................. 1  
-&emsp;1.2 Document Conventions ................................................................................................. 1  
-&emsp;1.3 Project Scope .................................................................................................. 1  
-&emsp;1.4 Intended Audience .................................................................................................. 1  
-**2. Overall Description** ............................................................................................. 3  
-&emsp;2.1 Product Perspective ............................................................................................. 3  
-&emsp;2.2 Product Features ............................................................................................... 3  
-&emsp;2.3 User Classes ......................................................................... 4  
-&emsp;&emsp;2.3.1 Physical Actors .............. 1  
-&emsp;&emsp;2.3.2 System Actors .............. 1  
-&emsp;2.4 System IDs ........................................................................................ 5  
-&emsp;2.5 Requirement IDs ............................................................................ 5  
-&emsp;2.6 External System Actors ............................................................................ 5  
-&emsp;2.7 Interactions Between Systems ............................................................................ 5  
-&emsp;2.8 Design Implementation ............................................................................ 5  
-&emsp;&emsp;2.8.1 Application Architecture .......... 2  
-&emsp;&emsp;2.8.2 Technology Stack (Proposed)  
-&emsp;&emsp;2.8.3 Data & Information Restrictions ............................................................................ 5  
-&emsp;&emsp;2.8.4 Input & Output Constraints ............................................................................ 5    
-&emsp;&emsp;2.8.5 User Interface Constraints ............................................................................ 5   
-&emsp;&emsp;2.8.6 Existing Prototype Limitations ............................................................................ 5  
-&emsp;2.9 Assumptions & Dependencies ............................................................................ 5  
-&emsp;&emsp;2.9.1 Assumptions ............................................................................ 5  
-&emsp;&emsp;2.9.2 Dependencies ............................................................................ 5  
-**3. System Features and Requirements** .................................................................. 6  
-&emsp;3.1 System 1: Input & Configuration .......................................................................... 6  
-&emsp;&emsp;3.1.1 System Feature 1: Accept Target Company Spreadsheet ............................................. 6  
-&emsp;&emsp;&emsp;3.1.1.1 Description & Priority ....................................................................... 7   
-&emsp;&emsp;&emsp;3.1.1.2 Stimulus/Response Sequences ....................................................................... 7   
-&emsp;&emsp;&emsp;3.1.1.3 Functional Requirements ....................................................................... 7  
-&emsp;&emsp;3.1.2 System Feature 2: Validate Input Data .......................................................................... 6  
-&emsp;&emsp;&emsp;3.1.2.1 Description & Priority ....................................................................... 7    
-&emsp;&emsp;&emsp;3.1.2.2 Stimulus/Response Sequences ....................................................................... 7    
-&emsp;&emsp;&emsp;3.1.2.3 Functional Requirements ....................................................................... 7  
-&emsp;&emsp;3.1.3 System Feature 3: Manage Fit/Capability Categories ................................................... 7   
-&emsp;&emsp;&emsp;3.1.3.1 Description & Priority ....................................................................... 7    
-&emsp;&emsp;&emsp;3.1.3.2 Stimulus/Response Sequences ....................................................................... 7   
-&emsp;&emsp;&emsp;3.1.3.3 Functional Requirements ....................................................................... 7   
-&emsp;3.2 System 2: Contacts and Roles .................................................................................. 7   
-&emsp;&emsp;3.2.1 System Feature 1: Identify Target Roles ....................................................................... 7   
-&emsp;&emsp;&emsp;3.2.1.1 Description & Priority ....................................................................... 7   
-&emsp;&emsp;&emsp;3.2.1.2 Stimulus/Response Sequences ....................................................................... 7   
-&emsp;&emsp;&emsp;3.2.1.3 Functional Requirements ....................................................................... 7   
-&emsp;&emsp;3.2.2 System Feature 2: Associate Roles with Departments and Facilities ............................ 7  
-&emsp;&emsp;&emsp;3.2.2.1 Description & Priority ....................................................................... 7    
-&emsp;&emsp;&emsp;3.2.2.2 Stimulus/Response Sequences ....................................................................... 7   
-&emsp;&emsp;&emsp;3.2.2.3 Functional Requirements ....................................................................... 7  
-&emsp;&emsp;3.2.3 System Feature 3: Identify and Verify Named Contacts ............................................... 8  
-&emsp;&emsp;&emsp;3.2.3.1 Description & Priority ....................................................................... 7  
-&emsp;&emsp;&emsp;3.2.3.2 Stimulus/Response Sequences ....................................................................... 7  
-&emsp;&emsp;&emsp;3.2.3.3 Functional Requirements ....................................................................... 7  
-&emsp;&emsp;3.2.4 System Feature 4: Distinguish NMSDC Entry-Point Contacts .................................... 8  
-&emsp;&emsp;&emsp;3.2.4.1 Description & Priority ....................................................................... 7   
-&emsp;&emsp;&emsp;3.2.4.2 Stimulus/Response Sequences ....................................................................... 7  
-&emsp;&emsp;&emsp;3.2.4.3 Functional Requirements ....................................................................... 7  
-&emsp;3.3 System 3: Buying Triggers ....................................................................................... 8   
-&emsp;&emsp;3.3.1 System Feature 1: Identify Buying Triggers ............................................................... 8  
-&emsp;&emsp;&emsp;3.3.1.1 Description & Priority ....................................................................... 7   
-&emsp;&emsp;&emsp;3.3.1.2 Stimulus/Response Sequences ....................................................................... 7   
-&emsp;&emsp;&emsp;3.3.1.3 Functional Requirements ....................................................................... 7   
-&emsp;&emsp;3.3.2 System Feature 2: Explain Trigger Opportunities ...................................................... 9  
-&emsp;&emsp;&emsp;3.3.2.1 Description & Priority ....................................................................... 7   
-&emsp;&emsp;&emsp;3.3.2.2 Stimulus/Response Sequences ....................................................................... 7   
-&emsp;&emsp;&emsp;3.3.2.3 Functional Requirements ....................................................................... 7  
-&emsp;&emsp;3.3.3 System Feature 3: Score Trigger Recency and Strength ............................................ 9  
-&emsp;&emsp;&emsp;3.3.3.1 Description & Priority ....................................................................... 7   
-&emsp;&emsp;&emsp;3.3.3.2 Stimulus/Response Sequences ....................................................................... 7   
-&emsp;&emsp;&emsp;3.3.3.3 Functional Requirements ....................................................................... 7  
-&emsp;&emsp;3.3.4 System Feature 4: Provide Trigger Evidence ............................................................. 9  
-&emsp;&emsp;&emsp;3.3.4.1 Description & Priority ....................................................................... 7   
-&emsp;&emsp;&emsp;3.3.4.2 Stimulus/Response Sequences ....................................................................... 7   
-&emsp;&emsp;&emsp;3.3.4.3 Functional Requirements ....................................................................... 7  
-&emsp;3.4 System 4: Scoring and Prioritization ....................................................................... 10  
-&emsp;&emsp;3.4.1 System Feature 1: Generate Prioritized Company List ................................................ 10  
-&emsp;&emsp;&emsp;3.4.1.1 Description & Priority ....................................................................... 7   
-&emsp;&emsp;&emsp;3.4.1.2 Stimulus/Response Sequences ....................................................................... 7   
-&emsp;&emsp;&emsp;3.4.1.3 Functional Requirements ....................................................................... 7  
-&emsp;&emsp;3.4.2 System Feature 2: Filter and Re-rank Companies ....................................................... 10  
-&emsp;&emsp;&emsp;3.4.2.1 Description & Priority ....................................................................... 7   
-&emsp;&emsp;&emsp;3.4.2.2 Stimulus/Response Sequences ....................................................................... 7   
-&emsp;&emsp;&emsp;3.4.2.3 Functional Requirements ....................................................................... 7  
-&emsp;&emsp;3.4.3 System Feature 3: Explain Company Rankings .......................................................... 10  
-&emsp;&emsp;&emsp;3.4.3.1 Description & Priority ....................................................................... 7   
-&emsp;&emsp;&emsp;3.4.3.2 Stimulus/Response Sequences ....................................................................... 7   
-&emsp;&emsp;&emsp;3.4.3.3 Functional Requirements ....................................................................... 7  
-&emsp;&emsp;3.4.4 System Feature 4: Incorporate Buying Triggers into Fit Scoring ............................... 11  
-&emsp;&emsp;&emsp;3.4.4.1 Description & Priority ....................................................................... 7   
-&emsp;&emsp;&emsp;3.4.4.2 Stimulus/Response Sequences ....................................................................... 7   
-&emsp;&emsp;&emsp;3.4.4.3 Functional Requirements ....................................................................... 7  
-&emsp;3.5 System 5: Opportunity and Outreach ...................................................................... 11  
-&emsp;&emsp;3.5.1 System Feature 1: Classify Company Opportunities ................................................ 11  
-&emsp;&emsp;&emsp;3.5.1.1 Description & Priority ....................................................................... 7   
-&emsp;&emsp;&emsp;3.5.1.2 Stimulus/Response Sequences ....................................................................... 7   
-&emsp;&emsp;&emsp;3.5.1.3 Functional Requirements ....................................................................... 7  
-&emsp;&emsp;3.5.2 System Feature 2: Recommend Outreach Next Steps ............................................... 12  
-&emsp;&emsp;&emsp;3.5.2.1 Description & Priority ....................................................................... 7   
-&emsp;&emsp;&emsp;3.5.2.2 Stimulus/Response Sequences ....................................................................... 7   
-&emsp;&emsp;&emsp;3.5.2.3 Functional Requirements ....................................................................... 7  
-&emsp;3.6 System 6: Profiles and Export ................................................................................ 12  
-&emsp;&emsp;3.6.1 System Feature 1: Generate Company Profiles ........................................................ 12  
-&emsp;&emsp;&emsp;3.6.1.1 Description & Priority ....................................................................... 7   
-&emsp;&emsp;&emsp;3.6.1.2 Stimulus/Response Sequences ....................................................................... 7   
-&emsp;&emsp;&emsp;3.6.1.3 Functional Requirements ....................................................................... 7  
-&emsp;&emsp;3.6.2 System Feature 2: Export Lists and Profiles ............................................................. 12  
-&emsp;&emsp;&emsp;3.6.2.1 Description & Priority ....................................................................... 7   
-&emsp;&emsp;&emsp;3.6.2.2 Stimulus/Response Sequences ....................................................................... 7   
-&emsp;&emsp;&emsp;3.6.2.3 Functional Requirements ....................................................................... 7  
-&emsp;3.7 System 7: Evidence and Data Integrity .................................................................. 13  
-&emsp;&emsp;3.7.1 System Feature 1: Cite Sources for All Facts ........................................................... 13  
-&emsp;&emsp;&emsp;3.7.1.1 Description & Priority ....................................................................... 7   
-&emsp;&emsp;&emsp;3.7.1.2 Stimulus/Response Sequences ....................................................................... 7   
-&emsp;&emsp;&emsp;3.7.1.3 Functional Requirements ....................................................................... 7  
-&emsp;&emsp;3.7.2 System Feature 2: Report Missing Contacts and Triggers ......................................... 13  
-&emsp;&emsp;&emsp;3.7.2.1 Description & Priority ....................................................................... 7   
-&emsp;&emsp;&emsp;3.7.2.2 Stimulus/Response Sequences ....................................................................... 7   
-&emsp;&emsp;&emsp;3.7.2.3 Functional Requirements ....................................................................... 7  
-&emsp;&emsp;3.7.3 System Feature 3: Restrict Information Sources ....................................................... 13  
-&emsp;&emsp;&emsp;3.7.3.1 Description & Priority ....................................................................... 7   
-&emsp;&emsp;&emsp;3.7.3.2 Stimulus/Response Sequences ....................................................................... 7   
-&emsp;&emsp;&emsp;3.7.3.3 Functional Requirements ....................................................................... 7   
-**4. System Interactions** ............................................................................................  
-&emsp;4.1 System Interaction Overview .............................................................................. 14  
-&emsp;4.2 Data Flow Between Systems ................................................................................ 14  
-&emsp;4.3 External Information Sources .............................................................................. 15  
-&emsp;4.4 User-System Interactions .................................................................................... 15  
-**5. External Interface Requirements** ...................................................................... 16  
-&emsp;5.1 User Interfaces ..................................................................................................... 16  
-&emsp;5.2 Spreadsheet Input Interface ................................................................................. 16  
-&emsp;5.3 Export Interfaces .................................................................................................. 17  
-&emsp;5.4 Public Information Sources .................................................................................. 17  
-**6. Other Nonfunctional Requirements** .................................................................. 18  
-&emsp;6.1 Performance Requirements .................................................................................. 18  
-&emsp;6.2 Data Accuracy and Reliability ............................................................................. 18  
-&emsp;6.3 Security and Privacy Requirements .................................................................... 18  
-&emsp;6.4 Usability Requirements ....................................................................................... 19  
-&emsp;6.5 Maintainability and Scalability ............................................................................ 19  
-**7. Open Technical Discussions** .................................................................. 18  
+**1. Introduction** ........................................................................................................ 6   
+&emsp;1.1 Purpose .............................................................................................................. 6  
+&emsp;1.2 Document Conventions ................................................................................................. 6  
+&emsp;1.3 Project Scope .................................................................................................. 6  
+&emsp;1.4 Intended Audience .................................................................................................. 6  
+**2. Overall Description** ............................................................................................. 7  
+&emsp;2.1 Product Perspective ............................................................................................. 7  
+&emsp;2.2 Product Features ............................................................................................... 7  
+&emsp;2.3 User Classes ......................................................................... 7  
+&emsp;&emsp;2.3.1 Physical Actors .............................. 7  
+&emsp;&emsp;2.3.2 System Actors ........................... 8  
+&emsp;2.4 System IDs ........................................................................................ 8  
+&emsp;2.5 Requirement IDs ............................................................................ 9  
+&emsp;2.6 External System Actors ............................................................................ 10  
+&emsp;2.7 Interactions Between Systems ............................................................................ 10  
+&emsp;2.8 Design Implementation Constraints ............................................................................ 11  
+&emsp;&emsp;2.8.1 Application Architecture .................. 12  
+&emsp;&emsp;2.8.2 Technology Stack (Proposed) ................. 12  
+&emsp;&emsp;2.8.3 Data & Information Restrictions ............................................................................ 13  
+&emsp;&emsp;2.8.4 Input & Output Constraints ............................................................................ 13    
+&emsp;&emsp;2.8.5 User Interface Constraints ............................................................................ 13   
+&emsp;&emsp;2.8.6 Existing Prototype Limitations ............................................................................ 13  
+&emsp;2.9 Assumptions & Dependencies ............................................................................ 13  
+&emsp;&emsp;2.9.1 Assumptions ............................................................................ 14  
+&emsp;&emsp;2.9.2 Dependencies ............................................................................ 14  
+**3. System Features and Requirements** .................................................................. 15  
+&emsp;3.1 System 1: Input & Configuration .......................................................................... 15  
+&emsp;&emsp;3.1.1 System Feature 1: Accept Target Company Spreadsheet ............................................. 16  
+&emsp;&emsp;&emsp;3.1.1.1 Description & Priority ....................................................................... 16   
+&emsp;&emsp;&emsp;3.1.1.2 Stimulus/Response Sequences ....................................................................... 16   
+&emsp;&emsp;&emsp;3.1.1.3 Functional Requirements ....................................................................... 17  
+&emsp;&emsp;3.1.2 System Feature 2: Validate Input Data .......................................................................... 18  
+&emsp;&emsp;&emsp;3.1.2.1 Description & Priority ....................................................................... 18    
+&emsp;&emsp;&emsp;3.1.2.2 Stimulus/Response Sequences ....................................................................... 18    
+&emsp;&emsp;&emsp;3.1.2.3 Functional Requirements ....................................................................... 19  
+&emsp;&emsp;3.1.3 System Feature 3: Manage Fit/Capability Categories ........................................................ 19   
+&emsp;&emsp;&emsp;3.1.3.1 Description & Priority ....................................................................... 19    
+&emsp;&emsp;&emsp;3.1.3.2 Stimulus/Response Sequences ....................................................................... 19   
+&emsp;&emsp;&emsp;3.1.3.3 Functional Requirements ....................................................................... 20   
+&emsp;3.2 System 2: Contacts and Roles .................................................................................. 20   
+&emsp;&emsp;3.2.1 System Feature 1: Identify Target Roles ....................................................................... 22   
+&emsp;&emsp;&emsp;3.2.1.1 Description & Priority ....................................................................... 22   
+&emsp;&emsp;&emsp;3.2.1.2 Stimulus/Response Sequences ....................................................................... 22   
+&emsp;&emsp;&emsp;3.2.1.3 Functional Requirements ....................................................................... 23   
+&emsp;&emsp;3.2.2 System Feature 2: Associate Roles with Departments and Facilities ............................ 23  
+&emsp;&emsp;&emsp;3.2.2.1 Description & Priority ....................................................................... 23    
+&emsp;&emsp;&emsp;3.2.2.2 Stimulus/Response Sequences ....................................................................... 23   
+&emsp;&emsp;&emsp;3.2.2.3 Functional Requirements ....................................................................... 24  
+&emsp;&emsp;3.2.3 System Feature 3: Identify and Verify Named Contacts ............................................... 24  
+&emsp;&emsp;&emsp;3.2.3.1 Description & Priority ....................................................................... 24  
+&emsp;&emsp;&emsp;3.2.3.2 Stimulus/Response Sequences ....................................................................... 24  
+&emsp;&emsp;&emsp;3.2.3.3 Functional Requirements ....................................................................... 25  
+&emsp;&emsp;3.2.4 System Feature 4: Distinguish NMSDC Entry-Point Contacts .................................... 26  
+&emsp;&emsp;&emsp;3.2.4.1 Description & Priority ....................................................................... 26   
+&emsp;&emsp;&emsp;3.2.4.2 Stimulus/Response Sequences ....................................................................... 26  
+&emsp;&emsp;&emsp;3.2.4.3 Functional Requirements ....................................................................... 26  
+&emsp;3.3 System 3: Buying Triggers ....................................................................................... 27   
+&emsp;&emsp;3.3.1 System Feature 1: Identify Buying Triggers ............................................................... 29  
+&emsp;&emsp;&emsp;3.3.1.1 Description & Priority ....................................................................... 29   
+&emsp;&emsp;&emsp;3.3.1.2 Stimulus/Response Sequences ....................................................................... 29   
+&emsp;&emsp;&emsp;3.3.1.3 Functional Requirements ....................................................................... 30   
+&emsp;&emsp;3.3.2 System Feature 2: Explain Trigger Opportunities ...................................................... 30  
+&emsp;&emsp;&emsp;3.3.2.1 Description & Priority ....................................................................... 30   
+&emsp;&emsp;&emsp;3.3.2.2 Stimulus/Response Sequences ....................................................................... 30   
+&emsp;&emsp;&emsp;3.3.2.3 Functional Requirements ....................................................................... 31  
+&emsp;&emsp;3.3.3 System Feature 3: Score Trigger Recency and Strength ............................................ 31  
+&emsp;&emsp;&emsp;3.3.3.1 Description & Priority ....................................................................... 31   
+&emsp;&emsp;&emsp;3.3.3.2 Stimulus/Response Sequences ....................................................................... 31   
+&emsp;&emsp;&emsp;3.3.3.3 Functional Requirements ....................................................................... 32  
+&emsp;&emsp;3.3.4 System Feature 4: Provide Trigger Evidence ............................................................. 32  
+&emsp;&emsp;&emsp;3.3.4.1 Description & Priority ....................................................................... 32   
+&emsp;&emsp;&emsp;3.3.4.2 Stimulus/Response Sequences ....................................................................... 33   
+&emsp;&emsp;&emsp;3.3.4.3 Functional Requirements ....................................................................... 33  
+&emsp;3.4 System 4: Scoring and Prioritization ....................................................................... 35  
+&emsp;&emsp;3.4.1 System Feature 1: Generate Prioritized Company List ................................................ 36  
+&emsp;&emsp;&emsp;3.4.1.1 Description & Priority ....................................................................... 36   
+&emsp;&emsp;&emsp;3.4.1.2 Stimulus/Response Sequences ....................................................................... 36   
+&emsp;&emsp;&emsp;3.4.1.3 Functional Requirements ....................................................................... 37   
+&emsp;&emsp;3.4.2 System Feature 2: Filter and Re-rank Companies ....................................................... 37  
+&emsp;&emsp;&emsp;3.4.2.1 Description & Priority ....................................................................... 37   
+&emsp;&emsp;&emsp;3.4.2.2 Stimulus/Response Sequences ....................................................................... 37   
+&emsp;&emsp;&emsp;3.4.2.3 Functional Requirements ....................................................................... 38  
+&emsp;&emsp;3.4.3 System Feature 3: Explain Company Rankings .......................................................... 38  
+&emsp;&emsp;&emsp;3.4.3.1 Description & Priority ....................................................................... 38   
+&emsp;&emsp;&emsp;3.4.3.2 Stimulus/Response Sequences ....................................................................... 38   
+&emsp;&emsp;&emsp;3.4.3.3 Functional Requirements ....................................................................... 39  
+&emsp;&emsp;3.4.4 System Feature 4: Incorporate Buying Triggers into Fit Scoring ............................... 39  
+&emsp;&emsp;&emsp;3.4.4.1 Description & Priority ....................................................................... 39   
+&emsp;&emsp;&emsp;3.4.4.2 Stimulus/Response Sequences ....................................................................... 39   
+&emsp;&emsp;&emsp;3.4.4.3 Functional Requirements ....................................................................... 40  
+&emsp;3.5 System 5: Opportunity and Outreach ...................................................................... 40  
+&emsp;&emsp;3.5.1 System Feature 1: Classify Company Opportunities ................................................ 41  
+&emsp;&emsp;&emsp;3.5.1.1 Description & Priority ....................................................................... 41   
+&emsp;&emsp;&emsp;3.5.1.2 Stimulus/Response Sequences ....................................................................... 41   
+&emsp;&emsp;&emsp;3.5.1.3 Functional Requirements ....................................................................... 42  
+&emsp;&emsp;3.5.2 System Feature 2: Recommend Outreach Next Steps ............................................... 42  
+&emsp;&emsp;&emsp;3.5.2.1 Description & Priority ....................................................................... 42   
+&emsp;&emsp;&emsp;3.5.2.2 Stimulus/Response Sequences ....................................................................... 42   
+&emsp;&emsp;&emsp;3.5.2.3 Functional Requirements ....................................................................... 43  
+&emsp;3.6 System 6: Profiles and Export ................................................................................ 43  
+&emsp;&emsp;3.6.1 System Feature 1: Generate Company Profiles ........................................................ 44  
+&emsp;&emsp;&emsp;3.6.1.1 Description & Priority ....................................................................... 44   
+&emsp;&emsp;&emsp;3.6.1.2 Stimulus/Response Sequences ....................................................................... 44   
+&emsp;&emsp;&emsp;3.6.1.3 Functional Requirements ....................................................................... 45  
+&emsp;&emsp;3.6.2 System Feature 2: Export Lists and Profiles ............................................................. 45  
+&emsp;&emsp;&emsp;3.6.2.1 Description & Priority ....................................................................... 45   
+&emsp;&emsp;&emsp;3.6.2.2 Stimulus/Response Sequences ....................................................................... 45   
+&emsp;&emsp;&emsp;3.6.2.3 Functional Requirements ....................................................................... 46  
+&emsp;3.7 System 7: Evidence and Data Integrity .................................................................. 46  
+&emsp;&emsp;3.7.1 System Feature 1: Cite Sources for All Facts ........................................................... 49  
+&emsp;&emsp;&emsp;3.7.1.1 Description & Priority ....................................................................... 49   
+&emsp;&emsp;&emsp;3.7.1.2 Stimulus/Response Sequences ....................................................................... 49   
+&emsp;&emsp;&emsp;3.7.1.3 Functional Requirements ....................................................................... 50  
+&emsp;&emsp;3.7.2 System Feature 2: Report Missing Contacts and Triggers ......................................... 50  
+&emsp;&emsp;&emsp;3.7.2.1 Description & Priority ....................................................................... 50   
+&emsp;&emsp;&emsp;3.7.2.2 Stimulus/Response Sequences ....................................................................... 50   
+&emsp;&emsp;&emsp;3.7.2.3 Functional Requirements ....................................................................... 51  
+&emsp;&emsp;3.7.3 System Feature 3: Restrict Information Sources ....................................................... 52  
+&emsp;&emsp;&emsp;3.7.3.1 Description & Priority ....................................................................... 52   
+&emsp;&emsp;&emsp;3.7.3.2 Stimulus/Response Sequences ....................................................................... 52   
+&emsp;&emsp;&emsp;3.7.3.3 Functional Requirements ....................................................................... 52   
+**4. System Interactions** ............................................................................................ 54  
+&emsp;4.1 System Interaction Overview .............................................................................. 54  
+&emsp;4.2 Data Flow Between Systems ................................................................................ 54  
+&emsp;4.3 External Information Sources .............................................................................. 54  
+&emsp;4.4 User-System Interactions .................................................................................... 55  
+**5. External Interface Requirements** ...................................................................... 56  
+&emsp;5.1 User Interfaces ..................................................................................................... 56  
+&emsp;5.2 Spreadsheet Input Interface ................................................................................. 56  
+&emsp;5.3 Export Interfaces .................................................................................................. 56  
+&emsp;5.4 Public Information Sources .................................................................................. 56  
+**6. Other Nonfunctional Requirements** .................................................................. 58  
+&emsp;6.1 Performance Requirements .................................................................................. 58  
+&emsp;6.2 Data Accuracy and Reliability ............................................................................. 58  
+&emsp;6.3 Security and Privacy Requirements .................................................................... 58  
+&emsp;6.4 Usability Requirements ....................................................................................... 59  
+&emsp;6.5 Maintainability and Scalability ............................................................................ 59  
+**7. Open Technical Discussions** .................................................................. 60  
 
 <div style="page-break-after: always;"></div>
 
@@ -392,8 +389,8 @@ TODO: confirm the column names, formats, and fit scale against the Sanbor spread
 | Industry/Sector | Expected | Non-blank text | Warning |
 | OEM/Manufacturer | Expected | Non-blank text | Warning |
 | NMSDC Contact | No | Contact details as given (TODO: confirm a clear format) | Warning |
-| Facilities & Sources | No | Name, location, what's made there, and a source | Warning |
->**Error** rejects the row. **Warning** accepts the row but notifies about any missing or invalid data. An upload with no errors but maybe some warnings passes SYS1 validation.
+| Facilities & Sources | No | Name, location, what's made there, and a source | Warning; any facility that is unreadable, incomplete, or has no source is not used |
+>**Error** rejects the row. **Warning** accepts the row but notifies about any missing or invalid data. Each row is judged separately: a row with no errors, even if it has warnings, passes SYS1 validation.
 #### **3.1.1 System Feature 1: Accept Target Company Spreadsheet**
 #### 3.1.1.1 Description & Priority
 The system accepts a spreadsheet of target company data, including fit by capability, NMSDC contact, industry/sector, OEM/manufacturer type, and a list of facilities/sources (REQ1).  
@@ -432,10 +429,10 @@ The Marketing Analyst chooses to upload a target company spreadsheet.
 #### 3.1.1.3 Functional Requirements
 | ID | Requirement | Requirement Relation |
 | --- | --- | --- |
-| FREQ9.1 | The system shall allow a user to upload a spreadsheet of target companies in a valid format | Specializes REQ1 |
-| FREQ9.2 | The system shall read company name, fit by capability, NMSDC contact, industry/sector, manufacturer type, and facilities with their sources | Specializes REQ1 |
-| FREQ9.3 | The system shall reject a file it cannot process and state the reason | Connects REQ2 |
-| FREQ9.4 | The system shall pass the rows of an accepted file to validation | Connects REQ2 |
+| FREQ1.1 | The system shall allow a user to upload a spreadsheet of target companies in a valid format | Specializes REQ1 |
+| FREQ1.2 | The system shall read company name, fit by capability, NMSDC contact, industry/sector, manufacturer type, and facilities with their sources | Specializes REQ1 |
+| FREQ1.3 | The system shall reject a file it cannot process and state the reason | Connects REQ2 |
+| FREQ1.4 | The system shall pass the rows of an accepted file to validation | Connects REQ2 |
 #### **3.1.2 System Feature 2: Validate Input Data**
 #### 3.1.2.1 Description & Priority
 The system verifies input and reports rows with missing or malformed fields (REQ2). Validation checks that data is present and usable. It does not check that the data is factually correct.
@@ -480,15 +477,15 @@ SYS1 has read the rows of an uploaded spreadsheed (3.1.1).
 #### 3.1.2.3 Functional Requirements 
 | ID | Requirement | Requirement Relation |
 | --- | --- | --- |
-| FREQ10.1 | The system shall check each data row for missing or malformed fields | Specializes REQ2 |
-| FREQ10.2 | The system shall report the row, field, problem, and severity (error/warning) of each validation issue | Specializes REQ2 |
-| FREQ10.3 | The system shall reject rows with Errors and allow rows that have only Warnings | Connects REQ1 |
-| FREQ10.4 | The system shall allow valid rows to be imported when other rows are rejected | Connects REQ1 |
-| FREQ10.5 | The system shall not guess or automatically fill in missing or malformed values | Connects REQ19 |
-| FREQ10.6 | The system shall identify missing values as missing | Includes REQ18 |
-| FREQ10.7 | The system shall show and import summary and require confirmation before saving the data | Connects REQ1 |
-| FREQ10.8 | The system shall store accepted company data and record which import it came from | Connects REQ17|
-| FREQ10.9 | The system shall make accepted company data available to the systems that use it | Connects REQ4, REQ8, REQ10 |
+| FREQ2.1 | The system shall check each data row for missing or malformed fields | Specializes REQ2 |
+| FREQ2.2 | The system shall report the row, field, problem, and severity (error/warning) of each validation issue | Specializes REQ2 |
+| FREQ2.3 | The system shall reject rows with Errors and allow rows that have only Warnings | Connects REQ1 |
+| FREQ2.4 | The system shall allow valid rows to be imported when other rows are rejected | Connects REQ1 |
+| FREQ2.5 | The system shall not guess or automatically fill in missing or malformed values | Connects REQ19 |
+| FREQ2.6 | The system shall identify missing values as missing | Includes REQ18 |
+| FREQ2.7 | The system shall show and import summary and require confirmation before saving the data | Connects REQ1 |
+| FREQ2.8 | The system shall store accepted company data and record which import it came from | Connects REQ17|
+| FREQ2.9 | The system shall make accepted company data available to the systems that use it | Connects REQ4, REQ8, REQ10 |
 
 #### **3.1.3 System Feature 3: Manage Fit/Capability Categories**
 #### 3.1.3.1 Description & Priority
@@ -525,12 +522,11 @@ The Marketing Analyst chooses to add or edit a capability category.
 #### 3.1.3.3 Functional Requirements
 | ID | Requirement | Relation |
 | --- | --- | --- | 
-FREQ11.1	The system shall allow a user to view, add, and edit capability categories	Specializes REQ3
-FREQ11.2	The system shall require each category name to be non-blank and unique, ignoring capitalization and extra spaces	Extends REQ3
-FREQ11.3	The system shall keep a category's fit scores when it is renamed	Connects REQ1
-FREQ11.4	The system shall distinguish a category that is "not scored" from a fit score of 0	Connects REQ18
-FREQ11.5	The system shall make the current category list and fit scores available to SYS2, SYS3, and SYS4	Connects REQ4, REQ5, REQ7, REQ12
-
+| FREQ3.1 | The system shall allow a user to view, add, and edit capability categories | Specializes REQ3 |
+| FREQ3.2 | The system shall require each category name to be non-blank and unique, ignoring capitalization and extra spaces | Extends REQ3 |
+| FREQ3.3 | The system shall keep a category's fit scores when it is renamed | Connects REQ1 |
+| FREQ3.4 | The system shall distinguish a category that is "not scored" from a fit score of 0 | Connects REQ18 |
+| FREQ3.5 | The system shall make the current category list and fit scores available to SYS2, SYS3, and SYS4 | Connects REQ4, REQ5, REQ7, REQ12 |
 
 ### 3.2 System 2: Contacts & Roles
 #### System Overview
@@ -579,7 +575,7 @@ For each company, the system identifies specific target roles to approach (REQ7)
 
 #### 3.2.1.2 Stimulus/Response Sequences
 **Stimulus**  
-A validated company row is passed from SYS1 (flow 3), or a sales rep opens that company's profile.
+A research run (3.3.5) includes a company passed from SYS1 (flow 3).
  
 **Preconditions**
 - The company passed SYS1 validation (REQ2).
@@ -605,10 +601,10 @@ A validated company row is passed from SYS1 (flow 3), or a sales rep opens that 
  
 | ID | Requirement | Relation |
 | --- | --- | --- |
-| FREQ1.1 | The system shall choose target roles from the role catalogue using the company's capability fit scores | Connects REQ1 |
-| FREQ1.2 | Each target role shall show its department, the capability it serves, and why it was chosen | Includes REQ17 |
-| FREQ1.3 | The system shall state when no target role can be identified | Includes REQ18 |
-| FREQ1.4 | The system shall list target roles in the company profile | Connects REQ15 |
+| FREQ4.1 | The system shall choose target roles from the role catalogue using the company's capability fit scores | Connects REQ1 |
+| FREQ4.2 | Each target role shall show its department, the capability it serves, and why it was chosen | Includes REQ17 |
+| FREQ4.3 | The system shall state when no target role can be identified | Includes REQ18 |
+| FREQ4.4 | The system shall list target roles in the company profile | Connects REQ15 |
 
 #### **3.2.2 System Feature 2: Associate Roles with Departments and Facilities** 
 
@@ -639,16 +635,16 @@ Feature 3.2.1 produces roles for a company whose input row lists facilities.
 
 **Abnormal paths**
 - *No facility data in the input:* roles stay at company level and the profile says "no facility data provided".
-- *Facility cell cannot be read* SYS1 reports it as a validation issue (REQ2) and SYS2 treats the company as having no facility data.
+- *A facility cannot be read or has no source:* SYS1 reports it as a validation issue (REQ2) and SYS2 does not use it. If no facility is usable, the company is treated as having no facility data.
 - *Facility matches no capability:* the facility is listed without roles, with a note.
 
 #### 3.2.2.3 Functional Requirements
 | ID | Requirement | Requirement Relation |
 | --- | --- | --- |
-| FREQ2.1 | When a company has facility data, the system shall attach each target role to a facility and a department | Specializes REQ7 |
-| FREQ2.2 | The system shall use only facilities listed in the input, and shall cite the source given there | Includes REQ17; Connects REQ19 |
-| FREQ3.3 | When no facility data exists, the system shall show roles at company level and say so | Includes REQ18 |
-| FREQ4.4 | The system shall show the facility's name and location next to each facility-level role | Connects REQ15 |
+| FREQ5.1 | When a company has facility data, the system shall tie each target role to a department, and to each facility that matches it. Roles with no matching facility stay at company level | Specializes REQ8 |
+| FREQ5.2 | The system shall use only facilities listed in the input, and shall cite the source given there | Includes REQ17; Connects REQ19 |
+| FREQ5.3 | When no facility data exists, the system shall show roles at company level and say so | Includes REQ18 |
+| FREQ5.4 | The system shall show the facility's name and location next to each facility-level role | Connects REQ15 |
 
 #### **3.2.3 System Feature 3: Identify and Verify Named Contacts** 
 
@@ -680,24 +676,28 @@ SYS2 has target roles for a company (3.2.1) and searches public sources for peop
 - *No named contact found for a role:* the role stays in the profile with "no named contact found".
 - *Sources disagree* (different people for the same role): both are listed as Unverified, each with its source.
 - *Source gives a name but no contact details:* the contact is shown with name, title, and source only.
-- *Source is old and possibly out of date* (TODO: determine this timeframe): the contact is Unverified and the source date is shown.
+- *Source may be out of date* (it does not meet the date condition in the verification rule): the contact is Unverified and any source date is shown.
 
-**TODO: Verification rule (how we mark a souce as verified or not)**
- 
+**Verification rule (proposed)**
+
+TODO: Confirm this rule and the 12-month limit.
+
 | Status | Rule |
 | --- | --- |
-| Verified | ... |
-| Unverified | ... |
+| Verified | A source names the person, title, and company; **and** it is either the company's own website or official release, or is matched by a second independent source; **and** the supporting information is dated within the last 12 months, or is on a company web page that was live when retrieved and shows no older date; **and** no source found conflicts with it |
+| Unverified | Any contact that does not meet every Verified condition |
+
+"Verified" means the sources support that the person holds the role. It does not guarantee that an email address or phone number works. Copies of the same announcement do not count as independent sources.
  
 #### 3.2.3.3 Functional Requirements
  
 | ID | Requirement | Requirement Relation |
 | --- | --- | --- |
-| FREQ3.1 | When a named contact is found, the system shall show their name, title, and published contact details | Extends REQ7 |
-| FREQ3.2 | Each contact shall show its source and the date it was found | Includes REQ17 |
-| FREQ3.3 | Each contact shall be marked Verified or Unverified under the verification rule | Connects REQ13 |
-| FREQ3.4 | The system shall state when no named contact is found for a role | Includes REQ18 |
-| FREQ3.5 | The system shall use only publicly available information for contacts | Includes REQ19 |
+| FREQ6.1 | When a named contact is found, the system shall show their name, title, and published contact details | Extends REQ7 |
+| FREQ6.2 | Each contact shall show its source and the date it was found | Includes REQ17 |
+| FREQ6.3 | Each contact shall be marked Verified or Unverified under the verification rule | Connects REQ13 |
+| FREQ6.4 | The system shall state when no named contact is found for a role | Includes REQ18 |
+| FREQ6.5 | The system shall use only publicly available information for contacts | Includes REQ19 |
 
 #### **3.2.4 System Feature 4: Distinguish NMSDC Entry-Point Contacts**
 
@@ -729,10 +729,10 @@ The NMSDC corporate contact is shown only as an entry point and kept visibly dis
  
 | ID | Requirement | Relation |
 | --- | --- | --- |
-| FREQ4.1 | The system shall show the NMSDC contact in a separate, labelled block | Connects REQ15 |
-| FREQ4.2 | The system shall not mix the NMSDC contact with contacts found by research | Connects REQ9 |
-| FREQ4.3 | The system shall cite the input spreadsheet as the source of the NMSDC contact | Includes REQ17 |
-| FREQ4.4 | When the input has no NMSDC contact, the system shall say so | Includes REQ18 |
+| FREQ7.1 | The system shall show the NMSDC contact in a separate, labelled block | Connects REQ15 |
+| FREQ7.2 | The system shall not mix the NMSDC contact with contacts found by research | Connects REQ9 |
+| FREQ7.3 | The system shall cite the input spreadsheet as the source of the NMSDC contact | Includes REQ17 |
+| FREQ7.4 | When the input has no NMSDC contact, the system shall say so | Includes REQ18 |
 
 ### 3.3 System 3: Buying Triggers
 
@@ -756,7 +756,7 @@ SYS7 applies to every trigger since each requires a source (REQ17), and a compan
  
 | Object | Attributes | Notes |
 | --- | --- | --- |
-| Buying trigger | Company, facility (optional), trigger type, short description, event date, capability it relates to, opportunity explanation, recency score, strength score, strength reason | One company can have many triggers. A trigger belongs to one company, and to one facility if the source names one |
+| Buying trigger | Company, facility (optional), trigger type, short description, event date, capability it relates to, opportunity explanation, response deadline (supplier calls, if published), recency score, strength score, strength reason | One company can have many triggers. A trigger belongs to one company, and to one facility if the source names one |
 | Evidence | Source link or document, publisher, publication date, date retrieved, excerpt or summary of what the source says | A trigger has one or more pieces of evidence. The saved excerpt stays even if the link later stops working |
 
 #### Trigger types
@@ -795,7 +795,7 @@ How directly the trigger points to demand for a specific capability.
 | 2 | Implies demand for the capability, but the company does not say so |
 | 1 | General growth or change; no link to a specific capability |
  
-A supplier call or RFP that names a capability the seller offers is the minimum evidence for a **confirmed opportunity** (REQ13). Every other trigger, including a strength 3 expansion, supports a **potential need**. TODO: Verify this with Sanbor
+A supplier call or RFP that names a capability the seller offers is the minimum evidence for a **confirmed opportunity** (REQ13). Proposed: the call must also still be open. If no deadline is published, it must be dated within the last 90 days. Every other trigger, including a strength 3 expansion, supports a **potential need**. TODO: Verify this with Sanbor
 
 #### **3.3.1 System Feature 1: Identify Buying Triggers**
 
@@ -807,7 +807,7 @@ The system identifies specific buying triggers for a company or facility, and pr
  
 #### 3.3.1.2 Stimulus/Response Sequences
  
-**Stimulus:** A validated company row is passed from SYS1 (flow 3), or a sales rep opens that company's profile.
+**Stimulus:** A research run (3.3.5) includes a company passed from SYS1 (flow 3).
  
 **Preconditions**
 - The company passed SYS1 validation (REQ2).
@@ -833,11 +833,11 @@ The system identifies specific buying triggers for a company or facility, and pr
  
 | ID | Requirement | Relation |
 | --- | --- | --- |
-| FREQ5.1 | The system shall search public sources for triggers for each company, and for each facility where one is listed | Connects REQ8 |
-| FREQ5.2 | Each trigger shall show its event date and its source | Includes REQ17 |
-| FREQ5.3 | A trigger that names a facility shall be shown against that facility | Connects REQ8 |
-| FREQ5.4 | The system shall state when no trigger is found, and when the search could not be completed | Includes REQ18 |
-| FREQ5.5 | The system shall use only public sources | Includes REQ19 |
+| FREQ8.1 | The system shall search public sources for triggers for each company, and for each facility where one is listed | Connects REQ8 |
+| FREQ8.2 | Each trigger shall show its event date and its source | Includes REQ17 |
+| FREQ8.3 | A trigger that names a facility shall be shown against that facility | Connects REQ8 |
+| FREQ8.4 | The system shall state when no trigger is found, and when the search could not be completed | Includes REQ18 |
+| FREQ8.5 | The system shall use only public sources | Includes REQ19 |
 
 #### **3.3.2 System Feature 2: Explain Trigger Opportunities** 
 
@@ -853,7 +853,7 @@ Each trigger includes a short explanation of how it could become an opportunity 
 SYS3 has recorded a trigger during 3.3.1.
  
 **Preconditions**
-- The trigger has a type, a date, and a source.
+- The trigger has a type and a source. Its date may be unknown.
 - The seller's capability list is available (from SYS1).
 
 **Steps** 
@@ -873,10 +873,10 @@ SYS3 has recorded a trigger during 3.3.1.
  
 | ID | Requirement | Relation |
 | --- | --- | --- |
-| FREQ6.1 | Each trigger shall be linked to the seller capability it most plausibly relates to | Extends REQ11 |
-| FREQ6.2 | Each trigger shall show a one or two sentence explanation of how it could become an opportunity for that capability | Extends REQ11 |
-| FREQ6.3 | The system shall not link a trigger to a capability for which the company's fit is 0 | Connects REQ1 |
-| FREQ6.4 | The explanation shall be shown on the company profile and used for the recommended next step | Connects REQ14, REQ15 |
+| FREQ9.1 | Each trigger shall be linked to the seller capability it most plausibly relates to | Extends REQ11 |
+| FREQ9.2 | Each trigger shall show a one or two sentence explanation of how it could become an opportunity for that capability | Extends REQ11 |
+| FREQ9.3 | The system shall not link a trigger to a capability for which the company's fit is 0 | Connects REQ1 |
+| FREQ9.4 | The explanation shall be shown on the company profile and used for the recommended next step | Connects REQ14, REQ15 |
 
 #### **3.3.3 System Feature 3: Score Trigger Recency and Strength**
 
@@ -914,11 +914,11 @@ A trigger has been recorded with its date, type, capability, and source (3.3.1, 
 #### 3.3.3.3 Functional Requirements
 | ID | Requirement | Relation |
 | --- | --- | --- |
-| FREQ7.1 | The system shall give each trigger a recency score based on the age of the event | Extends REQ11 |
-| FREQ7.2 | The system shall give each trigger a strength score and show the reason for it | Connects REQ6 |
-| FREQ7.3 | The system shall recalculate recency scores each time it runs | Connects REQ22 |
-| FREQ7.4 | The system shall send both scores to SYS4 | Connects REQ22 |
-| FREQ7.5 | The scales used shall be stated in the specification and visible to the user | Connects REQ6 |
+| FREQ10.1 | The system shall give each trigger a recency score based on the age of the event | Extends REQ11 |
+| FREQ10.2 | The system shall give each trigger a strength score and show the reason for it | Connects REQ6 |
+| FREQ10.3 | The system shall recalculate recency scores each time it runs | Connects REQ22 |
+| FREQ10.4 | The system shall send both scores to SYS4 | Connects REQ22 |
+| FREQ10.5 | The scales used shall be stated in the specification and visible to the user | Connects REQ6 |
 
 #### **3.3.4 System Feature 4: Provide Trigger Evidence** 
 
@@ -946,17 +946,57 @@ A trigger is recorded under 3.3.1, or a sales rep opens a trigger on a company p
 
 **Abnormal paths**
 - *Source link no longer works:* the system shows the saved excerpt and the retrieval date, and marks the link as unavailable.
-- *Source is a document with no link* (for example, a user supplied pdf): the system shows the document name and the page or section.
+- *Source is a public document with no stable link* (for example, a PDF): the system shows the publisher, document name, and page or section.
 - *Excerpt cannot be saved* (for example, the page is behind a login): the trigger is not used because a reader could not check it.
 
 #### 3.3.4.3 Functional Requirements
  
 | ID | Requirement | Requirement Relation |
 | --- | --- | --- |
-| FREQ8.1 | Each trigger shall have at least one piece of evidence, being a source link or document, publisher, publication date, retrieval date, and excerpt or summary | Specializes REQ17 |
-| FREQ8.2 | The system shall store the excerpt at the time of retrieval | Connects REQ19 |
-| FREQ8.3 | The system shall show each trigger's evidence on the company profile | Connects REQ15 |
-| FREQ8.4 | The system shall pass triggers and their evidence to SYS5 for classification | Connects REQ13 |
+| FREQ11.1 | Each trigger shall have at least one piece of evidence, being a source link or document, publisher, publication date, retrieval date, and excerpt or summary | Specializes REQ17 |
+| FREQ11.2 | The system shall store the excerpt at the time of retrieval | Connects REQ19 |
+| FREQ11.3 | The system shall show each trigger's evidence on the company profile | Connects REQ15 |
+| FREQ11.4 | The system shall pass triggers and their evidence to SYS5 for classification | Connects REQ13 |
+
+#### **3.3.5 System Feature 5: Run and Refresh Research (proposed)**
+
+#### 3.3.5.1 Description and Priority
+
+A research run is one pass of SYS2 and SYS3 over one or more companies. It covers target roles, named contacts, and buying triggers. This feature supports REQ7, REQ9, and REQ11.
+
+**Priority: Must for the initial run; Should for user-requested refresh.**
+
+#### 3.3.5.2 Stimulus/Response Sequences
+
+**Stimulus**  
+An import is confirmed, or a Marketing Analyst or Sales Rep requests a refresh. Opening a profile shows saved results and does not start a run.
+
+**Preconditions**
+- The selected companies have been imported.
+
+**Steps**
+1. The system selects the new or changed companies from the import, or the companies the user chose to refresh.
+2. It shows that the run is in progress. Saved results remain available.
+3. SYS2 and SYS3 search allowed public sources.
+4. The system records each search outcome and its date (3.7.2).
+5. It saves the results and updates scores, classifications, recommendations, and profiles.
+
+**Postconditions**
+- Each selected company shows the outcome and date of its latest search.
+
+**Abnormal paths**
+- *A run is already in progress for a company:* a second run is not started for it.
+- *A search fails or is incomplete:* the outcome is shown as Incomplete, and earlier results are kept with their original dates.
+- *Research for one company fails:* the run continues for the other companies.
+
+#### 3.3.5.3 Functional Requirements
+
+| ID | Requirement | Relation |
+| --- | --- | --- |
+| FREQ12.1 | The system shall start research for new or changed companies after an import is confirmed | Connects REQ7, REQ11 |
+| FREQ12.2 | The system should allow a Marketing Analyst or Sales Rep to refresh research for selected companies | Connects REQ7, REQ9, REQ11 |
+| FREQ12.3 | The system shall show the progress, outcome, and date of research | Connects REQ18 |
+| FREQ12.4 | A failed or incomplete run shall not delete earlier results | Connects REQ17 |
 
 ### 3.4 System 4: Scoring & Prioritization
 #### System Overview
@@ -990,10 +1030,11 @@ TODO: confirm the formula and weight with Sanbor
 - A company with no trigger gets no trigger boost: its priority score is 0.7 × fit score. Its trigger score is shown as "No signal found" or by its research status, not as 0.
 - Ties are broken by the fit score, then trigger score, then the most recent event date of the trigger used (a company with a date comes before one without), then company name (A to Z). Scores are rounded only for display
 **Example with five capability categories:**
-| Company	Fit values | Fit score	| Strongest trigger	| Trigger score	| Priority score |
-| --- |	---	| --- | ---	| ---	| --- |
-| A |	3, 2, 0, 0, 0	| 80.0	| Strength 3, Recency 2	| 66.7	| 76.0 |
-| B	| 3, 3, 2, 0, 0	| 86.0	| No signal found |	60.2 |
+| Company | Fit values | Fit score | Strongest trigger | Trigger score | Priority score |
+| --- | --- | --- | --- | --- | --- |
+| A | 3, 2, 0, 0, 0 | 80.0 | Strength 3, recency 2 | 66.7 | 76.0 |
+| B | 3, 3, 2, 0, 0 | 86.0 | No signal found | (none) | 60.2 |
+
 Company B has the better fit, but Company A ranks higher because it has a strong, fairly recent trigger.
 #### **3.4.1 System Feature 1: Generate Prioritized Company List**
 #### 3.4.1.1 Description & Priority
@@ -1028,13 +1069,13 @@ An import is confirmed, research results change, capability categories change, o
 #### 3.4.1.3 Functional Requirements
 | ID | Requirement | Requirement Relation |
 | --- | --- | --- |
-| FREQ12.1 | The system shall calculate a fit score for each scored company using the scoring model | Specializes REQ4 |
-| FREQ12.2 | The system shall rank companies by priority score and apply the tie-break rules | Specializes REQ4 |
-| FREQ12.3 | The system shall list companies that cannot be scored separately and say why | Connects REQ18 |
-| FREQ12.4 | The system shall show when the scores were calculated and each company's research status | Connects REQ6 |
+| FREQ13.1 | The system shall calculate a fit score for each scored company using the scoring model | Specializes REQ4 |
+| FREQ13.2 | The system shall rank companies by priority score and apply the tie-break rules | Specializes REQ4 |
+| FREQ13.3 | The system shall list companies that cannot be scored separately and say why | Connects REQ18 |
+| FREQ13.4 | The system shall show when the scores were calculated and each company's research status | Connects REQ6 |
 #### **3.4.2 System Feature 2: Filter and Re-rank Companies** 
 #### 3.4.2.1 Description & Priority
-The user can filter and re-rank the list by one or more specific capabilities (REQ6)  
+The user can filter and re-rank the list by one or more specific capabilities (REQ5)  
 **Priority: Must**  
 
 #### 3.4.2.2 Stimulus/Response Sequences
@@ -1066,10 +1107,10 @@ A user selects or clears one or more capability categories.
 #### 3.4.2.3 Functional Requirements
 | ID | Requirement | Requirement Relation |
 | --- | --- | --- |
-| FREQ13.1 | The system shall allow a user to select one or more capabilities | Specializes REQ5 |
-| FREQ13.2 | The system shall filter and re-rank the list using the selected capabilities | Specializes REQ5 |
-| FREQ13.3 | The system shall show which filter is applied and how many companies are left out | Connects REQ6 |
-| FREQ13.4 | The system shall allow the user to clear the filter | Extends REQ5 |
+| FREQ14.1 | The system shall allow a user to select one or more capabilities | Specializes REQ5 |
+| FREQ14.2 | The system shall filter and re-rank the list using the selected capabilities | Specializes REQ5 |
+| FREQ14.3 | The system shall show which filter is applied and how many companies are left out | Connects REQ6 |
+| FREQ14.4 | The system shall allow the user to clear the filter | Extends REQ5 |
 
 #### **3.4.3 System Feature 3: Explain Company Rankings** 
 #### 3.4.3.1 Description & Priority
@@ -1099,10 +1140,10 @@ A user asks why a company has its rank.
 #### 3.4.3.3 Functional Requirements
 | ID | Requirement | Requirement Relation |
 | --- | --- | --- |
-| FREQ14.1 | The system shall show the values, weights, and contributions behind each priority score | Specializes REQ6 |
-| FREQ14.2 | The system shall identify the trigger used and link to its evidence | Includes REQ17, Connects REQ21 |
-| FREQ14.3 | The explanation shall be produced from the same values used to calculate the score | Specializes REQ6 |
-| FREQ14.4 | The system should allow two companies' explanations to be compared side by side | Extends REQ6 |
+| FREQ15.1 | The system shall show the values, weights, and contributions behind each priority score | Specializes REQ6 |
+| FREQ15.2 | The system shall identify the trigger used and link to its evidence | Includes REQ17, Connects REQ21 |
+| FREQ15.3 | The explanation shall be produced from the same values used to calculate the score | Specializes REQ6 |
+| FREQ15.4 | The system should allow two companies' explanations to be compared side by side | Extends REQ6 |
 #### **3.4.4 System Feature 4: Incorporate Buying Triggers into Fit Scoring**
 #### 3.4.4.1 Description & Priority
 Buying trigger recency and strength affect scoring, so that stronger and more recent triggers increase a company's priority (REQ22). The fit score and trigger score are kept separate and combined into the priority score, so users can see the effect of each.  
@@ -1134,10 +1175,10 @@ SYS3 sends new or updated trigger scores to SYS4
 #### 3.4.4.3 Functional Requirements
 | ID | Requirement | Requirement Relation |
 | --- | --- | --- |
-| FREQ15.1 | The system shall calculate a trigger score from trigger recency and strength | Specializes REQ22, Connects REQ20 |
-| FREQ15.2 | The system shall combine the fit score and trigger score into the priority score used for ranking | Specializes REQ22 |
-| FREQ15.3 | The system shall recalculate affected scores when triggers or their scores change | Connects REQ20 |
-| FREQ15.4 | The system shall distinguish "No signal found" and incomplete research from a calculated trigger score | Connects REQ18 |
+| FREQ16.1 | The system shall calculate a trigger score from trigger recency and strength | Specializes REQ22, Connects REQ20 |
+| FREQ16.2 | The system shall combine the fit score and trigger score into the priority score used for ranking | Specializes REQ22 |
+| FREQ16.3 | The system shall recalculate affected scores when triggers or their scores change | Connects REQ20 |
+| FREQ16.4 | The system shall distinguish "No signal found" and incomplete research from a calculated trigger score | Connects REQ18 |
 
 ### 3.5 System 5: Opportunity & Outreach
 #### System Overview
@@ -1146,10 +1187,10 @@ SYS5 uses buying triggers and their evidence from SYS3 to classify each target c
 #### Data flows
 | Direction | What passes | Requirements |
 | --- | --- | --- |
-| SYS2 ? SYS5 | Target roles and contacts | REQ7?REQ10, REQ14 |
-| SYS3 ? SYS5 | Buying triggers with evidence, scores, and search outcome | REQ13, REQ14, REQ18, REQ20 |
-| SYS4 ? SYS5 | Scored companies | REQ13, REQ14 |
-| SYS5 ? SYS6 | Opportunity classification with reasoning and recommended next step | REQ13?REQ15 |
+| SYS2 → SYS5 | Target roles and contacts | REQ7–REQ10, REQ14 |
+| SYS3 → SYS5 | Buying triggers with evidence, scores, and search outcome | REQ13, REQ14, REQ18, REQ20 |
+| SYS4 → SYS5 | Scored companies | REQ13, REQ14 |
+| SYS5 → SYS6 | Opportunity classification with reasoning and recommended next step | REQ13–REQ15 |
 
 #### Objects used by SYS5
 | Object | Attributes | Notes |
@@ -1161,7 +1202,7 @@ SYS5 uses buying triggers and their evidence from SYS3 to classify each target c
 #### 3.5.1.1 Description and Priority
 The system classifies each company as a **confirmed opportunity** or a **potential need** and explains the evidence behind the classification (REQ13). **Priority: Must.**
 
-Under the draft rule in 3.3, a public supplier call or request for proposals (RFP) that names a capability the seller offers qualifies as a confirmed opportunity. Other signals, such as a facility expansion that suggests demand for a seller capability, support a potential need. The rule is pending confirmation with Sanbor.
+Under the draft rule in 3.3, a public supplier call or request for proposals (RFP) that names a capability the seller offers and meets the timing rule qualifies as a confirmed opportunity. Other signals, such as a facility expansion that suggests demand for a seller capability, support a potential need. The rule is pending confirmation with Sanbor.
 
 #### 3.5.1.2 Stimulus/Response Sequences
 **Stimulus:** SYS3 returns buying trigger results for a target company.
@@ -1171,7 +1212,7 @@ Under the draft rule in 3.3, a public supplier call or request for proposals (RF
 - SYS3 has reported the outcome of the trigger search.
 
 **Steps**
-1. The system checks whether any trigger is a supplier call or RFP that names a capability the seller offers.
+1. The system checks whether any trigger is a supplier call or RFP that names a capability the seller offers and meets the timing rule in 3.3.
 2. The system assigns **Confirmed Opportunity** if qualifying evidence is available. Otherwise, it assigns **Potential Need** and explains what evidence is available.
 3. The system passes the classification, reason, and any supporting source references to SYS6.
 
@@ -1185,9 +1226,9 @@ Under the draft rule in 3.3, a public supplier call or request for proposals (RF
 #### 3.5.1.3 Functional Requirements
 | ID | Requirement | Relation |
 | --- | --- | --- |
-| FREQ9.1 | The system shall classify each target company as a confirmed opportunity or a potential need and provide a reason for the classification. | Implements REQ13 |
-| FREQ9.2 | The system shall cite the supporting source when the classification relies on a buying trigger. | Includes REQ17 |
-| FREQ9.3 | The system shall distinguish a completed search that found no trigger from a search that could not be completed. | Supports REQ18 |
+| FREQ17.1 | The system shall classify each target company as a confirmed opportunity or a potential need and provide a reason for the classification. | Implements REQ13 |
+| FREQ17.2 | The system shall cite the supporting source when the classification relies on a buying trigger. | Includes REQ17 |
+| FREQ17.3 | The system shall distinguish a completed search that found no trigger from a search that could not be completed. | Supports REQ18 |
 
 #### **3.5.2 System Feature 2: Recommend Outreach Next Steps**
 #### 3.5.2.1 Description and Priority
@@ -1217,60 +1258,115 @@ The system recommends a first action the sales representative can take based on 
 #### 3.5.2.3 Functional Requirements
 | ID | Requirement | Relation |
 | --- | --- | --- |
-| FREQ10.1 | When a buying trigger supports an outreach action, the system should recommend one first step and identify the trigger and its source. | Implements REQ14, supports REQ17 |
-| FREQ10.2 | The system should use available supplier instructions, contact information, or target roles to make the recommendation actionable. | Connects REQ7?REQ10 |
-| FREQ10.3 | If no buying trigger supports an outreach action, the system should display the search outcome and suggest a research step. | Connects REQ14, REQ18 |
+| FREQ18.1 | When a buying trigger supports an outreach action, the system should recommend one first step and identify the trigger and its source. | Implements REQ14, supports REQ17 |
+| FREQ18.2 | The system should use available supplier instructions, contact information, or target roles to make the recommendation actionable. | Connects REQ7–REQ10 |
+| FREQ18.3 | If no buying trigger supports an outreach action, the system should display the search outcome and suggest a research step. | Connects REQ14, REQ18 |
 
 ### 3.6 System 6: Profiles & Export
-#### **3.6.1 System Feature 1: Generate Company Profiles (REQ15)**
-#### Description and Priority
-The user views a profile that brings together the available information about a target company, including fit, contacts, buying triggers, opportunity classification, and a recommended next step.  
 
-**Priority:** Must
+#### System Overview
 
-#### Stimulus/Response Sequence
-**Precondition:** The target company exists in the system.
+SYS6 brings the results of the other systems together. It builds one profile for each company (3.6.1) and exports the company list and profiles (3.6.2). SYS6 does not change scores, classifications, or research results.
 
-1. The user selects a company from the target list.
-2. The system displays the company's profile and available information.
+#### Data Flows
+
+| Direction | What passes | Requirements |
+| --- | --- | --- |
+| SYS2 → SYS6 | Target roles, contacts, NMSDC entry-point contact, facilities, and their sources | REQ7–REQ10, REQ15 |
+| SYS3 → SYS6 | Buying triggers, evidence, scores, and research status | REQ11, REQ12, REQ15, REQ20, REQ21 |
+| SYS4 → SYS6 | Fit values, ranked list, and score explanations | REQ4, REQ6, REQ15 |
+| SYS5 → SYS6 | Classification with reasoning, and the recommended next step | REQ13–REQ15 |
+| SYS6 → Sales Rep | Company profiles, ranked list, and export files | REQ15, REQ16 |
+
+SYS7 applies to everything SYS6 shows or exports (REQ17–REQ19).
+
+#### Objects used by SYS6
+
+| Object | Attributes | Notes |
+| --- | --- | --- |
+| Company profile | Company details, fit, scores, facilities, target roles, contacts, NMSDC entry point, triggers, classification, next step, research status, last updated | One per company, assembled from other systems' data |
+| Export file | Type, format, contents, filter used, creation date | A copy of the data at one point in time |
+
+#### **3.6.1 System Feature 1: Generate Company Profiles**
+
+#### 3.6.1.1 Description and Priority
+
+The system presents one profile per company that combines fit, target roles and contacts, buying triggers, opportunity classification, and a recommended next step (REQ15). **Priority: Must.**
+
+#### 3.6.1.2 Stimulus/Response Sequences
+
+**Stimulus:** A user selects a company from the company list.
+
+**Preconditions**
+- The company exists in the system.
+
+**Steps**
+1. The user selects a company.
+2. The system displays its profile using the saved results.
 3. The user selects a source reference.
-4. The system displays or opens the associated source information.
+4. The system displays the saved source information and the link, if there is one.
 
-**Postcondition:** The user can review the company's information and supporting evidence.
+**Postconditions**
+- The user can review the company's information and supporting evidence.
 
-**Abnormal paths:**
-- *Profile cannot be loaded:* The system displays an error message.
-- *Contact or buying trigger has not been found:* The profile indicates that no contact or trigger was found, as required by REQ18.
+**Abnormal paths**
+- *Profile cannot be loaded:* the system displays an error message.
+- *No contact or trigger found:* the profile says so (REQ18).
+- *Research not finished:* each affected section shows its search outcome state (3.7.2).
+- *No recommendation supported by a trigger:* the profile shows the research step suggested by SYS5.
 
-#### Functional Requirements
-- **REQ15:** The system shall present one profile per company that combines fit, target roles and contacts, buying triggers, opportunity classification, and a recommended next step.
-- The system shall display source references for profile information in accordance with REQ17.
-- The system shall distinguish the NMSDC entry-point contact from newly identified contacts in accordance with REQ10.
+#### 3.6.1.3 Functional Requirements
 
-**Open questions:** Which profile fields are required for the initial release? How should the interface distinguish research pending from research completed with no finding?
-#### **3.6.2 System Feature 2: Export Lists and Profiles (REQ16)**
-#### Description and Priority
-The user exports the target company list or company information for use outside the application.
+| ID | Requirement | Relation |
+| --- | --- | --- |
+| FREQ19.1 | The system shall present one profile per company containing fit, target roles and contacts, buying triggers, opportunity classification, and a recommended next step or research step | Specializes REQ15 |
+| FREQ19.2 | The profile shall show a source reference for each fact | Includes REQ17 |
+| FREQ19.3 | The profile shall show the NMSDC entry-point contact separately from found contacts | Connects REQ10 |
+| FREQ19.4 | The profile shall show the research status of contact and trigger results and when they were last updated | Includes REQ18 |
 
-**Priority:** Must
+#### **3.6.2 System Feature 2: Export Lists and Profiles**
 
-#### Stimulus/Response Sequence
-**Precondition:** Company information is available to export.
+#### 3.6.2.1 Description and Priority
 
-1. The user selects an export action.
-2. The system prepares an export containing the applicable company information.
-3. The system provides the export file to the user.
+The company list and profiles can be exported to a spreadsheet or document (REQ16). **Priority: Must.**
 
-**Postcondition:** The user has an export file for use outside the application.
+Proposed for the first release: the full or filtered list exports to .xlsx or .csv, and an individual profile exports to PDF.
 
-**Abnormal path:** If the export cannot be completed, the system informs the user that the export failed.
+| Export | Included (proposed) |
+| --- | --- |
+| Company list | Rank, company name, industry/sector, OEM/manufacturer type, fit by capability, fit score, trigger score or status, priority score, classification and reason, next step, supporting source references, research status, applied filter, export date |
+| Company profile | Everything shown in the profile, including sources, dates, verification statuses, and the labelled NMSDC entry point |
 
-#### Functional Requirements
-- **REQ16:** The system shall allow the output list and company profiles to be exported to a spreadsheet or document.
-- The team shall define which fields and source references are included in each export.
+#### 3.6.2.2 Stimulus/Response Sequences
 
-**Open questions:** Does export apply to the filtered list, an individual profile, or both? Are CSV and PDF both required? How should missing and unverified information appear?
+**Stimulus:** A user selects an export action.
 
+**Preconditions**
+- Company information is available to export.
+
+**Steps**
+1. The user chooses to export the current list or an individual profile.
+2. The user chooses a format offered for that export.
+3. The system prepares the file. A list export keeps the current filter and order.
+4. The system provides the file to the user.
+
+**Postconditions**
+- The user has a file for use outside the application.
+- Application data is unchanged.
+
+**Abnormal paths**
+- *Export fails:* the system says so and does not provide a partial file.
+- *Filtered list is empty:* the system says there is nothing to export.
+- *Information is missing or unverified:* the file shows the same missing, status, or "Unverified" label as the application.
+
+#### 3.6.2.3 Functional Requirements
+
+| ID | Requirement | Relation |
+| --- | --- | --- |
+| FREQ20.1 | The system shall export the full or filtered company list to a spreadsheet | Specializes REQ16 |
+| FREQ20.2 | The system shall export an individual company profile to a document | Specializes REQ16 |
+| FREQ20.3 | Exports shall keep source references, verification statuses, and missing-information statements | Includes REQ17, REQ18 |
+| FREQ20.4 | Exports shall keep the NMSDC entry-point contact labelled and separate | Connects REQ10 |
 
 ### 3.7 System 7: Evidence & Data Integrity
 #### System Overview
@@ -1310,9 +1406,9 @@ Used by SYS2, SYS3, SYS5, and SYS6 whenever a section of the profile could be em
 | State | Meaning | What the profile shows (example) |
 | --- | --- | --- |
 | Not yet searched | No search has run for this company and area | "Research pending" |
-| Found | At least one item was found and passed the SYS7 checks | The items, each with its source |
+| Found | Every planned source category was reached, and at least one item passed the SYS7 checks | The items, each with its source |
 | None found | Every planned source category was reached and nothing was found | Contacts: "No named contact found (searched 28-11-2026)". Triggers: "No signal found" (3.3.1) |
-| Incomplete | One or more source categories could not be reached | "Search incomplete: job postings could not be reached" |
+| Incomplete | One or more source categories could not be reached. Any items found are still shown | "Search incomplete: job postings could not be reached", with any items found |
 | Not provided | The value comes from the input spreadsheet and the cell was blank | "No facility data provided" |
 
 "Not provided" describes the input. "None found" describes research. The two are never merged, so the user can tell whether to fix the spreadsheet or accept that public sources had nothing.
@@ -1367,19 +1463,19 @@ A **fact** is anything the system presents as true about a company: a facility, 
 - *Reference is missing a required field:* the fact is not shown, and is recorded as an excluded item naming the missing field. A missing publication date is allowed if the source does not give one, and the date is shown as "unknown".
 - *Source link stops working:* the fact stays, the saved excerpt and retrieval date are shown, and the link is marked unavailable (same rule as 3.3.4).
 - *Two sources disagree about the same fact:* both are shown, each with its own source. For contacts, both are marked Unverified (3.2.3).
-- *Facility in the input has no listed source:* the facility is cited to the input spreadsheet row and SYS1 has already reported a Warning (3.1.2).
+- *Facility in the input has no listed source:* it is not used or shown, and SYS1 reports a Warning (3.1.2).
 
 ##### 3.7.1.3 Functional Requirements
 
 | ID | Requirement | Relation |
 | --- | --- | --- |
-| FREQ17.1 | The system shall link every stored fact to at least one source reference | Implements REQ17 |
-| FREQ17.2 | A source reference for public information shall include a link or document name, the publisher, the retrieval date, and the publication date when available | Specializes REQ17 |
-| FREQ17.3 | A source reference for spreadsheet data shall name the import and the row number | Specializes REQ17; Connects REQ1 |
-| FREQ17.4 | The system shall not show a fact that has no complete source reference | Specializes REQ17 |
-| FREQ17.5 | Each derived result (score, ranking, classification, recommendation, or catalogue role) shall name the facts and rule it is based on | Connects REQ6, REQ13, REQ14 |
-| FREQ17.6 | The user shall be able to open the source of any fact from the company profile | Connects REQ15 |
-| FREQ17.7 | Exports shall include the source reference for each fact | Connects REQ16 |
+| FREQ21.1 | The system shall link every stored fact to at least one source reference | Implements REQ17 |
+| FREQ21.2 | A source reference for public information shall include a link or document name, the publisher, the retrieval date, and the publication date when available | Specializes REQ17 |
+| FREQ21.3 | A source reference for spreadsheet data shall name the import and the row number | Specializes REQ17; Connects REQ1 |
+| FREQ21.4 | The system shall not show a fact that has no complete source reference | Specializes REQ17 |
+| FREQ21.5 | Each derived result (score, ranking, classification, recommendation, or catalogue role) shall name the facts and rule it is based on | Connects REQ6, REQ13, REQ14 |
+| FREQ21.6 | The user shall be able to open the source of any fact from the company profile | Connects REQ15 |
+| FREQ21.7 | Exports shall include the source reference for each fact | Connects REQ16 |
 
 #### 3.7.2 System Feature 2: Report Missing Contacts and Triggers
 
@@ -1397,7 +1493,7 @@ When no contact or trigger is found, the system says so (REQ18). **Priority: Mus
 **Steps**
 1. When a search starts, the system records which source categories it plans to check.
 2. When the search ends, the system records a search outcome with the state, the date, and which source categories were reached.
-3. If no items were found and every planned source category was reached, the state is **None found**. If any category could not be reached, the state is **Incomplete**.
+3. If any planned source category could not be reached, the state is **Incomplete**. Otherwise, it is **Found** if there are items and **None found** if there are none.
 4. SYS6 shows the matching statement in place of the empty section, with the search date.
 5. SYS5 uses the state when classifying the company, so that "No buying trigger found" is only given after a complete search (3.5.1).
 6. Empty results are kept empty. They are never stored as a score of 0.
@@ -1407,8 +1503,8 @@ When no contact or trigger is found, the system says so (REQ18). **Priority: Mus
 - The statement tells the user whether information is missing from the input, was not found, or was not fully searched.
 
 **Abnormal paths**
-- *Some source categories fail but items are still found:* the state is **Found**, and the profile adds a note that the search was incomplete.
-- *The search is run again:* the previous outcome is replaced, and the profile shows the new state and date.
+- *Some source categories fail but items are still found:* the state is **Incomplete**, and the items are still shown.
+- *The search is run again:* the profile shows the new state and date. If the new search is incomplete, earlier results are kept with their original dates.
 - *Input cell is blank* (for example, no NMSDC contact or no facility data): the state is **Not provided** and the profile says so (3.2.2, 3.2.4).
 - *Search never started* (for example, research is still queued): the state is **Not yet searched** and the profile shows "Research pending".
 
@@ -1416,12 +1512,12 @@ When no contact or trigger is found, the system says so (REQ18). **Priority: Mus
 
 | ID | Requirement | Relation |
 | --- | --- | --- |
-| FREQ18.1 | The system shall record a search outcome for each company and search area (target roles, named contacts, buying triggers) | Implements REQ18 |
-| FREQ18.2 | When a complete search finds nothing, the system shall say so in place of the empty section and show the search date | Implements REQ18 |
-| FREQ18.3 | The system shall show "None found", "Incomplete", and "Not yet searched" as different states | Specializes REQ18; Connects FREQ5.4, FREQ9.3 |
-| FREQ18.4 | The system shall show missing input values as "not provided", separately from research that found nothing | Specializes REQ18; Connects FREQ10.6 |
-| FREQ18.5 | The system shall not store missing results as a score of 0 or fill them in | Connects REQ20, FREQ10.5 |
-| FREQ18.6 | Exports shall include the state statement for each empty section | Connects REQ16 |
+| FREQ22.1 | The system shall record a search outcome for each company and search area (target roles, named contacts, buying triggers) | Implements REQ18 |
+| FREQ22.2 | When a complete search finds nothing, the system shall say so in place of the empty section and show the search date | Implements REQ18 |
+| FREQ22.3 | The system shall show "None found", "Incomplete", and "Not yet searched" as different states | Specializes REQ18; Connects FREQ8.4, FREQ17.3 |
+| FREQ22.4 | The system shall show missing input values as "not provided", separately from research that found nothing | Specializes REQ18; Connects FREQ2.6 |
+| FREQ22.5 | The system shall not store missing results as a score of 0 or fill them in | Connects REQ20, FREQ2.5 |
+| FREQ22.6 | Exports shall include the state statement for each empty section | Connects REQ16 |
 
 #### 3.7.3 System Feature 3: Restrict Information Sources
 
@@ -1453,37 +1549,193 @@ The system can only use the provided input spreadsheet and publicly available in
 - *Page needs a login or payment:* the item is not used (same rule as 3.3.4).
 - *Source was public when retrieved but later moves behind a login:* the item is kept with its saved excerpt and retrieval date, and the link is marked unavailable.
 - *A site's terms of use do not allow automated access:* the site is not searched. TODO: confirm how terms of use will be checked.
-- *A user supplies a document* (for example, a pdf): TODO: decide whether user-supplied documents count as allowed input. If they do, they are cited by document name and page (3.3.4).
+- *A user supplies a document* (for example, a pdf): it is not used. REQ19 allows only the input spreadsheet and publicly available information.
 
 ##### 3.7.3.3 Functional Requirements
 
 | ID | Requirement | Relation |
 | --- | --- | --- |
-| FREQ19.1 | The system shall use only the input spreadsheet and source categories on the allowed source list | Implements REQ19 |
-| FREQ19.2 | The system shall not use content that requires a login, payment, or private access | Specializes REQ19 |
-| FREQ19.3 | The system shall not use items that have no named publisher | Specializes REQ19 |
-| FREQ19.4 | The system shall not guess or generate contact details | Specializes REQ19; Connects FREQ3.5 |
-| FREQ19.5 | The system shall record each excluded item and the reason it was excluded | Connects REQ19 |
-| FREQ19.6 | The system should not search sites whose terms of use do not allow automated access | Connects REQ19 |
+| FREQ23.1 | The system shall use only the input spreadsheet and source categories on the allowed source list | Implements REQ19 |
+| FREQ23.2 | The system shall not use content that requires a login, payment, or private access | Specializes REQ19 |
+| FREQ23.3 | The system shall not use items that have no named publisher | Specializes REQ19 |
+| FREQ23.4 | The system shall not guess or generate contact details | Specializes REQ19; Connects FREQ6.5 |
+| FREQ23.5 | The system shall record each excluded item and the reason it was excluded | Connects REQ19 |
+| FREQ23.6 | The system should not search sites whose terms of use do not allow automated access | Connects REQ19 |
 
 <div style="page-break-after: always;"></div>
 
-### 4. System Interactions
+## 4. System Interactions
+### 4.1 System Interaction Overview
  
+Data enters through SYS1. SYS2 and SYS3 add public research. SYS4 ranks companies, SYS5 classifies them and recommends next steps, and SYS6 presents and exports the results. SYS7's rules apply throughout. Section 2.7 shows the diagram and lists each flow.
+ 
+A **research run** is one pass of SYS2 and SYS3 over one or more companies (3.3.5). Proposed: a run starts when an import is confirmed or when a user requests a refresh. Opening a profile shows saved results and does not start a search.
+ 
+### 4.2 Data Flow Between Systems
+ 
+The numbers refer to the flows in Section 2.7.
+ 
+| Stage | What happens | Flows |
+| --- | --- | --- |
+| 1. Import | SYS1 validates the spreadsheet and saves accepted rows after confirmation | 1 |
+| 2. Research | SYS2 and SYS3 receive company data and search public sources | 2, 3 |
+| 3. Scoring | SYS4 combines fit from SYS1 with trigger scores from SYS3. It can rank by fit before research finishes | 4, 5 |
+| 4. Assessment | SYS5 classifies each company and recommends a next step | 6, 7 |
+| 5. Presentation | SYS6 builds profiles, the list view, and exports | 8–11 |
+| On request | The user filters or re-ranks, or asks for an explanation | 12 |
+ 
+When data changes, only what depends on it needs to be updated:
+ 
+| Change | Update |
+| --- | --- |
+| Import confirmed | Company data, research for new or changed companies, scores, classifications, and profiles |
+| Category added or renamed | Category names, scores, and profiles. A change in meaning may also require new research |
+| Research run finishes | Contacts, triggers, scores, classifications, recommendations, and profiles |
+| Date changes | Trigger recency, then scores, recommendations, and profiles. Proposed: recalculate daily and at the end of each research run |
+ 
+If research for one company fails, processing continues for the others.
+ 
+### 4.3 External Information Sources
+ 
+| Source | Used by | Used for |
+| --- | --- | --- |
+| Company websites | SYS2, SYS3 | Roles, contacts, and company developments |
+| Press releases | SYS2, SYS3 | Named people and buying triggers |
+| News and business publications | SYS2, SYS3 | Named people and buying triggers |
+| Job postings | SYS2, SYS3 | Evidence of roles and hiring triggers |
+| Public professional profiles | SYS2 | Contacts and job titles |
+ 
+All sources are subject to 3.7.3. Facilities come only from the input spreadsheet in this version (FREQ5.2).
+ 
+### 4.4 User-System Interactions
+ 
+| User | Action | System response | Systems |
+| --- | --- | --- | --- |
+| Marketing Analyst | Uploads a spreadsheet | Validation report and import summary | SYS1 |
+| Marketing Analyst | Confirms or cancels an import | Saves accepted rows, or leaves data unchanged | SYS1 |
+| Marketing Analyst | Adds or edits a category | Updated category list | SYS1 |
+| Marketing Analyst, Sales Rep | Requests a research refresh (proposed) | Research status and updated results | SYS2, SYS3, SYS7 |
+| Marketing Analyst, Sales Rep | Filters the list or opens a ranking explanation | Re-ranked list or explanation | SYS4 |
+| Sales Rep | Opens a company profile or source | Profile or source details | SYS6, SYS7 |
+| Sales Rep | Exports a list or profile | Export file | SYS6 |
+
 <div style="page-break-after: always;"></div>
 
-### 5. External Interface Requirements
-
+## 5. External Interface Requirements
+>Items in this section are proposed unless they restate a REQ.
+ 
+### 5.1 User Interfaces
+ 
+| Screen | Contents |
+| --- | --- |
+| Import | File selection, supported formats, validation report, import summary, confirm and cancel |
+| Categories | Category list with add and edit actions |
+| Company list | Ranked companies, scores, classification, research status, capability filter, score explanation, export |
+| Company profile | All profile content (3.6.1), source references, refresh, export |
+ 
+- The interface shall use plain language and show clear loading, empty, and error states.
+- Verification status, classification, and warnings shall be shown in text, not by color alone.
+- The NMSDC entry point shall appear in its own labelled block.
+### 5.2 Spreadsheet Input Interface
+ 
+- Input is a spreadsheet file in .xlsx or .csv format.
+- Fields and validation rules are listed in Section 3.1.
+- TODO: Define the exact column names, which worksheet is read in an .xlsx file, the layout of a cell or sheet holding several facilities and their sources, the .csv text encoding, and file size and row limits.
+- A downloadable template should be provided.
+### 5.3 Export Interfaces
+ 
+- Formats and contents are listed in 3.6.2.
+- Exported files should open in common spreadsheet and PDF applications.
+- Each export shall include its creation date, and a list export shall identify any applied filter.
+- Source links should be written out so that they can be followed outside the application.
+### 5.4 Public Information Sources
+ 
+- Sources are listed in Section 4.3 and restricted by 3.7.3.
+- The system reaches them over the internet. TODO: Select the search services, data providers, or collection methods.
+- For each retrieval used as evidence, the system shall record the link or document name and the retrieval date.
+- The system shall handle unavailable pages, timeouts, and usage limits by marking the affected research Incomplete.
+### 5.5 Software Interfaces
+ 
+- The frontend and backend communicate through a web API (2.8.1).
+- API errors shall give the frontend enough detail to show a useful message without exposing sensitive internal details.
+- The data exchanged for company profiles, validation errors, research status, and source references will be defined during design.
 <div style="page-break-after: always;"></div>
 
-### 6. Other Nonfunctional Requirements
-
+## 6. Other Nonfunctional Requirements
+>The numbers and security requirements below are proposed targets for the team and stakeholders to confirm. NFR means nonfunctional requirement.
+ 
+### 6.1 Performance Requirements
+ 
+Test size: 500 companies and 10 users at the same time. The current Sanbor sheet has 83 companies.
+ 
+| ID | Requirement |
+| --- | --- |
+| NFR1 | The company list shall load, filter, and re-rank within 2 seconds in at least 95% of test requests |
+| NFR2 | A saved company profile shall load within 3 seconds in at least 95% of test requests |
+| NFR3 | Validation of a 500-row spreadsheet shall finish within 30 seconds |
+| NFR4 | Research shall run in the background, show its progress, and leave saved results usable |
+| NFR5 | A list or profile export shall finish within 30 seconds |
+ 
+### 6.2 Data Accuracy and Reliability
+ 
+| ID | Requirement |
+| --- | --- |
+| NFR6 | A failed import, category change, or score calculation shall not leave partly saved data |
+| NFR7 | A failed research run shall not delete earlier results |
+| NFR8 | The same data, scoring rules, and calculation date shall produce the same scores and order |
+| NFR9 | Before release, the team shall manually compare a sample of researched facts with their cited sources and record the error rate. TODO: set the sample size and acceptable rate |
+| NFR10 | Saved data shall remain available after the application restarts, and a backup and restore method shall be tested |
+ 
+### 6.3 Security and Privacy Requirements
+ 
+None of REQ1–REQ22 covers sign-in or access control. Confirm these with stakeholders, especially if more than one seller organization will use the application.
+ 
+| ID | Requirement |
+| --- | --- |
+| NFR11 | Users shall sign in before viewing or changing data |
+| NFR12 | Only authorized users shall import spreadsheets or change categories |
+| NFR13 | One seller organization shall not be able to access another's data |
+| NFR14 | Data sent between the browser, backend, and external services shall be encrypted in transit |
+| NFR15 | Passwords and service keys shall not be stored in source code, and passwords shall not be stored as plain text |
+| NFR16 | Uploaded files shall be checked for type and size, and their contents shall never be run as code |
+| NFR17 | Exports shall prevent imported or collected text from running as spreadsheet formulas |
+| NFR18 | The system shall collect only the business contact information needed for outreach and provide a way to correct or remove it |
+| NFR19 | Spreadsheet data shall not be sent to a third-party service without approval from the organization that provided it |
+ 
+### 6.4 Usability Requirements
+ 
+| ID | Requirement |
+| --- | --- |
+| NFR20 | In user testing, at least 4 of 5 intended users shall complete their main tasks without help |
+| NFR21 | Error messages shall say what went wrong and what the user can do next |
+| NFR22 | Main tasks shall work with a keyboard, and the interface should aim to meet WCAG 2.1 Level AA |
+| NFR23 | The application shall work in current versions of Chrome, Edge, Firefox, and Safari |
+ 
+### 6.5 Maintainability and Scalability
+ 
+| ID | Requirement |
+| --- | --- |
+| NFR24 | Scoring weights, recency ranges, the role catalogue, and trigger types shall be stored separately from the main program logic so they can be changed easily |
+| NFR25 | Search and AI services, if used, should be replaceable without changing the other systems |
+| NFR26 | Scoring and validation rules shall have automated tests |
+| NFR27 | Errors and research failures shall be logged without passwords or service keys |
+| NFR28 | The data design should allow more companies, categories, and seller organizations to be added without redesigning the seven systems |
 <div style="page-break-after: always;"></div>
 
-### 7. Open Technical Decisions
-
-The team will select the database, hosting environment, testing tools,
-and any research or AI services during system design. The frontend and
-backend developers will also define the data exchanged through the API,
-including how company profiles, validation errors, and source references
-are represented.
+## 7. Open Technical Decisions
+| # | Decision needed | Ask | Section |
+| --- | --- | --- | --- |
+| 1 | Is the Marketing Analyst role useful? | Curt, Jared | 2.3.1 |
+| 2 | Should Curt or an NMSDC admin have a role? | Team, stakeholders | 2.3.1 |
+| 3 | Column names, file formats, fit scale, NMSDC contact format, facility layout, and OEM/manufacturer values | Sanbor | 3.1, 5.2 |
+| 4 | Re-import behavior, deleting or archiving categories, and editing fit scores in the application. What happens to scores when a category's meaning changes? | Team, Sanbor | 3.1 |
+| 5 | Role catalogue, and who can add rules for new categories | Sanbor, team | 3.2, 3.3 |
+| 6 | Contact verification rule and 12-month limit | Team, Sanbor | 3.2.3 |
+| 7 | Trigger types, strength rules, and the rule for a confirmed opportunity, including how long a supplier call counts | Sanbor | 3.3, 3.5 |
+| 8 | Should a supplier call count if it names a capability for which the company's fit is 0 or "not scored"? FREQ9.3 currently blocks the link for a fit of 0 | Sanbor | 3.3.2, 3.5.1 |
+| 9 | Scoring formula and weights, and how they relate to the existing spreadsheet fit score. Should confirmed opportunities always rank first? | Sanbor | 3.4 |
+| 10 | When research runs and who can refresh it | Team, stakeholders | 4.1 |
+| 11 | Profile fields for the first release, and export formats and contents | Sales reps | 3.6 |
+| 12 | Allowed sources, collection methods, and terms of use | Team | 3.7.3, 5.4 |
+| 13 | Sign-in, access control, data retention, and use of third-party services | Stakeholders | 6.3 |
+| 14 | Performance, accuracy, and usability targets | Team, stakeholders | 6 |
