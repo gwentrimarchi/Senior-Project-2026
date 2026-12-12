@@ -28,7 +28,7 @@ Last Change: Dec 12, 2026
 &emsp;2.7 Interactions Between Systems ............................................................................ 10  
 &emsp;2.8 Design Implementation Constraints ............................................................................ 11  
 &emsp;&emsp;2.8.1 Application Architecture .................. 12  
-&emsp;&emsp;2.8.2 Technology Stack (Proposed) ................. 12  
+&emsp;&emsp;2.8.2 Technology Stack ................. 12  
 &emsp;&emsp;2.8.3 Data & Information Restrictions ............................................................................ 13  
 &emsp;&emsp;2.8.4 Input & Output Constraints ............................................................................ 13    
 &emsp;&emsp;2.8.5 User Interface Constraints ............................................................................ 13   
@@ -207,7 +207,7 @@ FootInTheDoor will provide the following main capabilities:
 | Class | Who | Main goals | Main systems used | Technical level |
 | --- | --- | --- | --- | --- |
 | Sales Representative ("sales rep") | Primary user. Jared's sales teams at Sanbor, and equivalent teams at other NMSDC companies | Decide which companies to contact first, who to contact, and why now. Re-rank by capability. Export results for outreach | SYS4, SYS6 | Works in spreadsheets and email, assumed to not be a developer |
-| Marketing Analyst *(proposed role, ask Curt and Jared if this would be useful)* | Prepares and maintains the data the tool runs on, such as Jared's marketing team, | Load the target company spreadsheet, fix flagged rows, keep capability categories current, check why companies ranked as they did | SYS1, SYS4 | Works in spreadsheets, assumed to not be a developer |
+| Marketing Analyst *(We can probably get rid of this, it's looking like we only need one role)* | Prepares and maintains the data the tool runs on, such as Jared's marketing team, | Load the target company spreadsheet, fix flagged rows, keep capability categories current, check why companies ranked as they did | SYS1, SYS4 | Works in spreadsheets, assumed to not be a developer |
 
 EMSDC (Curt) would like access as a user, but does not require a special user class or admin permissions
 
@@ -300,13 +300,13 @@ The following constraints and technical considerations influence the design and 
 The frontend and backend will communicate through a web API.
 - The application will require a database or equivalent persistent storage solution to maintain company information, contacts, buying triggers, scores, and supporting source references.
 
-#### 2.8.2 Technology Stack (Proposed)
+#### 2.8.2 Technology Stack
 | Area | Technology | Purpose | Status |
 | --- | --- | --- | --- |
 | Frontend | React with TypeScript | Build the user interface, including the target list, company profiles, filters, and import/export interactions | Confirmed |
 | Page structure and styling | HTML and CSS | Provide the structure, layout, and visual styling of the web application | Confirmed |
 | Backend | .NET with C# | Implement server-side functionality and provide data to the frontend | Confirmed |
-| Web API | ASP.NET Core | Proposed framework for communication between the frontend and backend | Proposed |
+| Web API | ASP.NET Core | Framework for communication between the frontend and backend | Confirmed |
 | API Documentation | Swagger UI | Formatted documentation of readable API response bodies for frontend development | Confirmed |
 | Database | To be determined; PostgreSQL and SQLite are options for consideration | Store company records, contacts, buying triggers, scores, and source information | Undecided |
 | Version control | Git and GitHub | Manage source code, track changes, and support team collaboration | Planned |
@@ -404,7 +404,7 @@ The system accepts a spreadsheet of target company data, including fit by capabi
 
 **Priority: Must.** 
 
-Supported formats (proposed, confirm with Sanbor): .xlsx and .csv. The full format is in "Spreadsheet Format (Proposed)" in Section 3.1. 
+Supported formats: .xlsx and .csv. The full format is in "Spreadsheet Format" in Section 3.1. 
 #### 3.1.1.2 Stimulus/Response Sequences
 **Stimulus**  
 The Marketing Analyst chooses to upload a target company spreadsheet.
@@ -478,7 +478,7 @@ SYS1 has read the rows of an uploaded spreadsheed (3.1.1).
 - Fit score is blank or invalid: it is treated as "not scored" and is never changed to 0.
 - Facility data cannot be read: the system reports a Warning. The affected facility is not passed to SYS2 or SYS3. If no facility is usable, the company is treated as having no facility data.
 - No facility data: the row is accepted with a Warning.
-- Company already exists (proposed): the summary marks it as an update. If confirmed, the new row replaces that company's spreadsheet data. Companies absent from the new file are kept.
+- Company already exists : the summary marks it as an update. If confirmed, the new row replaces that company's spreadsheet data. Companies absent from the new file are kept.
 - Analyst cancels: existing data stays unchanged.
 - Save fails: the system reports the failure and leaves existing data unchanged.  
 #### 3.1.2.3 Functional Requirements 
@@ -799,7 +799,7 @@ How directly the trigger points to demand for a specific capability.
 | 2 | Implies demand for the capability, but the company does not say so |
 | 1 | General growth or change; no link to a specific capability |
  
-A supplier call or RFP that names a capability the seller offers is the minimum evidence for a **confirmed opportunity** (REQ13). Proposed: the call must also still be open. If no deadline is published, it must be dated within the last 30 days (the freshness window). Every other trigger, including a strength 3 expansion, supports a **potential need**.
+A supplier call or RFP that names a capability the seller offers is the minimum evidence for a **confirmed opportunity** (REQ13). The call must also still be open. If no deadline is published, it must be dated within the last 30 days (the freshness window). Every other trigger, including a strength 3 expansion, supports a **potential need**.
 
 #### **3.3.1 System Feature 1: Identify Buying Triggers**
 
@@ -966,7 +966,7 @@ A trigger is recorded under 3.3.1, or a sales rep opens a trigger on a company p
 | FREQ11.3 | The system shall show each trigger's evidence on the company profile | Connects REQ15 |
 | FREQ11.4 | The system shall pass triggers and their evidence to SYS5 for classification | Connects REQ13 |
 
-#### **3.3.5 System Feature 5: Run and Refresh Research (proposed)**
+#### **3.3.5 System Feature 5: Run and Refresh Research **
 
 #### 3.3.5.1 Description and Priority
 
@@ -1108,7 +1108,7 @@ A user selects or clears one or more capability categories.
 
 **Steps**
 1. The user selects one or more capabilities.
-2. The system keeps companies with a fit score above 0 for at least one selected capability (proposed).
+2. The system keeps companies with a fit score above 0 for at least one selected capability.
 3. It recalculates each fit score using only the selected capabilities.
 4. The system recalculates each trigger score using triggers linked to a selected capability, either first or as another match (3.3.2), plus general signals.
 5. The system re-ranks the companies and shows the selected capabilities and the number of companies left out.
@@ -1587,7 +1587,7 @@ The system can only use the provided input spreadsheet and publicly available in
  
 Data enters through SYS1. SYS2 and SYS3 add public research. SYS4 ranks companies, SYS5 classifies them and recommends next steps, and SYS6 presents and exports the results. SYS7's rules apply throughout. Section 2.7 shows the diagram and lists each flow.
  
-A **research run** is one pass of SYS2 and SYS3 over one or more companies (3.3.5). Proposed: a run starts when an import is confirmed or when a user requests a refresh. Opening a profile shows saved results and does not start a search.
+A **research run** is one pass of SYS2 and SYS3 over one or more companies (3.3.5). A run starts when an import is confirmed or when a user requests a refresh. Opening a profile shows saved results and does not start a search.
  
 ### 4.2 Data Flow Between Systems
  
@@ -1609,7 +1609,7 @@ When data changes, only what depends on it needs to be updated:
 | Import confirmed | Company data, research for new or changed companies, scores, classifications, and profiles |
 | Category added or renamed | Category names, scores, and profiles. A change in meaning may also require new research |
 | Research run finishes | Contacts, triggers, scores, classifications, recommendations, and profiles |
-| Date changes | Trigger recency, then scores, recommendations, and profiles. Proposed: recalculate daily and at the end of each research run |
+| Date changes | Trigger recency, then scores, recommendations, and profiles. Recalculate daily and at the end of each research run |
  
 If research for one company fails, processing continues for the others.
  
@@ -1632,7 +1632,7 @@ All sources are subject to 3.7.3. Facilities come only from the input spreadshee
 | Marketing Analyst | Uploads a spreadsheet | Validation report and import summary | SYS1 |
 | Marketing Analyst | Confirms or cancels an import | Saves accepted rows, or leaves data unchanged | SYS1 |
 | Marketing Analyst | Adds or edits a category | Updated category list | SYS1 |
-| Marketing Analyst, Sales Rep | Requests a research refresh (proposed) | Research status and updated results | SYS2, SYS3, SYS7 |
+| Marketing Analyst, Sales Rep | Requests a research refresh | Research status and updated results | SYS2, SYS3, SYS7 |
 | Marketing Analyst, Sales Rep | Filters the list or opens a ranking explanation | Re-ranked list or explanation | SYS4 |
 | Sales Rep | Opens a company profile or source | Profile or source details | SYS6, SYS7 |
 | Sales Rep | Exports a list or profile | Export file | SYS6 |
@@ -1690,7 +1690,7 @@ Test size: 500 companies and 10 users at the same time. The current Sanbor sheet
 | NFR1 | The company list shall load, filter, and re-rank within 2 seconds in at least 95% of test requests |
 | NFR2 | A saved company profile shall load within 3 seconds in at least 95% of test requests |
 | NFR3 | Validation of a 500-row spreadsheet shall finish within 30 seconds |
-| NFR4 | Research shall run in the background, show its progress, and leave saved results usable. Proposed: research for one company shall finish, or be marked Incomplete, within 5 minutes |
+| NFR4 | Research shall run in the background, show its progress, and leave saved results usable. Research for one company shall finish, or be marked Incomplete, within 5 minutes |
 | NFR5 | A list or profile export shall finish within 30 seconds |
  
 ### 6.2 Data Accuracy and Reliability
