@@ -1,4 +1,4 @@
-Last Change: Nov 28, 2026
+Last Change: Dec 11, 2026
 
 # FootInTheDoor
 # Software Requirements Specification
@@ -148,7 +148,9 @@ Last Change: Nov 28, 2026
 &emsp;6.3 Security and Privacy Requirements .................................................................... 58  
 &emsp;6.4 Usability Requirements ....................................................................................... 59  
 &emsp;6.5 Maintainability and Scalability ............................................................................ 59  
-**7. Open Technical Discussions** .................................................................. 60  
+**7. Open Technical Decisions** .................................................................. 60  
+**Appendix A. Glossary and References** .................................................................. –  
+**Appendix B. Requirement Traceability** .................................................................. –  
 
 <div style="page-break-after: always;"></div>
 
@@ -165,6 +167,10 @@ The following conventions are used throughout this document:
 6. **May:** Used to describe an optional behavior or feature.
 7. **Sales Representative (Sales Rep):** Refers to the primary user responsible for reviewing prioritized companies and conducting business outreach.
 8. **Marketing Analyst:** Refers to the user responsible for preparing and maintaining the input company data and capability categories.
+9. **FREQ (Feature Requirement ID):** Identifies a numbered "shall" statement inside a system feature in Section 3. FREQ numbers follow the order of the features in Section 3, **not** the REQ numbers (for example, FREQ4.x belongs to the feature that implements REQ7). The Relation column of every FREQ names the REQ it supports, and Appendix B lists every REQ with its feature and FREQs.
+10. **NFR (Nonfunctional Requirement ID):** Identifies a requirement in Section 6.
+11. **Proposed, Draft, and TODO:** A statement marked *proposed* or *draft* is the team's working assumption and has not been confirmed. A TODO marks a missing detail. Section 7 lists the decisions behind them.
+12. **Defined terms:** Words such as *buying trigger*, *fit*, *verified*, and *confirmed opportunity* have one meaning each, given in Appendix A.
 ### 1.3 Project Scope
 FootInTheDoor is a web application designed to help NMSDC-certified businesses identify and prioritize potential sales opportunities. It uses company information provided by users and publicly available information to help sales representatives determine which companies may be worth approaching.
 
@@ -198,12 +204,12 @@ FootInTheDoor will provide the following main capabilities:
 
 #### 2.3.1 Physical Actors
 
-| Class | Who | Main goals | Systems they use | Technical level |
+| Class | Who | Main goals | Main systems used | Technical level |
 | --- | --- | --- | --- | --- |
 | Sales Representative ("sales rep") | Primary user. Jared's sales teams at Sanbor, and equivalent teams at other NMSDC companies | Decide which companies to contact first, who to contact, and why now. Re-rank by capability. Export results for outreach | SYS4, SYS6 | Works in spreadsheets and email, assumed to not be a developer |
 | Marketing Analyst *(proposed role, ask Curt and Jared if this would be useful)* | Prepares and maintains the data the tool runs on, such as Jared's marketing team, | Load the target company spreadsheet, fix flagged rows, keep capability categories current, check why companies ranked as they did | SYS1, SYS4 | Works in spreadsheets, assumed to not be a developer |
 
-Question, should Curt/NMSDC admin have a "role"
+EMSDC (Curt) would like access as a user, but does not require a special user class or admin permissions
 
 #### 2.3.2 System actors
 
@@ -381,23 +387,24 @@ SYS1 is the entry points for the company data. It accepts the target company spr
 | Facility | Name, location, what is manufactured there, cited source | Same object used by SYS2 (optional for each company) |
 | Validation issue | Row #, company name (if the company name was valid/readable), field, problem, severity (either error or warning), and suggested fix | Listed in the validation report |
 #### Input Fields and Validation Rules (Draft)
-TODO: confirm the column names, formats, and fit scale against the Sanbor spreadsheet.
-| Field | Required? | Valid Value Description | To do if missing or malformed
+The column names, formats, and fit scale below are proposed from Sanbor's current sheet.
+| Field | Required? | Valid Value Description | To do if missing or malformed |
 | --- | --- | --- | --- |
 | Company Name | Yes | Non-blank text, must be unique within the file | Error |
 | Fit by Capability | At least 1 valid score per row | A whole number (0-3) | Warning for an individual score (treated as 'not scored'). Error if the row has no valid score |
 | Industry/Sector | Expected | Non-blank text | Warning |
 | OEM/Manufacturer | Expected | Non-blank text | Warning |
-| NMSDC Contact | No | Contact details as given (TODO: confirm a clear format) | Warning |
-| Facilities & Sources | No | Name, location, what's made there, and a source | Warning; any facility that is unreadable, incomplete, or has no source is not used |
+| NMSDC Contact | No | Name, title, and email as given (three columns in Sanbor's sheet). Any part may be blank | Warning |
+| Facilities & Sources | No | One facility per cell: name, address, what is made there, and a source (see Spreadsheet Format) | Warning; any facility that is unreadable, incomplete, or has no source is not used |
 >**Error** rejects the row. **Warning** accepts the row but notifies about any missing or invalid data. Each row is judged separately: a row with no errors, even if it has warnings, passes SYS1 validation.
+
 #### **3.1.1 System Feature 1: Accept Target Company Spreadsheet**
 #### 3.1.1.1 Description & Priority
 The system accepts a spreadsheet of target company data, including fit by capability, NMSDC contact, industry/sector, OEM/manufacturer type, and a list of facilities/sources (REQ1).  
 
 **Priority: Must.** 
 
-TODO: Confirm supported file formats. Proposed: .xlsx and .csv. 
+Supported formats (proposed, confirm with Sanbor): .xlsx and .csv. The full format is in "Spreadsheet Format (Proposed)" in Section 3.1. 
 #### 3.1.1.2 Stimulus/Response Sequences
 **Stimulus**  
 The Marketing Analyst chooses to upload a target company spreadsheet.
@@ -1020,12 +1027,14 @@ TODO: confirm the formula and weight with Sanbor
 >The selected capabilities are all capability categories, unless the user has applied a filter. Each score is on a scale of 0 to 100
 | Score | Calculation |
 | --- | --- |
-| Fit Score | 100 x (0.7 x (highest selected fit ÷ 3) + 0.3 x (sum of selected fits ÷ (3 x number of selected capabilities))) |
+| Fit Score | 100 x (0.7 x (highest fit among the scored selected capabilities ÷ 3) + 0.3 x (sum of those fits ÷ (3 x number of scored selected capabilities))) |
 | Score for one Trigger | recency x strength (0 to 9) |
 | Trigger Score | 100 x (highest single trigger score ÷ 9) |
 | Priority Score | 0.7 x fit score + 0.3 x trigger score |
 - The fit score mostly rewards the company's strongest capability, with some credit for fitting several.
-- A capability that is "not scored" adds no points to the sum. Its stored value stays "not scored" and is never shown as 0.
+- A capability is **selected** if it is in the current category list and either no filter is applied or the user included it in the filter.
+- A selected capability that a company has not been scored for is still selected, but it is left out of that company's calculation. It is not counted as the highest fit, it adds nothing to the sum, and it is not counted in the number of scored selected capabilities used for the divisor. Its stored value stays "not scored" and is never shown as 0. If none of a company's selected capabilities is scored, the company is listed separately as "not scored" and is not ranked (3.4.1, 3.4.2). Confirm with Sanbor (Section 7, #16).
+- A score of **0** is different: it is a scored capability, so it counts in the divisor and lowers the average.
 - Only the strongest trigger counts, so a company does not rank higher just because it gets more news coverage.
 - A company with no trigger gets no trigger boost: its priority score is 0.7 × fit score. Its trigger score is shown as "No signal found" or by its research status, not as 0.
 - Ties are broken by the fit score, then trigger score, then the most recent event date of the trigger used (a company with a date comes before one without), then company name (A to Z). Scores are rounded only for display
@@ -1035,7 +1044,16 @@ TODO: confirm the formula and weight with Sanbor
 | A | 3, 2, 0, 0, 0 | 80.0 | Strength 3, recency 2 | 66.7 | 76.0 |
 | B | 3, 3, 2, 0, 0 | 86.0 | No signal found | (none) | 60.2 |
 
-Company B has the better fit, but Company A ranks higher because it has a strong, fairly recent trigger.
+Company B has the better fit, but Company A ranks higher because it has a trigger with strength 3 and recency 2 (a trigger score of 66.7).
+
+**Example with a capability that is not scored** (five categories, "NS" = not scored):
+
+| Company | Fit values | Fit score | Calculation |
+| --- | --- | --- | --- |
+| C | 3, 2, NS, NS, NS | 95.0 | 100 x (0.7 x 3/3 + 0.3 x 5/(3 x 2)) |
+| A | 3, 2, 0, 0, 0 | 80.0 | 100 x (0.7 x 3/3 + 0.3 x 5/(3 x 5)) |
+
+The two companies have the same scores for the two capabilities that both are scored on. Company C ranks higher only because its other three capabilities are unknown, while Company A's are known to be 0. Leaving "not scored" out of the divisor means that adding a new category does not change any company's score until scores are imported for it. Counting "not scored" as 0 in the divisor would give Company C 80.0, but it would also lower every company's score whenever a category is added. This is the main reason the rule needs Sanbor's decision.
 #### **3.4.1 System Feature 1: Generate Prioritized Company List**
 #### 3.4.1.1 Description & Priority
 The system produces a prioritized, scored list of companies based on overall fit (REQ4). Trigger scores also affect the order, as described in 3.4.4.  
@@ -1640,7 +1658,6 @@ All sources are subject to 3.7.3. Facilities come only from the input spreadshee
  
 - Input is a spreadsheet file in .xlsx or .csv format.
 - Fields and validation rules are listed in Section 3.1.
-- TODO: Define the exact column names, which worksheet is read in an .xlsx file, the layout of a cell or sheet holding several facilities and their sources, the .csv text encoding, and file size and row limits.
 - A downloadable template should be provided.
 ### 5.3 Export Interfaces
  
@@ -1673,7 +1690,7 @@ Test size: 500 companies and 10 users at the same time. The current Sanbor sheet
 | NFR1 | The company list shall load, filter, and re-rank within 2 seconds in at least 95% of test requests |
 | NFR2 | A saved company profile shall load within 3 seconds in at least 95% of test requests |
 | NFR3 | Validation of a 500-row spreadsheet shall finish within 30 seconds |
-| NFR4 | Research shall run in the background, show its progress, and leave saved results usable |
+| NFR4 | Research shall run in the background, show its progress, and leave saved results usable. Proposed: research for one company shall finish, or be marked Incomplete, within 5 minutes |
 | NFR5 | A list or profile export shall finish within 30 seconds |
  
 ### 6.2 Data Accuracy and Reliability
@@ -1683,7 +1700,7 @@ Test size: 500 companies and 10 users at the same time. The current Sanbor sheet
 | NFR6 | A failed import, category change, or score calculation shall not leave partly saved data |
 | NFR7 | A failed research run shall not delete earlier results |
 | NFR8 | The same data, scoring rules, and calculation date shall produce the same scores and order |
-| NFR9 | Before release, the team shall manually compare a sample of researched facts with their cited sources and record the error rate. TODO: set the sample size and acceptable rate |
+| NFR9 | Before release, the team shall manually compare a sample of researched facts with their cited sources and record the error rate. Proposed method: take at least 30 facts (contacts, triggers, and facilities) chosen at random across at least 10 companies, with at least 5 of each fact type where that many exist. A fact is an error if its cited source cannot be opened, does not state the fact, or gives a different name, title, date, or place. Proposed pass mark: at least 90% of sampled facts are correct, and the error rate is reported for each fact type. The sample size and pass mark need confirmation by the team and Sanbor (Section 7, #14) |
 | NFR10 | Saved data shall remain available after the application restarts, and a backup and restore method shall be tested |
  
 ### 6.3 Security and Privacy Requirements
@@ -1692,16 +1709,14 @@ None of REQ1–REQ22 covers sign-in or access control. Confirm these with stakeh
  
 | ID | Requirement |
 | --- | --- |
-| NFR11 | Users shall sign in before viewing or changing data |
-| NFR12 | Only authorized users shall import spreadsheets or change categories |
-| NFR13 | One seller organization shall not be able to access another's data |
-| NFR14 | Data sent between the browser, backend, and external services shall be encrypted in transit |
-| NFR15 | Passwords and service keys shall not be stored in source code, and passwords shall not be stored as plain text |
-| NFR16 | Uploaded files shall be checked for type and size, and their contents shall never be run as code |
-| NFR17 | Exports shall prevent imported or collected text from running as spreadsheet formulas |
-| NFR18 | The system shall collect only the business contact information needed for outreach and provide a way to correct or remove it |
-| NFR19 | Spreadsheet data shall not be sent to a third-party service without approval from the organization that provided it |
- 
+| NFR12 | One seller organization shall not be able to access another's data, including its companies, scores, research results, and exports |
+| NFR13 | Data sent between the browser, backend, and external services shall be encrypted in transit using HTTPS with TLS 1.2 or higher (TLS 1.3 preferred) and valid certificates, and plain HTTP requests shall be redirected to HTTPS. Stored data and backups should be encrypted at rest using the database or hosting provider's built-in encryption (for example AES-256). The provider is not yet chosen (2.8.2) |
+| NFR14 | Passwords and service keys shall not be stored in source code. Passwords shall be stored only as salted hashes made with a slow password-hashing algorithm such as Argon2id or bcrypt |
+| NFR15 | Uploaded files shall be checked for type and size, and their contents shall never be run as code |
+| NFR16 | Exports shall prevent imported or collected text from running as spreadsheet formulas |
+| NFR17 | The system shall collect only the business contact information needed for outreach and provide a way to correct or remove it |
+| NFR18 | Spreadsheet data shall not be sent to a third-party service without approval from the organization that provided it |
+
 ### 6.4 Usability Requirements
  
 | ID | Requirement |
@@ -1723,19 +1738,113 @@ None of REQ1–REQ22 covers sign-in or access control. Confirm these with stakeh
 <div style="page-break-after: always;"></div>
 
 ## 7. Open Technical Decisions
-| # | Decision needed | Ask | Section |
+
+>"Needed before" shows when the decision must be made. **Implementation** means that the listed features cannot be designed or built reliably until it is settled. **Release 1** means that the work can start, but the system cannot be accepted without it. The suggested order is: #9 and #16, #7 and #8, #13 and #12, #3 and #4, #1, #2, and #15, then the rest.
+
+| # | Decision needed | Ask | Section | Blocks | Needed before |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Is the Marketing Analyst role useful? | Curt, Jared | 2.3.1 | Import and category screens, permissions | Implementation |
+| 2 | Should Curt or an NMSDC admin have a role? | Team, stakeholders | 2.3.1 | Roles, sign-in, access across organizations | Implementation |
+| 3 | Column names, file formats, fit scale, NMSDC contact format, facility layout, and OEM/manufacturer values (proposed in 3.1, Spreadsheet Format) | Sanbor | 3.1, 5.2 | Import (3.1.1), validation (3.1.2), template | Implementation |
+| 4 | Re-import behavior, deleting or archiving categories, and editing fit scores in the application. What happens to scores when a category's meaning changes? | Team, Sanbor | 3.1 | Import and category management (3.1.2, 3.1.3) | Implementation |
+| 5 | Role catalogue, and who can add rules for new categories | Sanbor, team | 3.2, 3.3 | Target roles (3.2.1, 3.2.2) | Implementation |
+| 6 | Contact verification rule and 12-month limit | Team, Sanbor | 3.2.3 | Named contacts (3.2.3), accuracy checks (NFR9) | Implementation |
+| 7 | Trigger types, strength rules, and the rule for a confirmed opportunity, including how long a supplier call counts | Sanbor | 3.3, 3.5 | Triggers (3.3), classification (3.5.1), trigger scoring (3.4.4) | Implementation |
+| 8 | Should a supplier call count if it names a capability for which the company's fit is 0 or "not scored"? FREQ9.3 currently blocks the link for a fit of 0 | Sanbor | 3.3.2, 3.5.1 | Trigger linking (3.3.2), classification (3.5.1) | Implementation |
+| 9 | Scoring formula and weights, and how they relate to the existing spreadsheet fit score. Should confirmed opportunities always rank first? | Sanbor | 3.4 | Scoring, ranking, and score explanations (3.4) | Implementation |
+| 10 | When research runs and who can refresh it | Team, stakeholders | 3.3.5, 4.1 | Research runs (3.3.5), cost of search and AI services | Implementation |
+| 11 | Profile fields for the first release, and export formats and contents | Sales reps | 3.6 | Profiles and exports (3.6) | Implementation |
+| 12 | Allowed sources, collection methods, and terms of use | Team | 3.7.3, 5.4 | Research design (3.3.5, 3.7.3), budget | Implementation |
+| 13 | Sign-in, access control, data retention, and use of third-party services | Stakeholders | 6.3 | Architecture, hosting, security requirements (NFR11 to NFR19) | Implementation |
+| 14 | Performance, accuracy, and usability targets. Accuracy still needs a confirmed sample size and pass mark (NFR9 proposes 30 facts and 90%) | Team, stakeholders | 6 | Test plan, release acceptance | Release 1 |
+| 15 | How should a capability that a company is not scored for count in the fit score? (proposed in 3.4, Scoring Model) | Sanbor | 3.4 | Fit score, filtering, ranking (3.4.1, 3.4.2) | Implementation |
+
+<div style="page-break-after: always;"></div>
+
+## Appendix A. Glossary and References
+
+### A.1 Glossary
+
+Terms are listed alphabetically. Terms marked *(proposed)* are not yet confirmed (Section 7).
+
+| Term | Meaning |
+| --- | --- |
+| Administrator *(proposed)* | The user who creates and removes accounts for one seller organization (2.3.3) |
+| Buying trigger | A dated, sourced event that suggests a target company may need something the seller offers, such as a facility expansion or a posted supplier call (3.3) |
+| Capability category | A product or service the seller offers and can score a company against, such as Wire Harness or Box Build / Full Device. The seller's list of categories can be edited (3.1.3) |
+| Confirmed opportunity | A company with a public supplier call or request for proposals (RFP) that names a capability the seller offers and is still open, or is dated within 90 days if it states no deadline *(proposed, 3.3, 3.5.1)* |
+| Contact | A named person in a target role, with published business contact details, a source, and a verification status (3.2.3) |
+| EMSDC | The Eastern Minority Supplier Development Council, which sponsors the project. Curt is the project sponsor |
+| Evidence | The record behind a trigger: the source link or document, publisher, publication date, retrieval date, and an excerpt or summary of what the source says (3.3.4) |
+| Facility | A plant, business unit, or location of a target company, with its address and what is made there (3.1, 3.2.2) |
+| Fit | How well a target company's products match a capability the seller offers. Each capability is scored 0 to 3 in the input spreadsheet: 3 is strong or direct fit, 0 is low fit. A capability with no score is "not scored" |
+| Fit score | The 0 to 100 score for a company's overall fit, calculated from its capability scores (3.4, Scoring Model). It is different from the Total Fit (0 to 15) in Sanbor's spreadsheet |
+| FREQ | Feature Requirement ID: a numbered requirement inside a system feature (1.2, Appendix B) |
+| Incomplete | A research outcome meaning that a search could not be completed. It is different from "None found" (3.7.2) |
+| NMSDC | The National Minority Supplier Development Council, which certifies minority-owned businesses |
+| NMSDC entry-point contact | The corporate supplier-diversity contact from the NMSDC member list. A way in, not the decision-maker, and always shown apart from contacts the system finds (3.2.4) |
+| None found | A research outcome meaning that a complete search found nothing (3.7.2) |
+| Not scored | A capability that has no fit score for a company. It is not the same as a score of 0, and it is never stored or shown as 0 (3.1.3, 3.4) |
+| Not yet searched | A research outcome meaning that no search has run yet (3.7.2) |
+| OEM | Original equipment manufacturer. Used in the input spreadsheet as the OEM / Manufacturer Type of a target company |
+| Potential need | A company whose signals suggest a need but that has no qualifying supplier call. Every trigger other than a qualifying supplier call supports a potential need (3.5.1) |
+| Priority score | The 0 to 100 score used for ranking: 0.7 × fit score + 0.3 × trigger score (3.4) |
+| Priority tier | The A, B, or C band in Sanbor's spreadsheet, set from Total Fit. A is 13 or more, B is 10 to 12, and C is under 10. The scoring model in 3.4 does not use it |
+| Recency score | How recent a trigger is: 3 for 90 days or less, 2 for 91 to 180 days, 1 for 181 to 365 days, and 0 for older or undated *(proposed, 3.3.3)* |
+| Research run | One pass of SYS2 and SYS3 over one or more companies, covering target roles, named contacts, and buying triggers (3.3.5) |
+| Seller organization | The NMSDC member using the application. Sanbor is the first. It owns the capability list and the users (2.3) |
+| Source reference | The link or document name, publication or retrieval date, and (for spreadsheet data) the import and row that support a fact (3.7.1) |
+| Strength score | How directly a trigger points to demand for a specific capability: 3 states a need or a supplier search, 2 implies demand, 1 is a general change *(proposed, 3.3.3)* |
+| SYS | System ID: one of the seven major systems, SYS1 to SYS7 (2.4) |
+| Target company | A company the seller may approach. One row of the input spreadsheet |
+| Target role | A job function to approach at a target company, such as a sourcing manager at one facility. It is not a named person (3.2.1) |
+| Trigger score | 100 × (the strongest single trigger's recency × strength ÷ 9) (3.4) |
+| Unverified | A contact that does not meet every condition of the verification rule (3.2.3) |
+| Verified | A contact for whom a source names the person, title, and company; the source is the company's own website or release, or a second independent source agrees; the information is dated within 12 months; and no source conflicts *(proposed, 3.2.3)*. It does not mean that an email address or phone number works |
+
+### A.2 References
+
+| Reference | Used for |
+| --- | --- |
+| Sanbor prospect workbook, "OEM Prospects" worksheet, supplied by Sanbor | Input format (3.1), fit scale, priority tiers, and the test data of 83 companies |
+| NMSDC corporate members list (PDF, May 29, 2026), supplied by Sanbor | The NMSDC entry-point contact (3.2.4) |
+| Stakeholder meeting notes and emails from EMSDC (Curt) and Sanbor (Jared) | Project scope, the original requirement list (REQ1 to REQ22), and requests for buying triggers, target roles, and confirmed versus potential opportunities |
+| Software Requirements Specification template provided for the course (based on IEEE Std 830-1998, superseded by ISO/IEC/IEEE 29148:2018) | Document structure and the format of features in Section 3 |
+| Stakeholder prototypes in this repository (ranked prospect dashboard, company profile workspace, buying-signal inbox) | Interface ideas for Section 5.1 (2.8.6) |
+| Web Content Accessibility Guidelines (WCAG) 2.1, W3C | Accessibility target in NFR22 |
+| RFC 8446 (TLS 1.3) and RFC 5246 (TLS 1.2), IETF | Encryption in transit in NFR14 |
+| RFC 9309 (Robots Exclusion Protocol), IETF, and each site's terms of use | Deciding which public sites automated research may use (3.7.3, FREQ23.6) |
+
+<div style="page-break-after: always;"></div>
+
+## Appendix B. Requirement Traceability
+
+FREQ numbers follow the order of the features in Section 3, so they do not match REQ numbers. This table lists every requirement with the system, the feature that implements it, and the FREQs inside that feature.
+
+| REQ | System | Feature | FREQs |
 | --- | --- | --- | --- |
-| 1 | Is the Marketing Analyst role useful? | Curt, Jared | 2.3.1 |
-| 2 | Should Curt or an NMSDC admin have a role? | Team, stakeholders | 2.3.1 |
-| 3 | Column names, file formats, fit scale, NMSDC contact format, facility layout, and OEM/manufacturer values | Sanbor | 3.1, 5.2 |
-| 4 | Re-import behavior, deleting or archiving categories, and editing fit scores in the application. What happens to scores when a category's meaning changes? | Team, Sanbor | 3.1 |
-| 5 | Role catalogue, and who can add rules for new categories | Sanbor, team | 3.2, 3.3 |
-| 6 | Contact verification rule and 12-month limit | Team, Sanbor | 3.2.3 |
-| 7 | Trigger types, strength rules, and the rule for a confirmed opportunity, including how long a supplier call counts | Sanbor | 3.3, 3.5 |
-| 8 | Should a supplier call count if it names a capability for which the company's fit is 0 or "not scored"? FREQ9.3 currently blocks the link for a fit of 0 | Sanbor | 3.3.2, 3.5.1 |
-| 9 | Scoring formula and weights, and how they relate to the existing spreadsheet fit score. Should confirmed opportunities always rank first? | Sanbor | 3.4 |
-| 10 | When research runs and who can refresh it | Team, stakeholders | 4.1 |
-| 11 | Profile fields for the first release, and export formats and contents | Sales reps | 3.6 |
-| 12 | Allowed sources, collection methods, and terms of use | Team | 3.7.3, 5.4 |
-| 13 | Sign-in, access control, data retention, and use of third-party services | Stakeholders | 6.3 |
-| 14 | Performance, accuracy, and usability targets | Team, stakeholders | 6 |
+| REQ1 | SYS1 | 3.1.1 Accept Target Company Spreadsheet | FREQ1.1 to FREQ1.4 |
+| REQ2 | SYS1 | 3.1.2 Validate Input Data | FREQ2.1 to FREQ2.9 |
+| REQ3 | SYS1 | 3.1.3 Manage Fit/Capability Categories | FREQ3.1 to FREQ3.5 |
+| REQ4 | SYS4 | 3.4.1 Generate Prioritized Company List | FREQ13.1 to FREQ13.4 |
+| REQ5 | SYS4 | 3.4.2 Filter and Re-rank Companies | FREQ14.1 to FREQ14.4 |
+| REQ6 | SYS4 | 3.4.3 Explain Company Rankings | FREQ15.1 to FREQ15.4 |
+| REQ7 | SYS2 | 3.2.1 Identify Target Roles | FREQ4.1 to FREQ4.4 |
+| REQ8 | SYS2 | 3.2.2 Associate Roles with Departments and Facilities | FREQ5.1 to FREQ5.4 |
+| REQ9 | SYS2 | 3.2.3 Identify and Verify Named Contacts | FREQ6.1 to FREQ6.5 |
+| REQ10 | SYS2 | 3.2.4 Distinguish NMSDC Entry-Point Contacts | FREQ7.1 to FREQ7.4 |
+| REQ11 | SYS3 | 3.3.1 Identify Buying Triggers | FREQ8.1 to FREQ8.5 |
+| REQ12 | SYS3 | 3.3.2 Explain Trigger Opportunities | FREQ9.1 to FREQ9.4 |
+| REQ13 | SYS5 | 3.5.1 Classify Company Opportunities | FREQ17.1 to FREQ17.3 |
+| REQ14 | SYS5 | 3.5.2 Recommend Outreach Next Steps | FREQ18.1 to FREQ18.3 |
+| REQ15 | SYS6 | 3.6.1 Generate Company Profiles | FREQ19.1 to FREQ19.4 |
+| REQ16 | SYS6 | 3.6.2 Export Lists and Profiles | FREQ20.1 to FREQ20.4 |
+| REQ17 | SYS7 | 3.7.1 Cite Sources for All Facts | FREQ21.1 to FREQ21.7 |
+| REQ18 | SYS7 | 3.7.2 Report Missing Contacts and Triggers | FREQ22.1 to FREQ22.6 |
+| REQ19 | SYS7 | 3.7.3 Restrict Information Sources | FREQ23.1 to FREQ23.6 |
+| REQ20 | SYS3 | 3.3.3 Score Trigger Recency and Strength | FREQ10.1 to FREQ10.5 |
+| REQ21 | SYS3 | 3.3.4 Provide Trigger Evidence | FREQ11.1 to FREQ11.4 |
+| REQ22 | SYS4 | 3.4.4 Incorporate Buying Triggers into Fit Scoring | FREQ16.1 to FREQ16.4 |
+| None (proposed) | SYS3 | 3.3.5 Run and Refresh Research | FREQ12.1 to FREQ12.4. Supports REQ7, REQ9, and REQ11 |
+
+Nonfunctional requirements (NFR1 to NFR29) are in Section 6 and are not listed here.
