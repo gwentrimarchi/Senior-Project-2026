@@ -1,12 +1,12 @@
-Last Change: Dec 11, 2026
+Last Change: Dec 12, 2026
 
 # FootInTheDoor
 # Software Requirements Specification
 
-**Version:** 0.1  
+**Version:** 1.0
 **Prepared By:** Derrick Borden, Henry Hammer, Eric Makosch, Prashastha Nirwan, Arslan Sanabayev, & Gwen Trimarchi
 
-28-11-2026 
+12-12-2026 
 
 <div style="page-break-after: always;"></div>
 
@@ -515,7 +515,7 @@ The Marketing Analyst chooses to add or edit a capability category.
 6. The system makes the updated list available to SYS2, SYS3, and SYS4. 
 
 **Postconditions**
-- The updated category appears wherever catgories are listed.
+- The updated category appears wherever categories are listed.
 - Renaming a category keeps its existing fit scores.
 - A new category is "not scored" for existing companies until scores are imported 
 
@@ -560,7 +560,7 @@ SYS7 applies to everything SYS2 shows: each role, contact, and facility cites a 
  
 #### Proposed role catalogue (draft)
  
-SYS2 needs a fixed list of departments to choose from. TODO: get feedback from Sanbor on a finalised version of this. This is an example of what that would look like.
+SYS2 needs a fixed list of departments to choose from. TODO: get feedback from Sanbor on a finalised version of this. This is an example of what that would look like. As of 12/12/26 we still need this.
  
 | Department | Typical titles | Chosen when |
 | --- | --- | --- |
@@ -683,15 +683,13 @@ SYS2 has target roles for a company (3.2.1) and searches public sources for peop
 - *No named contact found for a role:* the role stays in the profile with "no named contact found".
 - *Sources disagree* (different people for the same role): both are listed as Unverified, each with its source.
 - *Source gives a name but no contact details:* the contact is shown with name, title, and source only.
-- *Source may be out of date* (it does not meet the date condition in the verification rule): the contact is Unverified and any source date is shown.
+- *Source may be out of date* (it is older than one month, the date condition in the verification rule): the contact is Unverified and any source date is shown.
 
-**Verification rule (proposed)**
-
-TODO: Confirm this rule and the 12-month limit.
+**Verification rule**
 
 | Status | Rule |
 | --- | --- |
-| Verified | A source names the person, title, and company; **and** it is either the company's own website or official release, or is matched by a second independent source; **and** the supporting information is dated within the last 12 months, or is on a company web page that was live when retrieved and shows no older date; **and** no source found conflicts with it |
+| Verified | A source names the person, title, and company; **and** it is either the company's own website or official release, or is matched by a second independent source; **and** the supporting information is dated within the last month, or is on a company web page that was live when retrieved and shows no older date; **and** no source found conflicts with it |
 | Unverified | Any contact that does not meet every Verified condition |
 
 "Verified" means the sources support that the person holds the role. It does not guarantee that an email address or phone number works. Copies of the same announcement do not count as independent sources.
@@ -745,7 +743,7 @@ The NMSDC corporate contact is shown only as an entry point and kept visibly dis
 
 #### System Overview
  
-SYS3 looks for **buying triggers**: dated, sourced events that suggest a company may need something the seller offers. For each trigger it records the date and source, explains how it could become an opportunity for a capability, scores it for recency and strength, and keeps the evidence behind it. SYS3 only produces the two scores, how they combine with fit to rank companies belongs to SYS4 (REQ22).
+SYS3 looks for **buying triggers**: dated, sourced events from the last 30 days that suggest a company may need something the seller offers. For each trigger it records the date and source, explains how it could become an opportunity for a capability, scores it for recency and strength, and keeps the evidence behind it. SYS3 only produces the two scores, how they combine with fit to rank companies belongs to SYS4 (REQ22).
  
 #### Data flows
  
@@ -767,7 +765,6 @@ SYS7 applies to every trigger since each requires a source (REQ17), and a compan
 | Evidence | Source link or document, publisher, publication date, date retrieved, excerpt or summary of what the source says | A trigger has one or more pieces of evidence. The saved excerpt stays even if the link later stops working |
 
 #### Trigger types
-TODO: confirm these types with Sanbor
 | Type | Example | Capability it usually points to | Default strength |
 | --- | --- | --- | --- |
 | Supplier call or RFP | A posted request for suppliers of cable assemblies | Named in the request | 3 |
@@ -782,15 +779,15 @@ The default strength can be raised or lowered by one level when the source's wor
  
 #### Recency scale
  
-Measured from the event date to the date the system ran. Scores are recomputed on every run, because a trigger gets older.
+Measured from the event date to the date the system ran. Only events from the last 30 days count as buying triggers (the **freshness window**, configurable under NFR24). Scores are recomputed on every run, because a trigger gets older, and a trigger older than the window expires.
  
 | Age of event | Score |
 | --- | --- |
-| 90 days or less | 3 |
-| 91 to 180 days | 2 |
-| 181 to 365 days | 1 |
-| Over 365 days | 0 |
-| Date not found | 0, and flagged |
+| 7 days or less | 3 |
+| 8 to 14 days | 2 |
+| 15 to 30 days | 1 |
+| Over 30 days (expired) | 0, not used for scoring |
+| Date not found | 0, flagged, not used for scoring |
  
 #### Strength scale
  
@@ -802,7 +799,7 @@ How directly the trigger points to demand for a specific capability.
 | 2 | Implies demand for the capability, but the company does not say so |
 | 1 | General growth or change; no link to a specific capability |
  
-A supplier call or RFP that names a capability the seller offers is the minimum evidence for a **confirmed opportunity** (REQ13). Proposed: the call must also still be open. If no deadline is published, it must be dated within the last 90 days. Every other trigger, including a strength 3 expansion, supports a **potential need**. TODO: Verify this with Sanbor
+A supplier call or RFP that names a capability the seller offers is the minimum evidence for a **confirmed opportunity** (REQ13). Proposed: the call must also still be open. If no deadline is published, it must be dated within the last 30 days (the freshness window). Every other trigger, including a strength 3 expansion, supports a **potential need**.
 
 #### **3.3.1 System Feature 1: Identify Buying Triggers**
 
@@ -832,7 +829,8 @@ The system identifies specific buying triggers for a company or facility, and pr
 
 **Abnormal paths**
 - *No trigger found:* the company is marked "No signal found" and SYS3 says nothing was found. Its trigger scores are empty instead of zero.
-- *Event date cannot be found:* the trigger is kept, its date is shown as "unknown", and it gets a recency score of 0 and a flag for review.
+- *Event date cannot be found:* the trigger cannot be shown to be within the freshness window. It is shown as "date unverified" with a flag for review, gets a recency score of 0, and is not used for scoring or for a confirmed opportunity.
+- *Event is older than the freshness window (30 days):* the trigger is not recorded for the company.
 - *Public sources unreachable:* the system says the search was not completed, so that "nothing found" is not confused with "nothing searched".
 - *Source is a "rumor" or has no named publisher:* the item is not used.
 
@@ -845,6 +843,7 @@ The system identifies specific buying triggers for a company or facility, and pr
 | FREQ8.3 | A trigger that names a facility shall be shown against that facility | Connects REQ8 |
 | FREQ8.4 | The system shall state when no trigger is found, and when the search could not be completed | Includes REQ18 |
 | FREQ8.5 | The system shall use only public sources | Includes REQ19 |
+| FREQ8.6 | The system shall only record a buying trigger whose event date is within the last 30 days of the research date | Connects REQ11 |
 
 #### **3.3.2 System Feature 2: Explain Trigger Opportunities** 
 
@@ -914,6 +913,7 @@ A trigger has been recorded with its date, type, capability, and source (3.3.1, 
 
 **Abnormal paths**
 - *Event date unknown:* recency is 0 and the trigger is flagged.
+- *Trigger passes 30 days old between runs:* the trigger is marked "expired" and no longer counts toward scoring or a confirmed opportunity. It stays visible on the profile with its date.
 - *Trigger type does not fit the catalogue:* strength is 1 and the trigger is flagged for a person to review.
 - *Event date is in the future* (for example, a planned opening): the age counts as 0 days, so recency is 3, and the profile notes the date as upcoming.
 - *The run is repeated later:* recency is recalculated and strength is unchanged unless the trigger or its source changed.
@@ -926,6 +926,7 @@ A trigger has been recorded with its date, type, capability, and source (3.3.1, 
 | FREQ10.3 | The system shall recalculate recency scores each time it runs | Connects REQ22 |
 | FREQ10.4 | The system shall send both scores to SYS4 | Connects REQ22 |
 | FREQ10.5 | The scales used shall be stated in the specification and visible to the user | Connects REQ6 |
+| FREQ10.6 | A trigger older than the freshness window or without a known event date shall not contribute to a trigger score or a confirmed opportunity | Connects REQ22, REQ13 |
 
 #### **3.3.4 System Feature 4: Provide Trigger Evidence** 
 
@@ -976,7 +977,7 @@ A research run is one pass of SYS2 and SYS3 over one or more companies. It cover
 #### 3.3.5.2 Stimulus/Response Sequences
 
 **Stimulus**  
-An import is confirmed, or a Marketing Analyst or Sales Rep requests a refresh. Opening a profile shows saved results and does not start a run.
+An import is confirmed, a scheduled refresh is due, or a Marketing Analyst or Sales Rep requests a refresh. Research refreshes at least daily, so that triggers stay within the 30-day freshness window. Opening a profile shows saved results and does not start a run.
 
 **Preconditions**
 - The selected companies have been imported.
@@ -1004,6 +1005,7 @@ An import is confirmed, or a Marketing Analyst or Sales Rep requests a refresh. 
 | FREQ12.2 | The system should allow a Marketing Analyst or Sales Rep to refresh research for selected companies | Connects REQ7, REQ9, REQ11 |
 | FREQ12.3 | The system shall show the progress, outcome, and date of research | Connects REQ18 |
 | FREQ12.4 | A failed or incomplete run shall not delete earlier results | Connects REQ17 |
+| FREQ12.5 | The system shall refresh research for each company at least daily, and shall flag a company as stale when its last completed research is older than that interval | Connects REQ11 |
 
 ### 3.4 System 4: Scoring & Prioritization
 #### System Overview
@@ -1012,7 +1014,7 @@ SYS4 turns fit scores and buying triggers into a ranked list of companies. It ca
 | Direction | What Passes | Requirements |
 | --- | --- | --- |
 | SYS1 -> SYS4 | Fit by capability for each company | REQ3, REQ4, REQ5 |
-| SYS3 -> SYS4 | Triggers with recency and strength scores, linked capabilities, even dates, and research status | REQ20, REQ22 |
+| SYS3 -> SYS4 | Triggers with recency and strength scores, linked capabilities, event dates, and research status | REQ20, REQ22 |
 | Marketing Analyst -> SYS4 | Capability filter, and requests to see why a company ranked where it did | REQ5, REQ6 |
 | SYS4 -> SYS5 | Scored companies | REQ13, REQ14 |
 | SYS4 -> SYS6 | Ranked list with score explanations | REQ4, REQ6, REQ15, REQ16 |
@@ -1023,7 +1025,7 @@ SYS4 turns fit scores and buying triggers into a ranked list of companies. It ca
 | Company Score | Company, fit score, trigger score, priority score, trigger used, calculation date, research status | Recalculated when its inputs change |
 | Ranked List | Selected capabilities, ordered companies with ranks, companies left out and why | A filtered list does not change the stored data |
 #### Scoring Model
-TODO: confirm the formula and weight with Sanbor
+Scoring Model may be subject to updates during development, but we will start from this base.
 >The selected capabilities are all capability categories, unless the user has applied a filter. Each score is on a scale of 0 to 100
 | Score | Calculation |
 | --- | --- |
@@ -1174,7 +1176,7 @@ SYS3 sends new or updated trigger scores to SYS4
  
 **Preconditions**
 - A company list is available
-- Each trigger recieved has recency and strength scores
+- Each trigger received has recency and strength scores
 
 **Steps**
 1. The system multiplies recency by strength for each trigger that applies to the selected capabilities.
@@ -1186,7 +1188,7 @@ SYS3 sends new or updated trigger scores to SYS4
 - With all else equal, raising a trigger's recency or strength never lowers a company's priority score. 
 
 **Abnormal Paths**  
-- *Event date unknown or >365 days old:* recency is 0, so the trigger adds no points.
+- *Event date unknown or older than 30 days:* recency is 0, so the trigger adds no points.
 - *No trigger found:* no points are added and the status is "No signal found".
 - *Research incomplete:* any triggers found are used, and the score is flagged as based on incomplete research.
 
@@ -1340,7 +1342,7 @@ The system presents one profile per company that combines fit, target roles and 
 | FREQ19.1 | The system shall present one profile per company containing fit, target roles and contacts, buying triggers, opportunity classification, and a recommended next step or research step | Specializes REQ15 |
 | FREQ19.2 | The profile shall show a source reference for each fact | Includes REQ17 |
 | FREQ19.3 | The profile shall show the NMSDC entry-point contact separately from found contacts | Connects REQ10 |
-| FREQ19.4 | The profile shall show the research status of contact and trigger results and when they were last updated | Includes REQ18 |
+| FREQ19.4 | The profile shall show the research status of contact and trigger results, when they were last updated, and the age of each trigger, and shall warn when research is stale | Includes REQ18 |
 
 #### **3.6.2 System Feature 2: Export Lists and Profiles**
 
@@ -1433,8 +1435,6 @@ Used by SYS2, SYS3, SYS5, and SYS6 whenever a section of the profile could be em
 
 #### Allowed source list (draft)
 
-TODO: confirm with Sanbor and NMSDC, and check each source's terms of use before implementation.
-
 | Source category | Allowed? | Conditions |
 | --- | --- | --- |
 | Input spreadsheet | Yes | Cited by import and row number |
@@ -1442,7 +1442,7 @@ TODO: confirm with Sanbor and NMSDC, and check each source's terms of use before
 | Press releases | Yes | Must have a named publisher (the company or a wire service) |
 | News and business publications | Yes | Must have a named publisher. Articles behind a paywall are not used |
 | Job postings | Yes | Must be publicly listed. The posting date is the event date |
-| Public professional profiles | Yes, with conditions | Only information the person has made public, and only where the site's terms allow it. TODO: confirm which sites qualify |
+| Public professional profiles | Yes, with conditions | Only information the person has made public, and only where the site's terms allow it. |
 | Content behind a login or paywall | No | A reader could not check it (see 3.3.4) |
 | Private or paid company databases | No | Outside project scope (1.3) |
 | Items with no named publisher, rumors, or anonymous posts | No | Not reliable enough to cite (see 3.3.1) |
@@ -1478,7 +1478,7 @@ A **fact** is anything the system presents as true about a company: a facility, 
 
 **Abnormal paths**
 - *Fact has no source reference:* it is not stored or shown, and it is recorded as an excluded item with the reason "no source".
-- *Reference is missing a required field:* the fact is not shown, and is recorded as an excluded item naming the missing field. A missing publication date is allowed if the source does not give one, and the date is shown as "unknown".
+- *Reference is missing a required field:* the fact is not shown, and is recorded as an excluded item naming the missing field. A missing publication date is allowed for facilities and contacts if the source does not give one, and the date is shown as "unknown". A trigger must have an event date (3.3.1).
 - *Source link stops working:* the fact stays, the saved excerpt and retrieval date are shown, and the link is marked unavailable (same rule as 3.3.4).
 - *Two sources disagree about the same fact:* both are shown, each with its own source. For contacts, both are marked Unverified (3.2.3).
 - *Facility in the input has no listed source:* it is not used or shown, and SYS1 reports a Warning (3.1.2).
@@ -1566,7 +1566,7 @@ The system can only use the provided input spreadsheet and publicly available in
 - *Spreadsheet value:* the input spreadsheet is always an allowed source, so steps 2 and 3 are skipped. SYS1 validation (3.1.2) still applies.
 - *Page needs a login or payment:* the item is not used (same rule as 3.3.4).
 - *Source was public when retrieved but later moves behind a login:* the item is kept with its saved excerpt and retrieval date, and the link is marked unavailable.
-- *A site's terms of use do not allow automated access:* the site is not searched. TODO: confirm how terms of use will be checked.
+- *A site's terms of use do not allow automated access:* the site is not searched.
 - *A user supplies a document* (for example, a pdf): it is not used. REQ19 allows only the input spreadsheet and publicly available information.
 
 ##### 3.7.3.3 Functional Requirements
@@ -1668,7 +1668,7 @@ All sources are subject to 3.7.3. Facilities come only from the input spreadshee
 ### 5.4 Public Information Sources
  
 - Sources are listed in Section 4.3 and restricted by 3.7.3.
-- The system reaches them over the internet. TODO: Select the search services, data providers, or collection methods.
+- The system reaches them over the internet. 
 - For each retrieval used as evidence, the system shall record the link or document name and the retrieval date.
 - The system shall handle unavailable pages, timeouts, and usage limits by marking the affected research Incomplete.
 ### 5.5 Software Interfaces
@@ -1700,7 +1700,7 @@ Test size: 500 companies and 10 users at the same time. The current Sanbor sheet
 | NFR6 | A failed import, category change, or score calculation shall not leave partly saved data |
 | NFR7 | A failed research run shall not delete earlier results |
 | NFR8 | The same data, scoring rules, and calculation date shall produce the same scores and order |
-| NFR9 | Before release, the team shall manually compare a sample of researched facts with their cited sources and record the error rate. Proposed method: take at least 30 facts (contacts, triggers, and facilities) chosen at random across at least 10 companies, with at least 5 of each fact type where that many exist. A fact is an error if its cited source cannot be opened, does not state the fact, or gives a different name, title, date, or place. Proposed pass mark: at least 90% of sampled facts are correct, and the error rate is reported for each fact type. The sample size and pass mark need confirmation by the team and Sanbor (Section 7, #14) |
+| NFR9 | Before release, the team shall manually compare a sample of researched facts with their cited sources and record the error rate. Proposed method: take at least 30 facts (contacts, triggers, and facilities) chosen at random across at least 10 companies, with at least 5 of each fact type where that many exist. A fact is an error if its cited source cannot be opened, does not state the fact, or gives a different name, title, date, or place. For triggers, an event date outside the 30-day freshness window is also an error. Proposed pass mark: at least 90% of sampled facts are correct, and the error rate is reported for each fact type. The sample size and pass mark need confirmation by the team and Sanbor (Section 7, #14) |
 | NFR10 | Saved data shall remain available after the application restarts, and a backup and restore method shall be tested |
  
 ### 6.3 Security and Privacy Requirements
@@ -1748,11 +1748,11 @@ None of REQ1–REQ22 covers sign-in or access control. Confirm these with stakeh
 | 3 | Column names, file formats, fit scale, NMSDC contact format, facility layout, and OEM/manufacturer values (proposed in 3.1, Spreadsheet Format) | Sanbor | 3.1, 5.2 | Import (3.1.1), validation (3.1.2), template | Implementation |
 | 4 | Re-import behavior, deleting or archiving categories, and editing fit scores in the application. What happens to scores when a category's meaning changes? | Team, Sanbor | 3.1 | Import and category management (3.1.2, 3.1.3) | Implementation |
 | 5 | Role catalogue, and who can add rules for new categories | Sanbor, team | 3.2, 3.3 | Target roles (3.2.1, 3.2.2) | Implementation |
-| 6 | Contact verification rule and 12-month limit | Team, Sanbor | 3.2.3 | Named contacts (3.2.3), accuracy checks (NFR9) | Implementation |
-| 7 | Trigger types, strength rules, and the rule for a confirmed opportunity, including how long a supplier call counts | Sanbor | 3.3, 3.5 | Triggers (3.3), classification (3.5.1), trigger scoring (3.4.4) | Implementation |
+| 6 | Contact verification rule and one-month source limit | Team, Sanbor | 3.2.3 | Named contacts (3.2.3), accuracy checks (NFR9) | Implementation |
+| 7 | Trigger types, strength rules, and the rule for a confirmed opportunity, including how long a supplier call counts and the 30-day trigger window | Sanbor | 3.3, 3.5 | Triggers (3.3), classification (3.5.1), trigger scoring (3.4.4) | Implementation |
 | 8 | Should a supplier call count if it names a capability for which the company's fit is 0 or "not scored"? FREQ9.3 currently blocks the link for a fit of 0 | Sanbor | 3.3.2, 3.5.1 | Trigger linking (3.3.2), classification (3.5.1) | Implementation |
 | 9 | Scoring formula and weights, and how they relate to the existing spreadsheet fit score. Should confirmed opportunities always rank first? | Sanbor | 3.4 | Scoring, ranking, and score explanations (3.4) | Implementation |
-| 10 | When research runs and who can refresh it | Team, stakeholders | 3.3.5, 4.1 | Research runs (3.3.5), cost of search and AI services | Implementation |
+| 10 | When research runs (at least once a day) and who can refresh it | Team, stakeholders | 3.3.5, 4.1 | Research runs (3.3.5), cost of search and AI services | Implementation |
 | 11 | Profile fields for the first release, and export formats and contents | Sales reps | 3.6 | Profiles and exports (3.6) | Implementation |
 | 12 | Allowed sources, collection methods, and terms of use | Team | 3.7.3, 5.4 | Research design (3.3.5, 3.7.3), budget | Implementation |
 | 13 | Sign-in, access control, data retention, and use of third-party services | Stakeholders | 6.3 | Architecture, hosting, security requirements (NFR11 to NFR19) | Implementation |
@@ -1770,12 +1770,13 @@ Terms are listed alphabetically. Terms marked *(proposed)* are not yet confirmed
 | Term | Meaning |
 | --- | --- |
 | Administrator *(proposed)* | The user who creates and removes accounts for one seller organization (2.3.3) |
-| Buying trigger | A dated, sourced event that suggests a target company may need something the seller offers, such as a facility expansion or a posted supplier call (3.3) |
+| Buying trigger | A dated, sourced event from the last 30 days that suggests a target company may need something the seller offers, such as a facility expansion or a posted supplier call (3.3) |
 | Capability category | A product or service the seller offers and can score a company against, such as Wire Harness or Box Build / Full Device. The seller's list of categories can be edited (3.1.3) |
-| Confirmed opportunity | A company with a public supplier call or request for proposals (RFP) that names a capability the seller offers and is still open, or is dated within 90 days if it states no deadline *(proposed, 3.3, 3.5.1)* |
+| Confirmed opportunity | A company with a public supplier call or request for proposals (RFP) that names a capability the seller offers and is still open, or is dated within 30 days if it states no deadline *(proposed, 3.3, 3.5.1)* |
 | Contact | A named person in a target role, with published business contact details, a source, and a verification status (3.2.3) |
 | EMSDC | The Eastern Minority Supplier Development Council, which sponsors the project. Curt is the project sponsor |
 | Evidence | The record behind a trigger: the source link or document, publisher, publication date, retrieval date, and an excerpt or summary of what the source says (3.3.4) |
+| Freshness window | How recent a buying trigger's event must be to count: 30 days before the research date, configurable *(proposed, 3.3)* |
 | Facility | A plant, business unit, or location of a target company, with its address and what is made there (3.1, 3.2.2) |
 | Fit | How well a target company's products match a capability the seller offers. Each capability is scored 0 to 3 in the input spreadsheet: 3 is strong or direct fit, 0 is low fit. A capability with no score is "not scored" |
 | Fit score | The 0 to 100 score for a company's overall fit, calculated from its capability scores (3.4, Scoring Model). It is different from the Total Fit (0 to 15) in Sanbor's spreadsheet |
@@ -1790,7 +1791,7 @@ Terms are listed alphabetically. Terms marked *(proposed)* are not yet confirmed
 | Potential need | A company whose signals suggest a need but that has no qualifying supplier call. Every trigger other than a qualifying supplier call supports a potential need (3.5.1) |
 | Priority score | The 0 to 100 score used for ranking: 0.7 × fit score + 0.3 × trigger score (3.4) |
 | Priority tier | The A, B, or C band in Sanbor's spreadsheet, set from Total Fit. A is 13 or more, B is 10 to 12, and C is under 10. The scoring model in 3.4 does not use it |
-| Recency score | How recent a trigger is: 3 for 90 days or less, 2 for 91 to 180 days, 1 for 181 to 365 days, and 0 for older or undated *(proposed, 3.3.3)* |
+| Recency score | How recent a trigger is: 3 for 7 days or less, 2 for 8 to 14 days, 1 for 15 to 30 days, and 0 for older or undated *(proposed, 3.3.3)* |
 | Research run | One pass of SYS2 and SYS3 over one or more companies, covering target roles, named contacts, and buying triggers (3.3.5) |
 | Seller organization | The NMSDC member using the application. Sanbor is the first. It owns the capability list and the users (2.3) |
 | Source reference | The link or document name, publication or retrieval date, and (for spreadsheet data) the import and row that support a fact (3.7.1) |
@@ -1800,7 +1801,7 @@ Terms are listed alphabetically. Terms marked *(proposed)* are not yet confirmed
 | Target role | A job function to approach at a target company, such as a sourcing manager at one facility. It is not a named person (3.2.1) |
 | Trigger score | 100 × (the strongest single trigger's recency × strength ÷ 9) (3.4) |
 | Unverified | A contact that does not meet every condition of the verification rule (3.2.3) |
-| Verified | A contact for whom a source names the person, title, and company; the source is the company's own website or release, or a second independent source agrees; the information is dated within 12 months; and no source conflicts *(proposed, 3.2.3)*. It does not mean that an email address or phone number works |
+| Verified | A contact for whom a source names the person, title, and company; the source is the company's own website or release, or a second independent source agrees; the information is dated within the last month; and no source conflicts *(proposed, 3.2.3)*. It does not mean that an email address or phone number works |
 
 ### A.2 References
 
