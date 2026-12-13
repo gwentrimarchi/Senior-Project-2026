@@ -148,9 +148,11 @@ Last Change: Dec 12, 2026
 &emsp;6.3 Security and Privacy Requirements .................................................................... 58  
 &emsp;6.4 Usability Requirements ....................................................................................... 59  
 &emsp;6.5 Maintainability and Scalability ............................................................................ 59  
+&emsp;6.6 Verification and Testing Requirements ................................................................ 60  
 **7. Open Technical Decisions** .................................................................. 60  
 **Appendix A. Glossary and References** .................................................................. –  
 **Appendix B. Requirement Traceability** .................................................................. –  
+**Appendix C. Verification and Testing Strategy** ....................................................... –
 
 <div style="page-break-after: always;"></div>
 
@@ -171,6 +173,7 @@ The following conventions are used throughout this document:
 10. **NFR (Nonfunctional Requirement ID):** Identifies a requirement in Section 6.
 11. **Proposed, Draft, and TODO:** A statement marked *proposed* or *draft* is the team's working assumption and has not been confirmed. A TODO marks a missing detail. Section 7 lists the decisions behind them.
 12. **Defined terms:** Words such as *buying trigger*, *fit*, *verified*, and *confirmed opportunity* have one meaning each, given in Appendix A.
+13. **Test records:** Each test case or verification method lists the FREQ or NFR IDs it covers. Test results use the same IDs so the team can trace each outcome to its requirement (Section 6.6 and Appendix C).
 ### 1.3 Project Scope
 FootInTheDoor is a web application designed to help NMSDC-certified businesses identify and prioritize potential sales opportunities. It uses company information provided by users and publicly available information to help sales representatives determine which companies may be worth approaching.
 
@@ -1737,6 +1740,19 @@ None of REQ1–REQ22 covers sign-in or access control. Confirm these with stakeh
 | NFR28 | The data design should allow more companies, categories, and seller organizations to be added without redesigning the seven systems |
 <div style="page-break-after: always;"></div>
 
+### 6.6 Verification and Testing Requirements
+The following requirements define how the system shall be tested to verify that functional and nonfunctional requirements are satisfied.
+
+| ID | Requirement |
+| --- | --- |
+| NFR29 | Each functional and nonfunctional requirement shall be associated with at least one documented test case or verification method |
+| NFR30 | Unit testing shall verify the correctness of individual components and their associated business logic |
+| NFR31 | Integration testing shall verify that data is transferred and processed correctly between all seven systems |
+| NFR32 | Testing shall include valid and invalid inputs, missing data, and boundary values where applicable.  |
+| NFR33 | Regression testing shall be performed following changes that may affect previously verified functionality |
+| NFR34 | Test results shall be documented with the associated requirement ID, expected result, actual result, and pass/fail status. |
+| NFR35 | Failed test cases shall be documented and retested after corrective changes are made. | 
+
 ## 7. Open Technical Decisions
 
 >"Needed before" shows when the decision must be made. **Implementation** means that the listed features cannot be designed or built reliably until it is settled. **Release 1** means that the work can start, but the system cannot be accepted without it. The suggested order is: #9 and #16, #7 and #8, #13 and #12, #3 and #4, #1, #2, and #15, then the rest.
@@ -1848,4 +1864,50 @@ FREQ numbers follow the order of the features in Section 3, so they do not match
 | REQ22 | SYS4 | 3.4.4 Incorporate Buying Triggers into Fit Scoring | FREQ16.1 to FREQ16.4 |
 | None (proposed) | SYS3 | 3.3.5 Run and Refresh Research | FREQ12.1 to FREQ12.4. Supports REQ7, REQ9, and REQ11 |
 
-Nonfunctional requirements (NFR1 to NFR29) are in Section 6 and are not listed here.
+Nonfunctional requirements (NFR1 to NFR35) are in Section 6 and are not listed here.
+
+<div style="page-break-after: always;"></div>
+
+## Appendix C. Verification and Testing Strategy
+
+This appendix describes how the team will verify the requirements in Sections 3 and 6. The Software Test Plan will contain individual test cases, procedures, and results. The team will use Appendix B to connect each functional test to the customer requirement it supports.
+
+### C.1 Testing Levels
+| Level | Scope | Example |
+| --- | --- | --- |
+| Unit | Test one rule at a time with known inputs and expected outputs | Verify the recency score for an event exactly 7 days old |
+| Integration | Check the data passed between systems | Follow a trigger from SYS3 into the SYS4 ranking and verify that its citation remains available in the SYS6 profile through SYS7 |
+| System | Exercise a complete workflow across the application | Import a spreadsheet, run research, filter the ranked list, and compare the export with the selected results |
+| User acceptance | Ask representative users to complete tasks from their normal workflow | Have a sales representative select a company, explain its ranking, and locate the evidence supporting an outreach recommendation |
+
+### C.2 Testing Techniques
+- **Boundary testing.** Test values immediately below, at, and above each cutoff. For the current 30-day trigger window, check events aged 29, 30, and 31 days. Only the first two should contribute to scoring.
+- **Negative testing.** Supply missing fields, invalid scores, and unavailable sources. Check that the system distinguishes an unsuccessful search from a completed search that found no results.
+- **Recovery testing.** Interrupt an import or research run in a test environment. Compare saved records before and after the interruption to detect partial updates or lost results.
+- **Regression testing.** After a change, repeat the affected tests and any downstream tests that use the changed data. For example, a scoring change requires checking rankings, explanations, and exports.
+- **Performance testing.** Use the workload in Section 6.1. Record the operation, elapsed time, and outcome for each request. Report the percentage meeting the time limit separately for each operation.
+
+### C.3 Test Data Requirements
+Use synthetic company records and saved source examples for repeatable tests. Include companies with zero fit, unscored capabilities, conflicting contact information, expired triggers, and missing facility data. Keep a small dataset with independently calculated expected rankings and a separate 500-company dataset for performance testing.
+
+Record the dataset version, scoring settings, and calculation date with each run. Use a fixed calculation date when comparing results across runs. For the factual accuracy audit in NFR9, compare sampled research results with their actual cited sources and record the reason for each discrepancy.
+
+### C.4 Defect Classification
+Assign severity according to the impact on the user. Record the affected requirement, steps to reproduce, expected and actual results, and supporting evidence.
+
+| Severity | Impact | Example |
+| --- | --- | --- |
+| Critical | Data is lost or exposed to an unauthorized user | A failed import deletes previously saved companies |
+| High | A core task is blocked or produces a materially incorrect result | An expired trigger changes a company's priority score |
+| Medium | A task is impaired but a reliable workaround exists | A filter must be reapplied after returning from a profile |
+| Low | Presentation is affected without changing the result or preventing a task | A column heading contains a spelling error |
+
+### C.5 Test Completion Criteria
+For each release, the team will review the following items before reporting test completion.
+
+- Every in-scope FREQ and NFR has a documented test case or verification method.
+- Each planned check has a recorded outcome. Blocked or unexecuted checks are listed separately with the reason and are excluded from the pass count.
+- Corrected defects have been retested, and the results of affected regression tests are recorded.
+- The test summary lists unresolved defects by severity, identifies affected requirements, and flags any acceptance criteria still awaiting confirmation under Section 7.
+
+The team will report any remaining gaps to the release decision makers. A proposed threshold, such as the accuracy target in NFR9, remains provisional until confirmed.
