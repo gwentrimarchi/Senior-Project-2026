@@ -11,6 +11,8 @@ Last Change: Dec 12, 2026
 <div style="page-break-after: always;"></div>
 
 ### Table of Contents  
+### Table of Contents
+```text
 1. Introduction ................................................................. 6
   1.1 Purpose ................................................................... 6
   1.2 Document Conventions ...................................................... 6
@@ -153,7 +155,7 @@ Last Change: Dec 12, 2026
 Appendix A. Glossary and References ............................................. –
 Appendix B. Requirement Traceability ............................................ –
 Appendix C. Verification and Testing Strategy ................................... –
-
+```
 <div style="page-break-after: always;"></div>
 
 ## 1. Introduction
