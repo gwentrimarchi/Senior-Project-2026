@@ -245,3 +245,41 @@ Potential features include:
 - Technical documentation covering system architecture, database design, technologies, and implementation.
 - Documentation of research methodology, data sources, limitations, and recommendations for future development.
 - A final demonstration and presentation for Sanbor and EMSDC stakeholders.
+
+# How to get to work developing
+
+## Prerequisites
+- [.NET SDK](https://dotnet.microsoft.com/download) 9 or newer (`dotnet --version`)
+- [Node.js](https://nodejs.org/) LTS (`node -v`)
+- VS Code
+
+## Running
+Use two terminals from the repo root.
+
+**Backend** (http://localhost:5113)
+```bash
+cd Backend/FootInTheDoor.Api
+dotnet run
+```
+
+**Frontend** (http://localhost:5173)
+```bash
+cd Frontend
+npm install
+npm run dev
+```
+
+Open http://localhost:5173. The page should show "Backend status: ok". The frontend proxies `/api` to the backend (see `Frontend/vite.config.ts`).
+
+## Run these commans in two terminals to run the app locally
+```bash
+cd Backend/FootInTheDoor.Api && dotnet build
+cd Frontend && npm run lint && npm run build
+```
+
+## Layout
+| Folder | Contents |
+|---|---|
+| `Backend/` | ASP.NET Core Web API |
+| `Frontend/` | React + TypeScript |
+| `Documentation/` | Software specification, requirements, diagrams, prototypes |
