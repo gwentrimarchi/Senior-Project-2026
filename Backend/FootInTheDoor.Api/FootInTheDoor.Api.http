@@ -1,6 +1,6 @@
 @FootInTheDoor.Api_HostAddress = http://localhost:5113
 
-GET {{FootInTheDoor.Api_HostAddress}}/weatherforecast/
+GET {{FootInTheDoor.Api_HostAddress}}/api/test
 Accept: application/json
 
 ###
